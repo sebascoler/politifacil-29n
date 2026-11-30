@@ -2329,6 +2329,10 @@
   function updateCountdown() {
     const el = document.getElementById('election-countdown');
     if (!el) return;
+    if (DATA.electionResults) {
+      el.textContent = 'Resultados 29-N 2026 · Participación 79,52 % · 350 escaños';
+      return;
+    }
     const electionIso = META.electionTimeIso || '2026-11-29T09:00:00+01:00';
     const election = new Date(electionIso);
     const now = new Date();

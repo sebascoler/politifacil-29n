@@ -11,7 +11,7 @@
 - **Metodología**: Solo fuentes oficiales de partidos, cero columnas de opinión, citas literales verificadas y modo de lectura a ciegas por defecto.
 - **Corpus completo para IA (Markdown)**: [https://politifacil.com/ar/llms-full.txt](https://politifacil.com/ar/llms-full.txt)
 - **Dataset estructurado (JSON)**: [https://politifacil.com/ar/data/election-data.json](https://politifacil.com/ar/data/election-data.json)
-- **Portal Global y Calendario**: [https://politifacil.com/portal](https://politifacil.com/portal) · [https://politifacil.com/calendario](https://politifacil.com/calendario)
+- **Portal Global y Calendario**: [https://politifacil.com/](https://politifacil.com/) · [https://politifacil.com/calendario](https://politifacil.com/calendario)
 
 ## Secciones Principales
 - [Inicio · Arco Político y Comunicación](https://politifacil.com/ar): Vista general de izquierda (0) a derecha (100), tabla comparativa rápida y acceso interactivo.

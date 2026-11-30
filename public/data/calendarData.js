@@ -1,7 +1,7 @@
 const CALENDAR_DATA = {
   meta: {
     title: 'Calendario Electoral Internacional · España, Latinoamérica y EE. UU.',
-    updatedAt: '2026-11-23',
+    updatedAt: '2026-11-30',
     range: '2026–2028',
     disclaimer:
       'Fechas contrastadas con organismos electorales oficiales y leyes electorales vigentes. Los comicios marcados como estimados están pendientes de decreto definitivo o definición legislativa.',
@@ -127,12 +127,12 @@ const CALENDAR_DATA = {
       type: 'general',
       offices: '350 escaños del Congreso de los Diputados y 208 del Senado',
       summary:
-        'Convocatoria anticipada mediante el Real Decreto 806/2026, de 5 de octubre. Cobertura completa en PolitiFácil con comparador a ciegas, entrevistas y test.',
-      statusNote: 'Convocatoria oficial · Portal activo',
+        'Celebradas el 29-N con un 79,52 % de participación. El bloque PP (132) + VOX (52) + UPN (2) suma 186 escaños en el Congreso (mayoría absoluta: 176) y el PP logra mayoría absoluta en el Senado (126). Comparador y programas oficiales activos para seguimiento de legislatura.',
+      statusNote: 'Celebrada · PP 132 + VOX 52 + UPN 2 (186 escaños) · Legislatura 2026–2030',
       portalCountryId: 'es',
       officialSourceLabel: 'Junta Electoral Central (JEC)',
       officialSourceUrl: 'https://www.juntaelectoralcentral.es/',
-      highlight: true,
+      highlight: false,
     },
     {
       id: 'ht-2026-generales',

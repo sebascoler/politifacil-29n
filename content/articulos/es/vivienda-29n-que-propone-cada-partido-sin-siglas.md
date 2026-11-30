@@ -56,4 +56,4 @@ En las elecciones del **29-N**, la vivienda figura entre los ejes con mayor dist
 - **Uso del 1 % del PIB:** Tanto PSOE como Frente Amplio fijan explícitamente un piso de inversión del **1 % del PIB** para vivienda pública.
 - **Reforma de la Ley del Suelo y desalojos exprés:** PP, VOX y SALF coinciden en acelerar los plazos de licencias urbanísticas, suprimir los límites de renta y fijar desalojos entre **24 y 48 horas**.
 
-Para revisar todas las fuentes literales de cada partido o enfrentar dos propuestas concretas, entra en el [comparador específico de Vivienda y Alquiler](/propuestas/vivienda).
+Para revisar todas las fuentes literales de cada partido o enfrentar dos propuestas concretas, entra en el [comparador específico de Vivienda y Alquiler](/es/propuestas/vivienda).

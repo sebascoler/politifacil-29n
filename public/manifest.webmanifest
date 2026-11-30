@@ -3,7 +3,7 @@
   "short_name": "PolitiFácil",
   "description": "Portal cívico neutral y sin sesgos para comparar propuestas oficiales, entrevistas literales y tests a ciegas en España, Latinoamérica y Estados Unidos.",
   "lang": "es",
-  "start_url": "/portal",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#f6f7fb",

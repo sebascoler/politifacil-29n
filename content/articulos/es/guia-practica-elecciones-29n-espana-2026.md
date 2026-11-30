@@ -8,7 +8,7 @@ axisId: "vivienda"
 relatedParties: ["psoe", "pp", "vox", "frente-amplio", "podemos", "salf"]
 keywords: ["elecciones 29N España", "guia voto 29 noviembre 2026", "350 escaños Congreso", "programas electorales España"]
 publishedAt: 2026-11-26
-updatedAt: 2026-11-26
+updatedAt: 2026-11-30
 lang: es
 featured: true
 sources:
@@ -28,6 +28,8 @@ faq:
   - q: "¿Cómo puedo comparar los programas de los partidos sin ver siglas ni colores?"
     a: "En la edición España 29-N de PolitiFácil puedes activar el comparador a ciegas en cualquiera de los 8 ejes temáticos o responder al test de 10 escenarios sin nombres de partidos."
 ---
+
+> **Actualización post-electoral (30 de noviembre de 2026):** Las elecciones generales del 29-N ya se han celebrado, con una participación provisional del **79,52 %** y los **350 escaños** del Congreso asignados. Consulta el reparto completo por partidos, el resultado del Senado y la aritmética de investidura en [Resultados elecciones 29-N 2026 en España](/articulos/resultados-elecciones-29n-2026-espana-escanos-investidura).
 
 ## Qué se vota el 29 de noviembre de 2026 en España
 
@@ -57,11 +59,11 @@ En el ámbito estatal, PolitiFácil contrasta los documentos registrados de las 
 - **VOX** (Santiago Abascal): programa «Es sentido común» (115 medidas) en `votasentidocomun.es`.
 - **SALF** (Alvise Pérez): Contrato Electoral en `seacabolafiesta.com`.
 
-Además, el bloque territorial reúne las posiciones verificadas de cinco formaciones determinantes para mayorías parlamentarias: **ERC** y **Junts** (Cataluña), **EAJ-PNV** (Euskadi), **EH Bildu** (Euskadi y Navarra) y **BNG** (Galicia).
+Además, el [bloque territorial](/es/territorios) reúne las posiciones verificadas de cinco formaciones determinantes para mayorías parlamentarias: **ERC** y **Junts** (Cataluña), **EAJ-PNV** (Euskadi), **EH Bildu** (Euskadi y Navarra) y **BNG** (Galicia).
 
 ## Cómo comparar programas antes de votar sin sesgos
 
 1. **Elige un tema prioritario**: por ejemplo Vivienda, Economía e Impuestos, Empleo o Sanidad y Pensiones.
-2. **Oculta nombres y colores**: en el [comparador oficial de España](/?section=comparador) puedes leer cada medida de forma anónima antes de revelar qué candidatura la firma.
-3. **Contrasta declaraciones literales**: en la [hemeroteca de entrevistas](/entrevistas) aparecen citas textuales ordenadas por tema y medio original, sin comentarios de terceros.
-4. **Haz el test de 10 escenarios**: al final obtienes tu ubicación en el arco de 0 a 100 y el porcentaje de coincidencia con cada fuerza.
+2. **Oculta nombres y colores**: en el [comparador oficial de España](/es/comparador) puedes leer cada medida de forma anónima antes de revelar qué candidatura la firma.
+3. **Contrasta declaraciones literales**: en la [hemeroteca de entrevistas](/es/entrevistas) aparecen citas textuales ordenadas por tema y medio original, sin comentarios de terceros.
+4. **Haz el test de 10 escenarios**: en el [test de afinidad](/es/test-afinidad) obtienes tu ubicación en el arco de 0 a 100 y el porcentaje de coincidencia con cada fuerza.

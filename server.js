@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const statsHandler = require('./api/stats');
 const resultsHandler = require('./api/results');
-const { getCountryConfig, getActiveCountries } = require('./config/portal');
+const { ROOT_MODE, getCountryConfig, getActiveCountries } = require('./config/portal');
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '127.0.0.1';
@@ -237,7 +237,33 @@ function resolveStaticFile(filePath, relativePath = '') {
   return null;
 }
 
-function serveStatic(req, res, pathname) {
+function getGlobalRedirectTarget(pathname) {
+  if (ROOT_MODE !== 'global') return null;
+  const cleanPath = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  if (cleanPath === '/portal') return '/';
+  if (
+    cleanPath === '/comparador' ||
+    cleanPath === '/entrevistas' ||
+    cleanPath === '/test-afinidad' ||
+    cleanPath === '/territorios' ||
+    cleanPath === '/comparar' ||
+    cleanPath.startsWith('/territorios/') ||
+    cleanPath.startsWith('/partidos/') ||
+    cleanPath.startsWith('/propuestas/') ||
+    cleanPath.startsWith('/comparar/')
+  ) {
+    return `/es${cleanPath}`;
+  }
+  return null;
+}
+
+function serveStatic(req, res, pathname, search = '') {
+  const redirectTarget = getGlobalRedirectTarget(pathname);
+  if (redirectTarget) {
+    res.writeHead(301, { Location: `${redirectTarget}${search || ''}` });
+    return res.end();
+  }
+
   let relativePath = pathname === '/' ? '/index.html' : pathname;
   try {
     relativePath = decodeURIComponent(relativePath);
@@ -284,7 +310,7 @@ const server = http.createServer((req, res) => {
   if (url.pathname.startsWith('/api/')) {
     return handleApi(req, res, url.pathname, url.searchParams);
   }
-  return serveStatic(req, res, url.pathname);
+  return serveStatic(req, res, url.pathname, url.search);
 });
 
 server.listen(PORT, HOST, () => {

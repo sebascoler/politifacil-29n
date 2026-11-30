@@ -27,7 +27,17 @@
       ],
       "destination": "https://politifacil.com/$1",
       "permanent": true
-    }
+    },
+    { "source": "/portal", "destination": "/", "permanent": true },
+    { "source": "/comparador", "destination": "/es/comparador", "permanent": true },
+    { "source": "/entrevistas", "destination": "/es/entrevistas", "permanent": true },
+    { "source": "/test-afinidad", "destination": "/es/test-afinidad", "permanent": true },
+    { "source": "/territorios", "destination": "/es/territorios", "permanent": true },
+    { "source": "/territorios/:slug", "destination": "/es/territorios/:slug", "permanent": true },
+    { "source": "/partidos/:slug", "destination": "/es/partidos/:slug", "permanent": true },
+    { "source": "/propuestas/:slug", "destination": "/es/propuestas/:slug", "permanent": true },
+    { "source": "/comparar", "destination": "/es/comparar", "permanent": true },
+    { "source": "/comparar/:slug", "destination": "/es/comparar/:slug", "permanent": true }
   ],
   "functions": {
     "api/trigger-seo-report.mjs": {
@@ -60,6 +70,20 @@
     },
     {
       "source": "/articulos/llms.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/es/llms.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/es/llms-full.txt",
       "headers": [
         { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=3600" }

@@ -247,6 +247,10 @@ function buildGlobalLandingPage(context) {
       const metricsText = stats
         ? `${stats.partyPages} fuerzas · ${stats.axesPages} ejes · ${stats.interviewsCount} citas literales · ${stats.quizQuestionsCount} escenarios`
         : c.tagline;
+      const isPastElection = Boolean(c.electionDate && lastmod && c.electionDate < lastmod);
+      const statusChipHtml = isPastElection
+        ? `<span class="countdown-chip is-past">${escapeHtml(c.id === 'es' ? 'Celebrada · Resultados 29-N' : 'Celebrada')}</span>`
+        : `<span class="countdown-chip" data-countdown-date="${escapeHtml(c.electionDate)}">${escapeHtml(c.badge)}</span>`;
 
       return `
       <article class="showcase-card is-active">
@@ -268,7 +272,7 @@ function buildGlobalLandingPage(context) {
 
         <div class="meta-row">
           <span class="meta-chip">${escapeHtml(c.electionDateLabel)}</span>
-          <span class="countdown-chip" data-countdown-date="${escapeHtml(c.electionDate)}">${escapeHtml(c.badge)}</span>
+          ${statusChipHtml}
         </div>
 
         <p class="metrics-line">${escapeHtml(metricsText)}</p>
@@ -551,6 +555,9 @@ ${safeJsonLd(jsonLd)}
       padding: 4px 10px; border-radius: 999px;
       background: var(--amber-soft); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.4);
     }
+    .countdown-chip.is-past {
+      background: rgba(248, 250, 252, 0.08); color: var(--muted); border-color: var(--border);
+    }
     .card-actions {
       display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 10px;
       border-top: 1px solid var(--border);
@@ -780,7 +787,7 @@ ${safeJsonLd(jsonLd)}
         <p class="card-sub">Cobertura activa en España y Argentina · Próximamente Estados Unidos, Brasil, México, Colombia, Chile y Guatemala.</p>
       </div>
       <div class="footer-links">
-        <a class="sbtn" href="${escapeHtml(esHref)}">🇪🇸 España (29-N)</a>
+        <a class="sbtn" href="${escapeHtml(esHref)}">🇪🇸 España (Resultados 29-N)</a>
         <a class="sbtn" href="${escapeHtml(arHref)}">🇦🇷 Argentina (2027)</a>
         <a class="sbtn" href="${escapeHtml(calendarHref)}">📅 Calendario 2026–2028</a>
         <a class="sbtn" href="${escapeHtml(articlesHref)}">📰 Artículos</a>

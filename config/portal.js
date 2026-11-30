@@ -1,6 +1,6 @@
 'use strict';
 
-const ROOT_MODE = process.env.PORTAL_ROOT_MODE === 'global' ? 'global' : 'spain-legacy';
+const ROOT_MODE = process.env.PORTAL_ROOT_MODE === 'spain-legacy' ? 'spain-legacy' : 'global';
 
 function getSiteUrl() {
   const rawUrl =
@@ -30,14 +30,14 @@ const COUNTRIES = [
     geoRegion: 'ES',
     currency: 'EUR',
     status: 'active',
-    badge: '29-N',
+    badge: '29-N · Resultados',
     regionGroup: 'es',
-    electionName: 'Elecciones Generales 29-N (2026)',
+    electionName: 'Elecciones Generales 29-N (2026) · Resultados',
     electionDate: '2026-11-29',
     electionDateLabel: '29 de noviembre de 2026',
     tagline: '6 Partidos Estatales · 5 Fuerzas Territoriales · 8 Ejes · Test de 10 Escenarios',
     description:
-      'Programas oficiales del Real Decreto 806/2026, comparador a ciegas, hemeroteca de citas literales y test de afinidad sin siglas.',
+      'Resultados oficiales del 29-N (350 escaños), programas del Real Decreto 806/2026, comparador a ciegas, citas literales y test de afinidad.',
     dataFile: 'public/data/electionData.js',
     statsNamespace: 'es',
     ogBannerFile: 'og-banner.png',
@@ -207,6 +207,7 @@ function getUpcomingCountries() {
 
 // Redirecciones 301 listas para vercel.json al pasar a PORTAL_ROOT_MODE=global tras el 29-N
 const GLOBAL_SWITCH_REDIRECTS = [
+  { source: '/portal', destination: '/', permanent: true },
   { source: '/comparador', destination: '/es/comparador', permanent: true },
   { source: '/entrevistas', destination: '/es/entrevistas', permanent: true },
   { source: '/test-afinidad', destination: '/es/test-afinidad', permanent: true },

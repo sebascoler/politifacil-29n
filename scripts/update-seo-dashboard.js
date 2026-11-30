@@ -256,7 +256,7 @@ function buildDashboardHtml(data) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard SEO & GEO — ${escapeHtml(project.name || 'PolitiFácil 29-N')}</title>
+  <title>Dashboard SEO & GEO — ${escapeHtml(project.name || 'PolitiFácil Internacional')}</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -473,11 +473,11 @@ function buildDashboardHtml(data) {
   <div class="wrap">
     <header>
       <div>
-        <h1>Dashboard SEO &amp; GEO — ${escapeHtml(project.name || 'PolitiFácil 29-N')}</h1>
+        <h1>Dashboard SEO &amp; GEO — ${escapeHtml(project.name || 'PolitiFácil Internacional')}</h1>
         <p class="muted">${escapeHtml(project.siteUrl || '')} · GA4 Propiedad <code>${escapeHtml(project.ga4PropertyId || '')}</code> · GTM <code>${escapeHtml(project.gtmContainerId || '')}</code></p>
         <div class="meta-pills">
           <span class="pill">Último análisis: ${escapeHtml(latest.date)}</span>
-          ${daysToElection !== null ? `<span class="pill">${daysToElection > 0 ? `Faltan ${daysToElection} días para el 29-N` : 'Elecciones 29-N'}</span>` : ''}
+          ${daysToElection !== null ? `<span class="pill">${daysToElection > 0 ? `Faltan ${daysToElection} días para el 29-N` : 'Portal Internacional (ES + AR)'}</span>` : ''}
           <span class="pill">Rango: ${escapeHtml(latest.dateRangeNote || '')}</span>
         </div>
       </div>

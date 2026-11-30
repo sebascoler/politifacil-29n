@@ -585,7 +585,7 @@ function evaluateDailyDecision(ga4, gsc, prevEntry, project, todayDate, ga4Last2
       area: 'SEO / Indexación',
       title: 'Acelerar indexación inicial en Search Console',
       detail:
-        'Search Console aún no muestra impresiones consolidadas. Conviene solicitar indexación manual en Inspección de URLs para /, /test-afinidad, /comparador, /entrevistas y /territorios.',
+        'Search Console aún no muestra impresiones consolidadas. Conviene solicitar indexación manual en Inspección de URLs para /, /es, /ar, /articulos y /calendario.',
     });
   } else if (gsc.indexedPages != null && gsc.indexedPages < expectedUrls) {
     const pending = expectedUrls - gsc.indexedPages;
@@ -594,7 +594,7 @@ function evaluateDailyDecision(ga4, gsc, prevEntry, project, todayDate, ga4Last2
       area: 'SEO / Cobertura',
       title: `Faltan ${pending} páginas por indexar (${gsc.indexedPages}/${expectedUrls})`,
       detail:
-        'Revisar en Search Console las URLs pendientes del sitemap (especialmente /propuestas/* y /comparar/*) y reforzar enlaces internos o indexación manual.',
+        'Revisar en Search Console las URLs pendientes del sitemap (especialmente /es/propuestas/*, /es/comparar/* y /ar/*) y reforzar enlaces internos o indexación manual.',
     });
   }
 
@@ -794,10 +794,10 @@ ${simpleActionsMd}
 
 ---
 
-# Anexo técnico — ${project.name} (${date})
+# Anexo técnico — ${project.name || 'PolitiFácil Internacional'} (${date})
 
 - **Web:** ${project.siteUrl}
-- **Cuenta atrás 29-N:** ${daysToElection != null && daysToElection > 0 ? `Faltan ${daysToElection} días` : 'Elecciones Generales 29-N'}
+- **Edición:** ${daysToElection != null && daysToElection > 0 ? `Faltan ${daysToElection} días para el 29-N` : 'Portal Internacional (ES + AR)'}
 - **Ventanas consultadas:** ${entry.dateRangeNote}
 
 ### Comparativa rápida: Últimas 24 horas vs Acumulado desde el inicio (${launchDate})
@@ -856,8 +856,8 @@ ${gsc.topQueries.length > 0 ? gsc.topQueries.slice(0, 8).map((q) => `  - "${q.qu
 
   <hr style="border:none;border-top:1px solid #e2e8f0;margin:20px 0;" />
 
-  <h3 style="margin:0 0 6px;font-size:15px;color:#334155;">Anexo técnico — ${escapeHtml(project.name)} (${escapeHtml(date)})</h3>
-  <p style="margin:0 0 14px;font-size:13px;color:#475569;">${escapeHtml(project.siteUrl)} · ${daysToElection != null && daysToElection > 0 ? `Faltan ${daysToElection} días para el 29-N` : '29-N'} · ${escapeHtml(entry.dateRangeNote)}</p>
+  <h3 style="margin:0 0 6px;font-size:15px;color:#334155;">Anexo técnico — ${escapeHtml(project.name || 'PolitiFácil Internacional')} (${escapeHtml(date)})</h3>
+  <p style="margin:0 0 14px;font-size:13px;color:#475569;">${escapeHtml(project.siteUrl)} · ${daysToElection != null && daysToElection > 0 ? `Faltan ${daysToElection} días para el 29-N` : 'Portal Internacional (ES + AR)'} · ${escapeHtml(entry.dateRangeNote)}</p>
 
   <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:18px;">
     <thead>

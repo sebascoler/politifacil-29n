@@ -1,6 +1,6 @@
 {
   "project": {
-    "name": "PolitiFácil 29-N",
+    "name": "PolitiFácil Internacional",
     "siteUrl": "https://politifacil.com/",
     "electionDate": "2026-11-29",
     "ga4AccountId": "416678566",
@@ -8,7 +8,7 @@
     "ga4StreamId": "16360556273",
     "gtmContainerId": "GTM-N2V3Q8RQ",
     "gscProperty": "https://politifacil.com/",
-    "expectedSitemapUrls": 86
+    "expectedSitemapUrls": 88
   },
   "instrumentedEvents": [
     {

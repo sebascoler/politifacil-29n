@@ -1,10 +1,191 @@
 {
   "meta": {
-    "updatedAt": "2026-11-27",
-    "count": 3,
+    "updatedAt": "2026-11-30",
+    "count": 5,
     "url": "https://politifacil.com/articulos"
   },
   "articles": [
+    {
+      "slug": "que-prometieron-pp-y-vox-29n-coincidencias-y-diferencias-investidura",
+      "url": "https://politifacil.com/articulos/que-prometieron-pp-y-vox-29n-coincidencias-y-diferencias-investidura",
+      "path": "/articulos/que-prometieron-pp-y-vox-29n-coincidencias-y-diferencias-investidura",
+      "title": "Qué prometieron PP y VOX en el 29-N: coincidencias y diferencias programáticas ante la investidura",
+      "description": "Comparativa neutral eje por eje entre los programas oficiales de PP (132 escaños) y VOX (52 escaños) tras el 29-N 2026: vivienda, IRPF, autonomías, inmigración y energía.",
+      "country": "es",
+      "category": "comparativa",
+      "categoryLabel": "Comparativa por Eje",
+      "axisId": "economia",
+      "relatedParties": [
+        "pp",
+        "vox"
+      ],
+      "keywords": [
+        "programa PP y Vox 29N",
+        "pacto PP Vox investidura 2026",
+        "diferencias programa PP vs Vox",
+        "medidas PP Vox vivienda impuestos autonomias"
+      ],
+      "publishedAt": "2026-11-30",
+      "updatedAt": "2026-11-30",
+      "readingMinutes": 8,
+      "sources": [
+        {
+          "label": "Programa Electoral PP 2026 — La Reconstrucción Nacional",
+          "url": "https://www.pp.es/wp-content/uploads/2026/11/PROGRAMA-ELECTORAL-PP-2026-LA-RECONSTRUCCION-NACIONAL.pdf"
+        },
+        {
+          "label": "Programa Electoral VOX — Es sentido común",
+          "url": "https://votasentidocomun.es"
+        },
+        {
+          "label": "Junta Electoral Central (JEC)",
+          "url": "https://www.juntaelectoralcentral.es"
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿En qué propuestas coinciden los programas oficiales de PP y VOX del 29-N 2026?",
+          "a": "Ambos programas proponen derogar la Ley de Vivienda estatal y eliminar los topes al alquiler, rechazar la reducción legal de jornada a 37,5 horas, aplicar la regla desreguladora 1x3, prorrogar las centrales nucleares, sustituir la LOMLOE por una EBAU única con español vehicular, prohibir regularizaciones masivas e indultos por corrupción y elegir directamente a los 12 vocales judiciales del CGPJ por los jueces."
+        },
+        {
+          "q": "¿Cuáles son las principales diferencias programáticas entre PP y VOX ante la investidura?",
+          "a": "Difieren en el modelo territorial (PP mantiene las autonomías con reforma multilateral en el CPFF frente al Estado unitario sin cámaras ni policías autonómicas de VOX), fiscalidad (deflactación de IRPF y exención juvenil de 4 años del PP frente a rebaja por hijos y tasa a remesas en VOX), Pacto Verde y acuerdo UE-Mercosur (derogación y veto expreso en VOX) e inmigración y derechos civiles (remigración, prioridad nacional, fin del arraigo y ley de violencia intrafamiliar en VOX frente a cupos laborales, ley de violencia vicaria y mantenimiento del modelo vigente de plazos del aborto en PP)."
+        },
+        {
+          "q": "¿Cuántos escaños suman PP y VOX en el Congreso tras el 29-N 2026?",
+          "a": "Según los datos provisionales al 99,9 % de escrutinio, PP (132 escaños) y VOX (52 escaños), junto con UPN (2 escaños en coalición con el PP), suman 186 escaños, diez por encima de la mayoría absoluta fijada en 176."
+        },
+        {
+          "q": "¿Dónde se pueden comparar los 8 ejes de PP y VOX lado a lado?",
+          "a": "En PolitiFácil España puedes abrir directamente la comparativa cara a cara PP vs VOX (/es/comparar/pp-vs-vox) o usar el comparador general (/es/comparador) con citas y fuentes literales."
+        }
+      ]
+    },
+    {
+      "slug": "resultados-elecciones-29n-2026-espana-escanos-investidura",
+      "url": "https://politifacil.com/articulos/resultados-elecciones-29n-2026-espana-escanos-investidura",
+      "path": "/articulos/resultados-elecciones-29n-2026-espana-escanos-investidura",
+      "title": "Resultados elecciones 29-N 2026 en España: reparto de escaños, Senado y aritmética de investidura",
+      "description": "Datos provisionales del escrutinio 29-N 2026 en España: PP (132), PSOE (116), VOX (52), ERC (11), Frente Amplio (10), participación del 79,52 % y claves del Congreso y Senado.",
+      "country": "es",
+      "category": "datos",
+      "categoryLabel": "Datos Oficiales",
+      "axisId": "territorial",
+      "relatedParties": [
+        "pp",
+        "psoe",
+        "vox",
+        "frente-amplio",
+        "podemos",
+        "salf"
+      ],
+      "keywords": [
+        "resultados elecciones 29N 2026",
+        "escaños Congreso 29N",
+        "mayoria absoluta PP Vox",
+        "resultados Senado 29N España",
+        "participacion 29N"
+      ],
+      "publishedAt": "2026-11-30",
+      "updatedAt": "2026-11-30",
+      "readingMinutes": 5,
+      "sources": [
+        {
+          "label": "Ministerio del Interior — Elecciones Generales",
+          "url": "https://www.interior.gob.es"
+        },
+        {
+          "label": "Junta Electoral Central (JEC)",
+          "url": "https://www.juntaelectoralcentral.es"
+        },
+        {
+          "label": "Congreso de los Diputados",
+          "url": "https://www.congreso.es"
+        },
+        {
+          "label": "Senado de España",
+          "url": "https://www.senado.es"
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Qué partido ganó las elecciones del 29-N 2026 en España y cuántos escaños obtuvo cada bloque?",
+          "a": "Con el escrutinio provisional en torno al 99,9 %, el PP ganó con 132 escaños (32,53 %), seguido del PSOE con 116 (28,87 %), VOX con 52 (16,10 %), ERC con 11 (3,00 %) y Frente Amplio con 10 (5,07 %). El bloque de PP (132), VOX (52) y UPN (2) suma 186 escaños sobre la mayoría absoluta de 176."
+        },
+        {
+          "q": "¿Por qué SALF con 461.630 votos y Podemos obtuvieron 0 escaños en el Congreso?",
+          "a": "La ley electoral española reparte los 350 escaños en 52 circunscripciones provinciales mediante la fórmula D'Hondt y un umbral mínimo del 3 % por provincia. Cuando el voto estatal queda repartido entre muchas provincias sin alcanzar el cociente del último escaño provincial, candidaturas como SALF (461.630 votos, 1,63 %) o Podemos quedan sin representación frente a fuerzas más concentradas territorialmente."
+        },
+        {
+          "q": "¿Cuál es el resultado provisional del Senado en las elecciones del 29-N 2026?",
+          "a": "El Partido Popular obtuvo mayoría absoluta en el Senado con 126 senadores de elección directa en solitario, a los que se suman los senadores elegidos en coalición con UPN."
+        },
+        {
+          "q": "¿Dónde se pueden comparar los programas oficiales de los partidos tras el 29-N?",
+          "a": "En PolitiFácil España (/es/comparador) es posible contrastar los ocho ejes programáticos oficiales de cada candidatura, revisar el cara a cara PP vs VOX (/es/comparar/pp-vs-vox) o consultar el bloque territorial (/es/territorios)."
+        }
+      ]
+    },
+    {
+      "slug": "guia-practica-elecciones-29n-espana-2026",
+      "url": "https://politifacil.com/articulos/guia-practica-elecciones-29n-espana-2026",
+      "path": "/articulos/guia-practica-elecciones-29n-espana-2026",
+      "title": "Guía práctica de las elecciones generales en España (29-N 2026): escaños, censo y candidaturas",
+      "description": "Resumen neutral de las elecciones generales del 29 de noviembre de 2026 en España: 350 escaños al Congreso, 208 al Senado, censo oficial y fuerzas principales.",
+      "country": "es",
+      "category": "guia-voto",
+      "categoryLabel": "Guía de Voto",
+      "axisId": "vivienda",
+      "relatedParties": [
+        "psoe",
+        "pp",
+        "vox",
+        "frente-amplio",
+        "podemos",
+        "salf"
+      ],
+      "keywords": [
+        "elecciones 29N España",
+        "guia voto 29 noviembre 2026",
+        "350 escaños Congreso",
+        "programas electorales España"
+      ],
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-11-30",
+      "readingMinutes": 3,
+      "sources": [
+        {
+          "label": "Boletín Oficial del Estado — Real Decreto 806/2026, de 5 de octubre",
+          "url": "https://www.boe.es"
+        },
+        {
+          "label": "Junta Electoral Central (JEC)",
+          "url": "https://www.juntaelectoralcentral.es"
+        },
+        {
+          "label": "Instituto Nacional de Estadística — Censo Electoral",
+          "url": "https://www.ine.es"
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Cuándo se celebran las elecciones generales 29-N en España y qué decreto las convoca?",
+          "a": "La jornada de votación es el domingo 29 de noviembre de 2026 desde las 09:00 hasta las 20:00 (hora peninsular), convocada mediante el Real Decreto 806/2026, de 5 de octubre."
+        },
+        {
+          "q": "¿Cuántos escaños se eligen al Congreso de los Diputados y al Senado?",
+          "a": "Se eligen 350 escaños al Congreso de los Diputados (donde la mayoría absoluta se sitúa en 176 escaños) y 208 senadores de elección directa."
+        },
+        {
+          "q": "¿Cuántos electores figuran en el censo electoral oficial?",
+          "a": "El censo electoral recogido para la convocatoria asciende a 38.728.356 personas con derecho a voto."
+        },
+        {
+          "q": "¿Cómo puedo comparar los programas de los partidos sin ver siglas ni colores?",
+          "a": "En la edición España 29-N de PolitiFácil puedes activar el comparador a ciegas en cualquiera de los 8 ejes temáticos o responder al test de 10 escenarios sin nombres de partidos."
+        }
+      ]
+    },
     {
       "slug": "como-funcionan-elecciones-argentina-2027-guia-completa",
       "url": "https://politifacil.com/articulos/como-funcionan-elecciones-argentina-2027-guia-completa",
@@ -58,66 +239,6 @@
         {
           "q": "¿Cómo comparar las propuestas de Argentina 2027 en PolitiFácil?",
           "a": "En /ar puedes consultar las 6 fuerzas nacionales y 5 bloques provinciales a lo largo de 8 ejes, leer 18 citas literales de 2025–2026 y realizar el test de 10 escenarios sin siglas."
-        }
-      ]
-    },
-    {
-      "slug": "guia-practica-elecciones-29n-espana-2026",
-      "url": "https://politifacil.com/articulos/guia-practica-elecciones-29n-espana-2026",
-      "path": "/articulos/guia-practica-elecciones-29n-espana-2026",
-      "title": "Guía práctica de las elecciones generales en España (29-N 2026): escaños, censo y candidaturas",
-      "description": "Resumen neutral de las elecciones generales del 29 de noviembre de 2026 en España: 350 escaños al Congreso, 208 al Senado, censo oficial y fuerzas principales.",
-      "country": "es",
-      "category": "guia-voto",
-      "categoryLabel": "Guía de Voto",
-      "axisId": "vivienda",
-      "relatedParties": [
-        "psoe",
-        "pp",
-        "vox",
-        "frente-amplio",
-        "podemos",
-        "salf"
-      ],
-      "keywords": [
-        "elecciones 29N España",
-        "guia voto 29 noviembre 2026",
-        "350 escaños Congreso",
-        "programas electorales España"
-      ],
-      "publishedAt": "2026-11-26",
-      "updatedAt": "2026-11-26",
-      "readingMinutes": 2,
-      "sources": [
-        {
-          "label": "Boletín Oficial del Estado — Real Decreto 806/2026, de 5 de octubre",
-          "url": "https://www.boe.es"
-        },
-        {
-          "label": "Junta Electoral Central (JEC)",
-          "url": "https://www.juntaelectoralcentral.es"
-        },
-        {
-          "label": "Instituto Nacional de Estadística — Censo Electoral",
-          "url": "https://www.ine.es"
-        }
-      ],
-      "faq": [
-        {
-          "q": "¿Cuándo se celebran las elecciones generales 29-N en España y qué decreto las convoca?",
-          "a": "La jornada de votación es el domingo 29 de noviembre de 2026 desde las 09:00 hasta las 20:00 (hora peninsular), convocada mediante el Real Decreto 806/2026, de 5 de octubre."
-        },
-        {
-          "q": "¿Cuántos escaños se eligen al Congreso de los Diputados y al Senado?",
-          "a": "Se eligen 350 escaños al Congreso de los Diputados (donde la mayoría absoluta se sitúa en 176 escaños) y 208 senadores de elección directa."
-        },
-        {
-          "q": "¿Cuántos electores figuran en el censo electoral oficial?",
-          "a": "El censo electoral recogido para la convocatoria asciende a 38.728.356 personas con derecho a voto."
-        },
-        {
-          "q": "¿Cómo puedo comparar los programas de los partidos sin ver siglas ni colores?",
-          "a": "En la edición España 29-N de PolitiFácil puedes activar el comparador a ciegas en cualquiera de los 8 ejes temáticos o responder al test de 10 escenarios sin nombres de partidos."
         }
       ]
     },

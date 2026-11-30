@@ -27,6 +27,39 @@ const ELECTION_DATA = {
     shareTitle: 'Mi Brújula Electoral 29-N',
   },
 
+  electionResults: {
+    statusLabel: 'Escrutinio provisional (~99,9 %)',
+    turnoutPct: 79.52,
+    turnoutDeltaLabel: '+12,93 pts vs 2023',
+    totalSeatsCongress: 350,
+    majorityThreshold: 176,
+    majoritySummary: 'PP (132) + VOX (52) + UPN (2) = 186 escaños',
+    senateSummary: 'Mayoría absoluta del PP en el Senado (126 senadores de elección directa + coalición UPN)',
+    congressSeats: [
+      { id: 'pp', name: 'PP', seats: 132, votes: 9203551, pct: 32.53, color: '#0284c7' },
+      { id: 'psoe', name: 'PSOE', seats: 116, votes: 8168941, pct: 28.87, color: '#dc2626' },
+      { id: 'vox', name: 'VOX', seats: 52, votes: 4555225, pct: 16.10, color: '#16a34a' },
+      { id: 'erc', name: 'ERC', seats: 11, votes: 848044, pct: 3.00, color: '#f59e0b', territorial: true },
+      { id: 'frente-amplio', name: 'Frente Amplio', seats: 10, votes: 1432961, pct: 5.07, color: '#d97706' },
+      { id: 'eh-bildu', name: 'EH Bildu', seats: 7, votes: 514281, pct: 1.82, color: '#0f766e', territorial: true },
+      { id: 'junts', name: 'Junts', seats: 5, votes: 428390, pct: 1.51, color: '#0ea5e9', territorial: true },
+      { name: 'Adelante Andalucía', seats: 4, votes: 540279, pct: 1.91, color: '#10b981' },
+      { name: 'Compromís (Compromís-EUPV-Podem-ERPV)', seats: 3, votes: 395360, pct: 1.39, color: '#ea580c' },
+      { id: 'bng', name: 'BNG', seats: 3, votes: 286456, pct: 1.01, color: '#2563eb', territorial: true },
+      { id: 'eaj-pnv', name: 'EAJ-PNV', seats: 3, votes: 257067, pct: 0.91, color: '#15803d', territorial: true },
+      { name: 'Coalición Canaria (CCa)', seats: 2, votes: 127697, pct: 0.45, color: '#ca8a04' },
+      { name: 'UPN (coalición con PP)', seats: 2, votes: 118540, pct: 0.41, color: '#1d4ed8' },
+    ],
+    withoutSeats: [
+      { id: 'salf', name: 'SALF', seats: 0, votes: 461630, pct: 1.63, color: '#334155' },
+      { id: 'podemos', name: 'Podemos', seats: 0, note: 'Sin representación propia en el Congreso', color: '#7c3aed' },
+    ],
+    sources: [
+      { label: 'Ministerio del Interior', url: 'https://www.interior.gob.es' },
+      { label: 'Junta Electoral Central (JEC)', url: 'https://www.juntaelectoralcentral.es' },
+    ],
+  },
+
   axes: [
     { id: 'vivienda', label: 'Vivienda y Alquiler', icon: '🏠' },
     { id: 'economia', label: 'Economía, Impuestos y Coste de la Vida', icon: '💶' },

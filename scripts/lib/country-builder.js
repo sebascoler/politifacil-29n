@@ -400,6 +400,98 @@ function buildCountrySite(context) {
       .join('\n');
   }
 
+  function renderElectionResultsCardHtml() {
+    const res = data.electionResults;
+    if (!res || !Array.isArray(res.congressSeats) || res.congressSeats.length === 0) {
+      return '';
+    }
+
+    const turnoutStr = Number(res.turnoutPct || 0).toFixed(2).replace('.', ',');
+    const turnoutDeltaShort = String(res.turnoutDeltaLabel || '').replace(' vs 2023', '');
+    const maxSeats = Math.max(...res.congressSeats.map((item) => item.seats || 0), 1);
+
+    const kpiPills = [
+      `Participación: ${turnoutStr} %${turnoutDeltaShort ? ` (${turnoutDeltaShort})` : ''}`,
+      `Mayoría absoluta: ${res.majorityThreshold || 176} escaños`,
+      'PP + VOX + UPN: 186 escaños',
+      'Senado: Mayoría absoluta PP (126)',
+    ];
+
+    const seatsRowsHtml = res.congressSeats
+      .map((item) => {
+        const barPct = ((item.seats / maxSeats) * 100).toFixed(1);
+        const votesStr = typeof item.votes === 'number' ? item.votes.toLocaleString('es-ES') : '';
+        const pctStr = typeof item.pct === 'number' ? item.pct.toFixed(2).replace('.', ',') : '';
+        const targetHref = item.id
+          ? href(item.territorial ? `/territorios/${item.id}` : `/partidos/${item.id}`)
+          : null;
+        const nameHtml = targetHref
+          ? `<a class="results-party-link" href="${escapeHtml(targetHref)}"><span class="color-swatch" style="background:${escapeHtml(item.color)}"></span>${escapeHtml(item.name)}</a>`
+          : `<span class="results-party-name"><span class="color-swatch" style="background:${escapeHtml(item.color)}"></span>${escapeHtml(item.name)}</span>`;
+
+        return `
+          <div class="results-seat-row">
+            <div class="results-seat-head">
+              ${nameHtml}
+              <span class="results-seat-meta"><strong>${item.seats}</strong> ${item.seats === 1 ? 'escaño' : 'escaños'} · ${escapeHtml(votesStr)} votos · ${escapeHtml(pctStr)} %</span>
+            </div>
+            <div class="results-seat-bar-track" aria-hidden="true">
+              <div class="results-seat-bar-fill" style="width:${barPct}%; background:${escapeHtml(item.color)};"></div>
+            </div>
+          </div>`;
+      })
+      .join('\n');
+
+    const withoutSeatsParts = (res.withoutSeats || []).map((item) => {
+      const targetHref = item.id ? href(`/partidos/${item.id}`) : null;
+      const label = targetHref
+        ? `<a href="${escapeHtml(targetHref)}"><strong>${escapeHtml(item.name)}</strong></a>`
+        : `<strong>${escapeHtml(item.name)}</strong>`;
+      if (typeof item.votes === 'number' && typeof item.pct === 'number') {
+        const votesStr = item.votes.toLocaleString('es-ES');
+        const pctStr = item.pct.toFixed(2).replace('.', ',');
+        return `${label} (${votesStr} votos · ${pctStr} % · ${item.seats} escaños)`;
+      }
+      return `${label} (${item.seats} escaños${item.note ? `: ${escapeHtml(item.note.toLowerCase())}` : ''})`;
+    });
+
+    const sourcesHtml = (res.sources || [])
+      .map(
+        (src) =>
+          `<a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(src.label)}</a>`
+      )
+      .join(' · ');
+
+    return `
+      <section class="card results-29n-card" aria-labelledby="heading-results-29n">
+        <div class="results-29n-header">
+          <div>
+            <span class="eyebrow">Resultados Provisionales Oficiales · 29-N 2026</span>
+            <h2 id="heading-results-29n">Resultados de las Elecciones Generales 29-N: Congreso (${res.totalSeatsCongress || 350}) y Senado</h2>
+            <p class="muted-text">${escapeHtml(res.statusLabel || 'Escrutinio provisional (~99,9 %)')} · ${escapeHtml(res.majoritySummary || '')} · ${escapeHtml(res.senateSummary || '')}</p>
+          </div>
+        </div>
+
+        <div class="results-kpi-row">
+          ${kpiPills.map((pill) => `<span class="results-kpi-pill">${escapeHtml(pill)}</span>`).join('\n          ')}
+        </div>
+
+        <div class="results-seats-grid">
+          ${seatsRowsHtml}
+        </div>
+
+        <p class="results-footnote">
+          ${withoutSeatsParts.length > 0 ? `Formaciones estatales del comparador sin escaño: ${withoutSeatsParts.join(' · ')}. ` : ''}${sourcesHtml ? `Fuentes oficiales: ${sourcesHtml}.` : ''}
+        </p>
+
+        <div class="results-actions">
+          <a class="btn btn-primary" href="${escapeHtml(href('/comparar/pp-vs-vox'))}">Contrastar programas PP vs VOX →</a>
+          <a class="btn" href="/articulos/resultados-elecciones-29n-2026-espana-escanos-investidura">Leer análisis completo de resultados 29-N →</a>
+          <a class="btn" href="/articulos/que-prometieron-pp-y-vox-29n-coincidencias-y-diferencias-investidura">Qué prometieron PP y VOX para la investidura →</a>
+        </div>
+      </section>`;
+  }
+
   function renderSimilarityPanelHtml(axisId, leftId = defaultLeftId, rightId = defaultRightId) {
     const axis = getAxis(axisId);
     const comp = data.axisComparisons[axisId] || { similarities: [], differences: [] };
@@ -703,11 +795,11 @@ function buildCountrySite(context) {
 
   function buildHomeHeadBlock() {
     const title = isSpain
-      ? 'PolitiFácil 29-N | Comparador Electoral Neutral y Test de Afinidad en España'
+      ? 'PolitiFácil 29-N | Resultados 29-N, Comparador Electoral Neutral y Test de Afinidad en España'
       : (meta.sectionTitles && meta.sectionTitles['arco-overview']) ||
         `${meta.title} | Comparador Electoral Neutral y Test de Afinidad en ${countryConfig.name}`;
     const description = isSpain
-      ? 'Plataforma neutral, visual y sin sesgos para entender las propuestas oficiales, el estilo comunicativo y las entrevistas de los candidatos en las elecciones generales de España del 29 de noviembre de 2026.'
+      ? 'Resultados 29-N (350 escaños al Congreso y Senado) y plataforma neutral, visual y sin sesgos para entender las propuestas oficiales, el estilo comunicativo y las entrevistas de los candidatos en las elecciones generales de España del 29 de noviembre de 2026.'
       : `Plataforma neutral, visual y sin sesgos para comparar las plataformas oficiales, el estilo comunicativo, las entrevistas literales y realizar el test de afinidad de 10 escenarios en ${countryConfig.name} rumbo a las elecciones de 2027.`;
     const canonicalHome = absUrl('/');
 
@@ -914,11 +1006,11 @@ ${safeJsonLd(jsonLd)}
 
   function generateCountryHomeIndexHtml() {
     const title = isSpain
-      ? 'PolitiFácil 29-N | Comparador Electoral Neutral y Test de Afinidad en España'
+      ? 'PolitiFácil 29-N | Resultados 29-N, Comparador Electoral Neutral y Test de Afinidad en España'
       : (meta.sectionTitles && meta.sectionTitles['arco-overview']) ||
         `${meta.title} | Comparador Electoral Neutral y Test de Afinidad en ${countryConfig.name}`;
     const description = isSpain
-      ? 'Plataforma neutral, visual y sin sesgos para entender las propuestas oficiales, el estilo comunicativo y las entrevistas de los candidatos en las elecciones generales de España del 29 de noviembre de 2026.'
+      ? 'Resultados 29-N (350 escaños al Congreso y Senado) y plataforma neutral, visual y sin sesgos para entender las propuestas oficiales, el estilo comunicativo y las entrevistas de los candidatos en las elecciones generales de España del 29 de noviembre de 2026.'
       : `Plataforma neutral, visual y sin sesgos para entender las plataformas oficiales, el estilo comunicativo y las entrevistas de los referentes políticos de ${countryConfig.name} rumbo a 2027.`;
 
     const topbarHtml = renderPortalTopbar({
@@ -930,9 +1022,11 @@ ${safeJsonLd(jsonLd)}
       rootMode,
     });
 
-    const countdownStatic = isSpain
-      ? '29 de noviembre de 2026 · 350 escaños al Congreso'
-      : `${meta.electionDateDisplay || '24 de octubre de 2027'} · ${meta.chamberSummary}`;
+    const countdownStatic = data.electionResults
+      ? 'Resultados 29-N 2026 · Participación 79,52 % · 350 escaños'
+      : isSpain
+        ? '29 de noviembre de 2026 · 350 escaños al Congreso'
+        : `${meta.electionDateDisplay || '24 de octubre de 2027'} · ${meta.chamberSummary}`;
     const avgFormatted = Number(seedStats.averageScore || 50).toFixed(1).replace('.', ',');
     const countFormatted = (seedStats.totalParticipants || 0).toLocaleString('es-ES');
 
@@ -1026,6 +1120,8 @@ ${buildHomeHeadBlock()}
           <button class="seg-btn" data-sort="random" type="button">${escapeHtml(strings.arc.sortRandom)}</button>
         </div>
       </div>
+
+      ${renderElectionResultsCardHtml()}
 
       <div class="arc-card card">
         <div class="arc-card-header">
@@ -1392,9 +1488,11 @@ ${renderSeoHubHtml()}
       rootMode,
     });
 
-    const countdownStatic = isSpain
-      ? `29 de noviembre de 2026 · ${meta.seatsCongress} escaños al Congreso`
-      : `${meta.electionDateDisplay || '24 de octubre de 2027'} · ${meta.chamberSummary}`;
+    const countdownStatic = data.electionResults
+      ? 'Resultados 29-N 2026 · Participación 79,52 % · 350 escaños'
+      : isSpain
+        ? `29 de noviembre de 2026 · ${meta.seatsCongress} escaños al Congreso`
+        : `${meta.electionDateDisplay || '24 de octubre de 2027'} · ${meta.chamberSummary}`;
 
     return `<!DOCTYPE html>
 <html lang="${escapeHtml(htmlLang)}" data-theme="light">
