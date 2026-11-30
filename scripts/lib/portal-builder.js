@@ -886,6 +886,7 @@ function buildCalendarPage(context) {
               price: '0',
               priceCurrency: 'USD',
               availability: 'https://schema.org/InStock',
+              validFrom: '2026-01-01T00:00:00Z',
               url: ev.portalCountryId
                 ? `${siteUrl}${getCountryBasePath(ev.portalCountryId, rootMode) || '/'}`
                 : canonicalUrl,

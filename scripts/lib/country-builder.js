@@ -892,6 +892,7 @@ function buildCountrySite(context) {
               price: '0',
               priceCurrency: countryConfig.currency || 'EUR',
               availability: 'https://schema.org/InStock',
+              validFrom: '2026-01-01T00:00:00Z',
               url: canonicalHome,
             },
             description: `${meta.decree}. ${meta.seatsCongress} ${strings.vocab.seatUnit} en cámara baja y ${meta.seatsSenate} en Senado.`,
