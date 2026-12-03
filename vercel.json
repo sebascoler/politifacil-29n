@@ -5,6 +5,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/(.*)",
@@ -26,6 +27,17 @@
         }
       ],
       "destination": "https://politifacil.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "section"
+        }
+      ],
+      "destination": "/es",
       "permanent": true
     },
     { "source": "/portal", "destination": "/", "permanent": true },

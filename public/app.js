@@ -42,7 +42,7 @@
   function countryHomeUrl(queryString = '') {
     const base = BASE_PATH ? `${BASE_PATH}` : '/';
     if (!queryString) return base;
-    return BASE_PATH ? `${BASE_PATH}?${queryString}` : `/?${queryString}`;
+    return `${base}#${queryString}`;
   }
 
   const defaultSelectedPartyId =
@@ -593,9 +593,20 @@
     if (icon) icon.textContent = state.theme === 'dark' ? '☀' : '◐';
   }
 
-  function parseUrlParams(isPopstate = false) {
+  function getRouteParams() {
     const params = new URLSearchParams(window.location.search);
-    const hash = (window.location.hash || '').replace(/^#/, '').trim();
+    const rawHash = (window.location.hash || '').replace(/^#/, '').trim();
+    if (rawHash.includes('=')) {
+      const hashParams = new URLSearchParams(rawHash);
+      hashParams.forEach((value, key) => {
+        params.set(key, value);
+      });
+    }
+    return { params, hash: rawHash };
+  }
+
+  function parseUrlParams(isPopstate = false) {
+    const { params, hash } = getRouteParams();
     const rawSection = params.get('section');
 
     let targetSection = 'arco-overview';
@@ -697,28 +708,38 @@
         normalizedPath === `${BASE_PATH}/index.html` ||
         (BASE_PATH === '' && normalizedPath === '/index.html');
       if (isCountryHome) {
-        const params = new URLSearchParams(window.location.search);
+        const searchParams = new URLSearchParams(window.location.search);
+        const spaKeys = ['section', 'resultado', 'top', 'afinidad', 'axis', 'left', 'right', 'blind', 'party'];
+        spaKeys.forEach((k) => searchParams.delete(k));
+
+        const { params: hashParams } = getRouteParams();
+        Array.from(hashParams.keys()).forEach((k) => {
+          if (!spaKeys.includes(k)) {
+            hashParams.delete(k);
+          }
+        });
         if (resolvedSection !== 'test-afinidad') {
-          params.delete('resultado');
-          params.delete('top');
-          params.delete('afinidad');
+          hashParams.delete('resultado');
+          hashParams.delete('top');
+          hashParams.delete('afinidad');
         }
         if (resolvedSection !== 'comparador') {
-          params.delete('axis');
-          params.delete('left');
-          params.delete('right');
-          params.delete('blind');
+          hashParams.delete('axis');
+          hashParams.delete('left');
+          hashParams.delete('right');
+          hashParams.delete('blind');
         }
         if (resolvedSection !== 'arco-overview' && resolvedSection !== 'entrevistas') {
-          params.delete('party');
+          hashParams.delete('party');
         }
         if (resolvedSection === 'arco-overview') {
-          params.delete('section');
+          hashParams.delete('section');
         } else {
-          params.set('section', resolvedSection);
+          hashParams.set('section', resolvedSection);
         }
-        const qs = params.toString();
-        const nextUrl = countryHomeUrl(qs);
+        const nextSearch = searchParams.toString() ? `?${searchParams.toString()}` : '';
+        const nextHash = hashParams.toString() ? `#${hashParams.toString()}` : '';
+        const nextUrl = `${homePath}${nextSearch}${nextHash}`;
         const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
         if (nextUrl !== currentUrl) {
           window.history.pushState({ section: resolvedSection }, '', nextUrl);
@@ -2316,14 +2337,16 @@
       saveState();
     });
 
-    window.addEventListener('popstate', () => {
+    const syncRouteFromUrl = () => {
       parseUrlParams(true);
       renderOverviewSection();
       renderComparatorSection();
       renderInterviewsSection();
       renderQuizSection();
       switchSection(state.activeSection, { updateHistory: false, scroll: false });
-    });
+    };
+    window.addEventListener('popstate', syncRouteFromUrl);
+    window.addEventListener('hashchange', syncRouteFromUrl);
   }
 
   function updateCountdown() {

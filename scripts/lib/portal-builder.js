@@ -279,8 +279,8 @@ function buildGlobalLandingPage(context) {
 
         <div class="card-actions">
           <a class="sbtn sbtn-solid" href="${escapeHtml(homeHref)}">Entrar en ${escapeHtml(c.name)} →</a>
-          <a class="sbtn" href="${escapeHtml(base ? `${base}?section=comparador` : '/?section=comparador')}">Comparador a Ciegas</a>
-          <a class="sbtn" href="${escapeHtml(base ? `${base}?section=test-afinidad` : '/?section=test-afinidad')}">Test 10 Escenarios</a>
+          <a class="sbtn" href="${escapeHtml(base ? `${base}#section=comparador` : '/#section=comparador')}">Comparador a Ciegas</a>
+          <a class="sbtn" href="${escapeHtml(base ? `${base}#section=test-afinidad` : '/#section=test-afinidad')}">Test 10 Escenarios</a>
           <a class="sbtn" href="${escapeHtml(base ? `${base}/entrevistas` : '/entrevistas')}">Entrevistas</a>
         </div>
       </article>`;

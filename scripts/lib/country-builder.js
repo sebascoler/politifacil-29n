@@ -139,7 +139,7 @@ function buildCountrySite(context) {
 
   function homeQueryUrl(queryString) {
     const base = basePath || '/';
-    return basePath ? `${base}?${queryString}` : `/?${queryString}`;
+    return `${base}#${queryString}`;
   }
 
   function absUrl(subpath) {

@@ -553,7 +553,7 @@ function buildRelatedToolsBox(article, context) {
 
   const links = [
     `<a class="sbtn sbtn-solid sbtn-sm" href="${escapeHtml(homeHref)}">${escapeHtml(meta.flag)} Abrir PolitiFácil ${escapeHtml(meta.name)}</a>`,
-    `<a class="sbtn sbtn-sm" href="${escapeHtml(`${homeHref}?section=test-afinidad`)}">🧭 Test de 10 Escenarios (sin siglas)</a>`,
+    `<a class="sbtn sbtn-sm" href="${escapeHtml(`${homeHref}#section=test-afinidad`)}">🧭 Test de 10 Escenarios (sin siglas)</a>`,
     `<a class="sbtn sbtn-sm" href="${escapeHtml(`${prefix}/entrevistas`)}">🎙️ Hemeroteca de Citas Literales</a>`,
   ];
 
