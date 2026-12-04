@@ -8603,6 +8603,652 @@
           }
         ]
       }
+    },
+    {
+      "date": "2026-12-04",
+      "checkedAt": "2026-12-04T08:02:57",
+      "dateRangeNote": "24h (Últimas 24 horas) · Acumulado (2026-11-17 – 2026-12-04)",
+      "ga4": {
+        "activeUsers": 587,
+        "newUsers": 587,
+        "sessions": 791,
+        "engagedSessions": 426,
+        "engagementRatePct": 53.86,
+        "views": 1324,
+        "viewsPerUser": 2.26,
+        "avgEngagementTimeLabel": "4 min 35 s",
+        "avgEngagementTimeSec": 275,
+        "totalEvents": 5990,
+        "keyEvents": 167,
+        "organicSearchSessions": 82,
+        "aiReferralSessions": 3,
+        "aiSources": [
+          {
+            "source": "chatgpt.com",
+            "sessions": 3,
+            "engagedSessions": 3
+          }
+        ],
+        "channels": [
+          {
+            "channel": "Direct",
+            "sourceMedium": "(direct) / (none)",
+            "sessions": 632,
+            "sharePct": 79.9,
+            "engagedSessions": 320,
+            "engagementRatePct": 50.63,
+            "avgEngagementTime": "3 min 07 s",
+            "events": 4687
+          },
+          {
+            "channel": "Organic Search",
+            "sourceMedium": "google / organic",
+            "sessions": 82,
+            "sharePct": 10.37,
+            "engagedSessions": 56,
+            "engagementRatePct": 68.29,
+            "avgEngagementTime": "2 min 37 s",
+            "events": 429
+          },
+          {
+            "channel": "Organic Social",
+            "sourceMedium": "reddit.com / referral",
+            "sessions": 54,
+            "sharePct": 6.83,
+            "engagedSessions": 34,
+            "engagementRatePct": 62.96,
+            "avgEngagementTime": "6 min 08 s",
+            "events": 625
+          },
+          {
+            "channel": "Organic Social",
+            "sourceMedium": "linkedin.com / referral",
+            "sessions": 9,
+            "sharePct": 1.14,
+            "engagedSessions": 6,
+            "engagementRatePct": 66.67,
+            "avgEngagementTime": "7 min 17 s",
+            "events": 129
+          },
+          {
+            "channel": "Referral",
+            "sourceMedium": "teams.public.onecdn.static.microsoft / referral",
+            "sessions": 5,
+            "sharePct": 0.63,
+            "engagedSessions": 5,
+            "engagementRatePct": 100,
+            "avgEngagementTime": "16 min 01 s",
+            "events": 81
+          },
+          {
+            "channel": "Unassigned",
+            "sourceMedium": "(not set)",
+            "sessions": 5,
+            "sharePct": 0.63,
+            "engagedSessions": 0,
+            "engagementRatePct": 0,
+            "avgEngagementTime": "1 min 39 s",
+            "events": 11
+          },
+          {
+            "channel": "AI Assistant",
+            "sourceMedium": "chatgpt.com / ai-assistant",
+            "sessions": 3,
+            "sharePct": 0.38,
+            "engagedSessions": 3,
+            "engagementRatePct": 100,
+            "avgEngagementTime": "42 s",
+            "events": 22
+          },
+          {
+            "channel": "Organic Social",
+            "sourceMedium": "old.reddit.com / referral",
+            "sessions": 1,
+            "sharePct": 0.13,
+            "engagedSessions": 1,
+            "engagementRatePct": 100,
+            "avgEngagementTime": "10 min 46 s",
+            "events": 6
+          }
+        ],
+        "landingPages": [
+          {
+            "path": "/",
+            "sessions": 364,
+            "activeUsers": 273,
+            "newUsers": 247,
+            "avgEngagementTime": "3 min 47 s"
+          },
+          {
+            "path": "/test-afinidad",
+            "sessions": 262,
+            "activeUsers": 241,
+            "newUsers": 240,
+            "avgEngagementTime": "5 min 50 s"
+          },
+          {
+            "path": "(not set)",
+            "sessions": 39,
+            "activeUsers": 29,
+            "newUsers": 0,
+            "avgEngagementTime": "18 s"
+          },
+          {
+            "path": "/es/comparar/pp-vs-vox",
+            "sessions": 19,
+            "activeUsers": 13,
+            "newUsers": 13,
+            "avgEngagementTime": "3 min 33 s"
+          },
+          {
+            "path": "/es/comparar/psoe-vs-pp",
+            "sessions": 11,
+            "activeUsers": 10,
+            "newUsers": 10,
+            "avgEngagementTime": "2 min 21 s"
+          },
+          {
+            "path": "/comparar/podemos-vs-frente-amplio",
+            "sessions": 10,
+            "activeUsers": 10,
+            "newUsers": 10,
+            "avgEngagementTime": "3 min 44 s"
+          },
+          {
+            "path": "/comparador",
+            "sessions": 6,
+            "activeUsers": 6,
+            "newUsers": 6,
+            "avgEngagementTime": "43 s"
+          },
+          {
+            "path": "/comparar/pp-vs-vox",
+            "sessions": 6,
+            "activeUsers": 6,
+            "newUsers": 6,
+            "avgEngagementTime": "2 min 49 s"
+          },
+          {
+            "path": "/propuestas/empleo",
+            "sessions": 6,
+            "activeUsers": 1,
+            "newUsers": 0,
+            "avgEngagementTime": "2 s"
+          },
+          {
+            "path": "/articulos/que-prometieron-pp-y-vox-29n-coincidencias-y-diferencias-investidura",
+            "sessions": 4,
+            "activeUsers": 4,
+            "newUsers": 4,
+            "avgEngagementTime": "56 s"
+          }
+        ],
+        "pagesAndScreens": [
+          {
+            "path": "/",
+            "views": 724,
+            "activeUsers": 418,
+            "avgEngagementTime": "5 min 38 s",
+            "events": 3957
+          },
+          {
+            "path": "/test-afinidad",
+            "views": 378,
+            "activeUsers": 246,
+            "avgEngagementTime": "22 s",
+            "events": 1291
+          },
+          {
+            "path": "/es/comparar/pp-vs-vox",
+            "views": 20,
+            "activeUsers": 13,
+            "avgEngagementTime": "2 min 19 s",
+            "events": 68
+          },
+          {
+            "path": "/comparador",
+            "views": 14,
+            "activeUsers": 12,
+            "avgEngagementTime": "20 s",
+            "events": 39
+          },
+          {
+            "path": "/comparar/podemos-vs-frente-amplio",
+            "views": 12,
+            "activeUsers": 11,
+            "avgEngagementTime": "3 min 13 s",
+            "events": 48
+          },
+          {
+            "path": "/es/comparar/psoe-vs-pp",
+            "views": 12,
+            "activeUsers": 10,
+            "avgEngagementTime": "2 min 21 s",
+            "events": 43
+          },
+          {
+            "path": "/propuestas/vivienda",
+            "views": 11,
+            "activeUsers": 8,
+            "avgEngagementTime": "20 s",
+            "events": 27
+          },
+          {
+            "path": "/ar",
+            "views": 10,
+            "activeUsers": 8,
+            "avgEngagementTime": "1 min 40 s",
+            "events": 43
+          },
+          {
+            "path": "/comparar/pp-vs-vox",
+            "views": 8,
+            "activeUsers": 8,
+            "avgEngagementTime": "1 min 57 s",
+            "events": 32
+          },
+          {
+            "path": "/calendario",
+            "views": 7,
+            "activeUsers": 5,
+            "avgEngagementTime": "43 s",
+            "events": 20
+          }
+        ],
+        "keyEventBreakdown": {
+          "quiz_complete": 125,
+          "quiz_start": 152,
+          "quiz_step_answer": 1705,
+          "blind_reveal": 23,
+          "blind_pick_toggle": 49,
+          "share_result": 15,
+          "ai_referral_visit": 4,
+          "section_view": 97,
+          "comparator_interaction": 96,
+          "party_inspect": 36,
+          "interview_filter": 2,
+          "static_cta_click": 123,
+          "official_source_click": 9
+        }
+      },
+      "ga4Last24h": {
+        "activeUsers": 10,
+        "newUsers": 9,
+        "sessions": 12,
+        "engagedSessions": 2,
+        "engagementRatePct": 16.67,
+        "views": 11,
+        "viewsPerUser": 1.1,
+        "avgEngagementTimeLabel": "10 s",
+        "avgEngagementTimeSec": 10,
+        "totalEvents": 39,
+        "keyEvents": 1,
+        "organicSearchSessions": 1,
+        "aiReferralSessions": 0,
+        "aiSources": [],
+        "channels": [
+          {
+            "channel": "Direct",
+            "sourceMedium": "(direct) / (none)",
+            "sessions": 11,
+            "sharePct": 91.67,
+            "engagedSessions": 1,
+            "engagementRatePct": 9.09,
+            "avgEngagementTime": "6 s",
+            "events": 35
+          },
+          {
+            "channel": "Organic Search",
+            "sourceMedium": "google / organic",
+            "sessions": 1,
+            "sharePct": 8.33,
+            "engagedSessions": 1,
+            "engagementRatePct": 100,
+            "avgEngagementTime": "29 s",
+            "events": 4
+          },
+          {
+            "channel": "GEO / Motores de IA",
+            "sourceMedium": "chatgpt / perplexity / gemini / claude",
+            "sessions": 0,
+            "sharePct": 0,
+            "engagedSessions": 0,
+            "engagementRatePct": 0,
+            "avgEngagementTime": "0 s",
+            "events": 0
+          }
+        ],
+        "landingPages": [
+          {
+            "path": "/",
+            "sessions": 8,
+            "activeUsers": 8,
+            "newUsers": 8,
+            "avgEngagementTime": "0 s"
+          },
+          {
+            "path": "/es/comparar/pp-vs-vox",
+            "sessions": 3,
+            "activeUsers": 1,
+            "newUsers": 1,
+            "avgEngagementTime": "29 s"
+          },
+          {
+            "path": "(not set)",
+            "sessions": 1,
+            "activeUsers": 1,
+            "newUsers": 0,
+            "avgEngagementTime": "1 min 11 s"
+          }
+        ],
+        "pagesAndScreens": [
+          {
+            "path": "/",
+            "views": 8,
+            "activeUsers": 8,
+            "avgEngagementTime": "0 s",
+            "events": 24
+          },
+          {
+            "path": "/es/comparar/pp-vs-vox",
+            "views": 3,
+            "activeUsers": 1,
+            "avgEngagementTime": "29 s",
+            "events": 8
+          },
+          {
+            "path": "/es",
+            "views": 0,
+            "activeUsers": 1,
+            "avgEngagementTime": "1 min 11 s",
+            "events": 7
+          }
+        ],
+        "keyEventBreakdown": {
+          "quiz_complete": 1,
+          "quiz_start": 0,
+          "quiz_step_answer": 4,
+          "blind_reveal": 0,
+          "blind_pick_toggle": 0,
+          "share_result": 0,
+          "ai_referral_visit": 0,
+          "section_view": 0,
+          "comparator_interaction": 0,
+          "party_inspect": 0,
+          "interview_filter": 0,
+          "static_cta_click": 0,
+          "official_source_click": 0
+        },
+        "windowLabel": "Últimas 24 horas",
+        "windowRange": "2026120309 – 2026120408"
+      },
+      "gsc": {
+        "status": "ready",
+        "statusMessage": "Datos consolidados desde Google Search Console API",
+        "clicks": 35,
+        "impressions": 1913,
+        "ctrPct": 1.83,
+        "avgPosition": 9.3,
+        "indexedPages": 0,
+        "notIndexedPages": 88,
+        "indexingReasons": [],
+        "sitemap": {
+          "url": "/sitemap.xml",
+          "status": "Correcto",
+          "submittedDate": "2026-11-26",
+          "lastReadDate": "2026-12-02",
+          "discoveredUrls": 88
+        },
+        "robotsTxtStatus": "Válidas",
+        "topQueries": [
+          {
+            "query": "afinidad politica argentina",
+            "clicks": 1,
+            "impressions": 2,
+            "ctrPct": 50,
+            "position": 7
+          },
+          {
+            "query": "diferencia entre frente amplio y podemos",
+            "clicks": 1,
+            "impressions": 2,
+            "ctrPct": 50,
+            "position": 4.5
+          },
+          {
+            "query": "programa electoral pp y vox",
+            "clicks": 1,
+            "impressions": 5,
+            "ctrPct": 20,
+            "position": 9.4
+          },
+          {
+            "query": "salf vs vox",
+            "clicks": 1,
+            "impressions": 11,
+            "ctrPct": 9.09,
+            "position": 7.1
+          },
+          {
+            "query": "test afinidad politica argentina",
+            "clicks": 1,
+            "impressions": 1,
+            "ctrPct": 100,
+            "position": 5
+          },
+          {
+            "query": "100 medidas vox",
+            "clicks": 0,
+            "impressions": 1,
+            "ctrPct": 0,
+            "position": 53
+          },
+          {
+            "query": "alberto nuñez feijoo propuestas",
+            "clicks": 0,
+            "impressions": 1,
+            "ctrPct": 0,
+            "position": 10
+          },
+          {
+            "query": "alberto núñez feijóo propuestas",
+            "clicks": 0,
+            "impressions": 1,
+            "ctrPct": 0,
+            "position": 10
+          },
+          {
+            "query": "alvise propuesta",
+            "clicks": 0,
+            "impressions": 1,
+            "ctrPct": 0,
+            "position": 9
+          },
+          {
+            "query": "alvise pérez programa politico",
+            "clicks": 0,
+            "impressions": 1,
+            "ctrPct": 0,
+            "position": 10
+          },
+          {
+            "query": "amplio",
+            "clicks": 0,
+            "impressions": 1,
+            "ctrPct": 0,
+            "position": 69
+          },
+          {
+            "query": "arco parlamentario 2026",
+            "clicks": 0,
+            "impressions": 1,
+            "ctrPct": 0,
+            "position": 9
+          },
+          {
+            "query": "bng 29 n",
+            "clicks": 0,
+            "impressions": 1,
+            "ctrPct": 0,
+            "position": 9
+          },
+          {
+            "query": "bng 29n",
+            "clicks": 0,
+            "impressions": 1,
+            "ctrPct": 0,
+            "position": 11
+          },
+          {
+            "query": "candidato de salf",
+            "clicks": 0,
+            "impressions": 2,
+            "ctrPct": 0,
+            "position": 8
+          }
+        ],
+        "topPages": [
+          {
+            "page": "/comparar/pp-vs-vox",
+            "clicks": 12,
+            "impressions": 358,
+            "ctrPct": 3.35,
+            "position": 7.6
+          },
+          {
+            "page": "/comparar/psoe-vs-pp",
+            "clicks": 6,
+            "impressions": 425,
+            "ctrPct": 1.41,
+            "position": 7.8
+          },
+          {
+            "page": "/ar/test-afinidad",
+            "clicks": 2,
+            "impressions": 19,
+            "ctrPct": 10.53,
+            "position": 6.9
+          },
+          {
+            "page": "/articulos/guia-practica-elecciones-29n-espana-2026",
+            "clicks": 2,
+            "impressions": 56,
+            "ctrPct": 3.57,
+            "position": 60.7
+          },
+          {
+            "page": "/comparar/frente-amplio-vs-vox",
+            "clicks": 2,
+            "impressions": 23,
+            "ctrPct": 8.7,
+            "position": 6.3
+          },
+          {
+            "page": "/comparar/podemos-vs-frente-amplio",
+            "clicks": 2,
+            "impressions": 77,
+            "ctrPct": 2.6,
+            "position": 6.9
+          },
+          {
+            "page": "/comparar/vox-vs-salf",
+            "clicks": 2,
+            "impressions": 170,
+            "ctrPct": 1.18,
+            "position": 5.9
+          },
+          {
+            "page": "/ar",
+            "clicks": 1,
+            "impressions": 6,
+            "ctrPct": 16.67,
+            "position": 4.3
+          },
+          {
+            "page": "/comparar/frente-amplio-vs-salf",
+            "clicks": 1,
+            "impressions": 7,
+            "ctrPct": 14.29,
+            "position": 6.1
+          },
+          {
+            "page": "/comparar/podemos-vs-pp",
+            "clicks": 1,
+            "impressions": 40,
+            "ctrPct": 2.5,
+            "position": 5.8
+          },
+          {
+            "page": "/comparar/podemos-vs-psoe",
+            "clicks": 1,
+            "impressions": 30,
+            "ctrPct": 3.33,
+            "position": 6.4
+          },
+          {
+            "page": "/comparar/psoe-vs-vox",
+            "clicks": 1,
+            "impressions": 127,
+            "ctrPct": 0.79,
+            "position": 6.5
+          },
+          {
+            "page": "/partidos/salf",
+            "clicks": 1,
+            "impressions": 178,
+            "ctrPct": 0.56,
+            "position": 9
+          },
+          {
+            "page": "/partidos/vox",
+            "clicks": 1,
+            "impressions": 8,
+            "ctrPct": 12.5,
+            "position": 13.6
+          },
+          {
+            "page": "/",
+            "clicks": 0,
+            "impressions": 31,
+            "ctrPct": 0,
+            "position": 9.9
+          }
+        ]
+      },
+      "gscLast24h": {
+        "date": "2026-12-01",
+        "clicks": 9,
+        "impressions": 540,
+        "ctrPct": 1.67,
+        "avgPosition": 8.4,
+        "hasData": true,
+        "windowLabel": "Último día con datos (2026-12-01)"
+      },
+      "decision": {
+        "status": "mejoras_propuestas",
+        "statusLabel": "Mejoras propuestas",
+        "summary": "Últimas 24 h: 12 sesiones (16.67 % interacción, 1 SEO, 0 IA). Acumulado desde 2026-11-17: 791 sesiones (53.86 % interacción), 82 de SEO y 3 de IA. Hay 3 recomendación(es) prioritaria(s).",
+        "recommendations": [
+          {
+            "priority": "alta",
+            "area": "SEO / Cobertura",
+            "title": "Faltan 88 páginas por indexar (0/88)",
+            "detail": "Revisar en Search Console las URLs pendientes del sitemap (especialmente /es/propuestas/*, /es/comparar/* y /ar/*) y reforzar enlaces internos o indexación manual."
+          },
+          {
+            "priority": "media",
+            "area": "SEO / CTR",
+            "title": "Mejorar títulos y meta descripciones en 4 página(s) con bajo CTR",
+            "detail": "Páginas con impresiones >= 50 y CTR < 2 %: /comparar/psoe-vs-pp (1.41 %), /comparar/vox-vs-salf (1.18 %), /comparar/psoe-vs-vox (0.79 %)."
+          },
+          {
+            "priority": "baja",
+            "area": "GEO / IA",
+            "title": "Ya llegan visitas desde IA (3 sesiones · líder: chatgpt.com)",
+            "detail": "Mantener actualizados llms.txt, llms-full.txt y los datos estructurados con las citas de entrevistas más recientes para reforzar las citaciones."
+          }
+        ]
+      }
     }
   ]
 }
