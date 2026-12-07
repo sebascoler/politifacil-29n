@@ -10620,7 +10620,7 @@
     },
     {
       "date": "2026-12-07",
-      "checkedAt": "2026-12-07T22:44:45",
+      "checkedAt": "2026-12-07T22:46:09",
       "dateRangeNote": "24h (Últimas 24 horas) · Acumulado (2026-11-17 – 2026-12-07)",
       "ga4": {
         "activeUsers": 607,
@@ -11557,7 +11557,7 @@
             "ctrPct": 0,
             "position": 108.7,
             "page": "/articulos/guia-practica-elecciones-29n-espana-2026",
-            "geo": "ar"
+            "geo": "es"
           },
           {
             "query": "pp vs vox",
@@ -11593,7 +11593,7 @@
             "ctrPct": 0,
             "position": 120.9,
             "page": "/articulos/guia-practica-elecciones-29n-espana-2026",
-            "geo": "ar"
+            "geo": "es"
           },
           {
             "query": "frente amplio vs podemos",
@@ -11838,7 +11838,7 @@
             "ctrPct": 0,
             "position": 108.7,
             "page": "/articulos/guia-practica-elecciones-29n-espana-2026",
-            "geo": "ar"
+            "geo": "es"
           },
           {
             "query": "pp vs vox",
@@ -11865,7 +11865,7 @@
             "ctrPct": 0,
             "position": 120.9,
             "page": "/articulos/guia-practica-elecciones-29n-espana-2026",
-            "geo": "ar"
+            "geo": "es"
           },
           {
             "query": "frente amplio vs podemos",
@@ -11878,28 +11878,6 @@
           }
         ],
         "seoOpportunities": [
-          {
-            "query": "elecciones españa 2026",
-            "geo": "ar",
-            "clicks": 0,
-            "impressions": 15,
-            "ctrPct": 0,
-            "position": 108.7,
-            "page": "/articulos/guia-practica-elecciones-29n-espana-2026",
-            "opportunityType": "Impulsar Argentina (/ar)",
-            "action": "Reforzar H1/meta y enlaces internos hacia /articulos/guia-practica-elecciones-29n-espana-2026 para subir de pos. 108.7 al Top 3."
-          },
-          {
-            "query": "elecciones generales españa 2026",
-            "geo": "ar",
-            "clicks": 0,
-            "impressions": 12,
-            "ctrPct": 0,
-            "position": 120.9,
-            "page": "/articulos/guia-practica-elecciones-29n-espana-2026",
-            "opportunityType": "Impulsar Argentina (/ar)",
-            "action": "Reforzar H1/meta y enlaces internos hacia /articulos/guia-practica-elecciones-29n-espana-2026 para subir de pos. 120.9 al Top 3."
-          },
           {
             "query": "simulador elecciones argentina 2027",
             "geo": "ar",
@@ -11934,17 +11912,6 @@
             "action": "Reforzar H1/meta y enlaces internos hacia /ar/partidos/fuerza-patria para subir de pos. 8.8 al Top 3."
           },
           {
-            "query": "escaños elecciones 2026",
-            "geo": "ar",
-            "clicks": 0,
-            "impressions": 3,
-            "ctrPct": 0,
-            "position": 36.7,
-            "page": "/articulos/resultados-elecciones-29n-2026-espana-escanos-investidura",
-            "opportunityType": "Impulsar Argentina (/ar)",
-            "action": "Reforzar H1/meta y enlaces internos hacia /articulos/resultados-elecciones-29n-2026-espana-escanos-investidura para subir de pos. 36.7 al Top 3."
-          },
-          {
             "query": "test de elecciones presidenciales",
             "geo": "ar",
             "clicks": 0,
@@ -11976,17 +11943,6 @@
             "page": "/ar/partidos/fit-u",
             "opportunityType": "Impulsar Argentina (/ar)",
             "action": "Reforzar H1/meta y enlaces internos hacia /ar/partidos/fit-u para subir de pos. 9 al Top 3."
-          },
-          {
-            "query": "cuantos politicos hay en españa 2026",
-            "geo": "ar",
-            "clicks": 0,
-            "impressions": 2,
-            "ctrPct": 0,
-            "position": 20,
-            "page": "/articulos/guia-practica-elecciones-29n-espana-2026",
-            "opportunityType": "Impulsar Argentina (/ar)",
-            "action": "Reforzar H1/meta y enlaces internos hacia /articulos/guia-practica-elecciones-29n-espana-2026 para subir de pos. 20 al Top 3."
           },
           {
             "query": "test afinidad politica argentina",
@@ -12033,17 +11989,6 @@
             "action": "Reforzar H1/meta y enlaces internos hacia /ar/test-afinidad para subir de pos. 8 al Top 3."
           },
           {
-            "query": "distribucion de escaños en el congreso 2026",
-            "geo": "ar",
-            "clicks": 0,
-            "impressions": 1,
-            "ctrPct": 0,
-            "position": 10,
-            "page": "/articulos/resultados-elecciones-29n-2026-espana-escanos-investidura",
-            "opportunityType": "Impulsar Argentina (/ar)",
-            "action": "Reforzar H1/meta y enlaces internos hacia /articulos/resultados-elecciones-29n-2026-espana-escanos-investidura para subir de pos. 10 al Top 3."
-          },
-          {
             "query": "neuquinidad",
             "geo": "ar",
             "clicks": 0,
@@ -12066,37 +12011,92 @@
             "action": "Reforzar H1/meta y enlaces internos hacia /ar/territorios/coalicion-civica para subir de pos. 16 al Top 3."
           },
           {
-            "query": "distribucion de votos elecciones 2026",
-            "geo": "ar",
+            "query": "psoe y pp",
+            "geo": "es",
             "clicks": 0,
-            "impressions": 1,
+            "impressions": 68,
             "ctrPct": 0,
-            "position": 18,
-            "page": "/articulos/resultados-elecciones-29n-2026-espana-escanos-investidura",
-            "opportunityType": "Impulsar Argentina (/ar)",
-            "action": "Reforzar H1/meta y enlaces internos hacia /articulos/resultados-elecciones-29n-2026-espana-escanos-investidura para subir de pos. 18 al Top 3."
+            "position": 9.5,
+            "page": "/comparar/psoe-vs-pp",
+            "opportunityType": "Subir a Top 3 (CTR/título)",
+            "action": "Ya estás en 1.ª página (pos. 9.5, 68 imp.): mejorar title/description de /comparar/psoe-vs-pp para captar clics."
           },
           {
-            "query": "elecciones españa 2026 como funcionan",
-            "geo": "ar",
+            "query": "pp vs psoe",
+            "geo": "es",
             "clicks": 0,
-            "impressions": 1,
+            "impressions": 41,
             "ctrPct": 0,
-            "position": 26,
-            "page": "/articulos/guia-practica-elecciones-29n-espana-2026",
-            "opportunityType": "Impulsar Argentina (/ar)",
-            "action": "Reforzar H1/meta y enlaces internos hacia /articulos/guia-practica-elecciones-29n-espana-2026 para subir de pos. 26 al Top 3."
+            "position": 6.6,
+            "page": "/comparar/psoe-vs-pp",
+            "opportunityType": "Subir a Top 3 (CTR/título)",
+            "action": "Ya estás en 1.ª página (pos. 6.6, 41 imp.): mejorar title/description de /comparar/psoe-vs-pp para captar clics."
           },
           {
-            "query": "resultados 29 noviembre",
-            "geo": "ar",
+            "query": "psoe vs pp",
+            "geo": "es",
             "clicks": 0,
-            "impressions": 1,
+            "impressions": 29,
             "ctrPct": 0,
-            "position": 26,
-            "page": "/articulos/resultados-elecciones-29n-2026-espana-escanos-investidura",
-            "opportunityType": "Impulsar Argentina (/ar)",
-            "action": "Reforzar H1/meta y enlaces internos hacia /articulos/resultados-elecciones-29n-2026-espana-escanos-investidura para subir de pos. 26 al Top 3."
+            "position": 6.2,
+            "page": "/comparar/psoe-vs-pp",
+            "opportunityType": "Subir a Top 3 (CTR/título)",
+            "action": "Ya estás en 1.ª página (pos. 6.2, 29 imp.): mejorar title/description de /comparar/psoe-vs-pp para captar clics."
+          },
+          {
+            "query": "comparación psoe y vox en españa",
+            "geo": "es",
+            "clicks": 0,
+            "impressions": 27,
+            "ctrPct": 0,
+            "position": 6.4,
+            "page": "/comparar/psoe-vs-vox",
+            "opportunityType": "Subir a Top 3 (CTR/título)",
+            "action": "Ya estás en 1.ª página (pos. 6.4, 27 imp.): mejorar title/description de /comparar/psoe-vs-vox para captar clics."
+          },
+          {
+            "query": "psoe vs vox",
+            "geo": "es",
+            "clicks": 0,
+            "impressions": 25,
+            "ctrPct": 0,
+            "position": 6.7,
+            "page": "/comparar/psoe-vs-vox",
+            "opportunityType": "Subir a Top 3 (CTR/título)",
+            "action": "Ya estás en 1.ª página (pos. 6.7, 25 imp.): mejorar title/description de /comparar/psoe-vs-vox para captar clics."
+          },
+          {
+            "query": "pp y vix",
+            "geo": "es",
+            "clicks": 0,
+            "impressions": 19,
+            "ctrPct": 0,
+            "position": 7.4,
+            "page": "/comparar/pp-vs-vox",
+            "opportunityType": "Subir a Top 3 (CTR/título)",
+            "action": "Ya estás en 1.ª página (pos. 7.4, 19 imp.): mejorar title/description de /comparar/pp-vs-vox para captar clics."
+          },
+          {
+            "query": "psoe pp",
+            "geo": "es",
+            "clicks": 0,
+            "impressions": 18,
+            "ctrPct": 0,
+            "position": 9.5,
+            "page": "/comparar/psoe-vs-pp",
+            "opportunityType": "Subir a Top 3 (CTR/título)",
+            "action": "Ya estás en 1.ª página (pos. 9.5, 18 imp.): mejorar title/description de /comparar/psoe-vs-pp para captar clics."
+          },
+          {
+            "query": "pp vix",
+            "geo": "es",
+            "clicks": 0,
+            "impressions": 16,
+            "ctrPct": 0,
+            "position": 7.9,
+            "page": "/comparar/pp-vs-vox",
+            "opportunityType": "Subir a Top 3 (CTR/título)",
+            "action": "Ya estás en 1.ª página (pos. 7.9, 16 imp.): mejorar title/description de /comparar/pp-vs-vox para captar clics."
           }
         ],
         "missingTargetKeywords": [
@@ -12163,18 +12163,18 @@
         ],
         "geoComparison": {
           "ar": {
-            "clicks": 9,
-            "impressions": 253,
-            "ctrPct": 3.56,
-            "avgPosition": 22.4,
-            "pagesCount": 24
+            "clicks": 4,
+            "impressions": 101,
+            "ctrPct": 3.96,
+            "avgPosition": 7.9,
+            "pagesCount": 20
           },
           "es": {
-            "clicks": 42,
-            "impressions": 2244,
-            "ctrPct": 1.87,
-            "avgPosition": 7.8,
-            "pagesCount": 61
+            "clicks": 47,
+            "impressions": 2396,
+            "ctrPct": 1.96,
+            "avgPosition": 9.3,
+            "pagesCount": 65
           },
           "global": {
             "clicks": 2,
