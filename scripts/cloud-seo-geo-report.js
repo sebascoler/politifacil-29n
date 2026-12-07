@@ -110,9 +110,9 @@ function normalizeSearchText(str) {
 
 function classifyGscPageGeo(pagePath) {
   const norm = normalizeSearchText(pagePath);
-  if (norm.startsWith('/ar') || norm.includes('argentina')) return 'ar';
+  if (/^\/ar(\/|$)/.test(norm) || norm.includes('argentina')) return 'ar';
   if (
-    norm.startsWith('/es') ||
+    /^\/es(\/|$)/.test(norm) ||
     /^\/(comparador|entrevistas|test-afinidad|territorios|partidos|propuestas|comparar)(\/|$)/.test(norm) ||
     norm.includes('29n') ||
     norm.includes('espana') ||
@@ -192,7 +192,7 @@ function buildGscQueryInsights(rawQueryRows, queryPrimaryPageMap, rawPageRows) {
 
   allQueries.forEach((q) => {
     const target = q.page || (q.geo === 'ar' ? '/ar' : '/es');
-    if (q.geo === 'ar' && q.position != null && q.position > 3 && q.impressions >= 1) {
+    if (q.geo === 'ar' && q.position != null && q.position > 3 && q.position <= 25 && q.impressions >= 1) {
       addOpp(
         q,
         'Impulsar Argentina (/ar)',
