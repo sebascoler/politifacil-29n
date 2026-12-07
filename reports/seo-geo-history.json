@@ -10620,19 +10620,19 @@
     },
     {
       "date": "2026-12-07",
-      "checkedAt": "2026-12-07T08:02:43",
+      "checkedAt": "2026-12-07T22:33:27",
       "dateRangeNote": "24h (Últimas 24 horas) · Acumulado (2026-11-17 – 2026-12-07)",
       "ga4": {
-        "activeUsers": 606,
-        "newUsers": 606,
-        "sessions": 812,
+        "activeUsers": 607,
+        "newUsers": 607,
+        "sessions": 813,
         "engagedSessions": 432,
-        "engagementRatePct": 53.2,
-        "views": 1345,
+        "engagementRatePct": 53.14,
+        "views": 1346,
         "viewsPerUser": 2.22,
-        "avgEngagementTimeLabel": "4 min 28 s",
-        "avgEngagementTimeSec": 268,
-        "totalEvents": 6065,
+        "avgEngagementTimeLabel": "4 min 27 s",
+        "avgEngagementTimeSec": 267,
+        "totalEvents": 6068,
         "keyEvents": 167,
         "organicSearchSessions": 88,
         "aiReferralSessions": 3,
@@ -10647,18 +10647,18 @@
           {
             "channel": "Direct",
             "sourceMedium": "(direct) / (none)",
-            "sessions": 645,
-            "sharePct": 79.43,
+            "sessions": 646,
+            "sharePct": 79.46,
             "engagedSessions": 321,
-            "engagementRatePct": 49.77,
-            "avgEngagementTime": "3 min 04 s",
-            "events": 4728
+            "engagementRatePct": 49.69,
+            "avgEngagementTime": "3 min 03 s",
+            "events": 4731
           },
           {
             "channel": "Organic Search",
             "sourceMedium": "google / organic",
             "sessions": 88,
-            "sharePct": 10.84,
+            "sharePct": 10.82,
             "engagedSessions": 61,
             "engagementRatePct": 69.32,
             "avgEngagementTime": "2 min 37 s",
@@ -10668,7 +10668,7 @@
             "channel": "Organic Social",
             "sourceMedium": "reddit.com / referral",
             "sessions": 54,
-            "sharePct": 6.65,
+            "sharePct": 6.64,
             "engagedSessions": 34,
             "engagementRatePct": 62.96,
             "avgEngagementTime": "6 min 08 s",
@@ -10725,13 +10725,269 @@
             "events": 6
           }
         ],
+        "countries": [
+          {
+            "country": "España",
+            "rawCountry": "Spain",
+            "sessions": 597,
+            "activeUsers": 424,
+            "engagedSessions": 375,
+            "engagementRatePct": 62.81,
+            "views": 1065,
+            "sharePct": 73.43
+          },
+          {
+            "country": "Estados Unidos",
+            "rawCountry": "United States",
+            "sessions": 92,
+            "activeUsers": 79,
+            "engagedSessions": 14,
+            "engagementRatePct": 15.22,
+            "views": 106,
+            "sharePct": 11.32
+          },
+          {
+            "country": "Países Bajos",
+            "rawCountry": "Netherlands",
+            "sessions": 21,
+            "activeUsers": 20,
+            "engagedSessions": 0,
+            "engagementRatePct": 0,
+            "views": 21,
+            "sharePct": 2.58
+          },
+          {
+            "country": "Argentina",
+            "rawCountry": "Argentina",
+            "sessions": 13,
+            "activeUsers": 11,
+            "engagedSessions": 8,
+            "engagementRatePct": 61.54,
+            "views": 26,
+            "sharePct": 1.6
+          },
+          {
+            "country": "Italia",
+            "rawCountry": "Italy",
+            "sessions": 13,
+            "activeUsers": 6,
+            "engagedSessions": 9,
+            "engagementRatePct": 69.23,
+            "views": 23,
+            "sharePct": 1.6
+          },
+          {
+            "country": "(sin determinar)",
+            "rawCountry": "(not set)",
+            "sessions": 10,
+            "activeUsers": 10,
+            "engagedSessions": 0,
+            "engagementRatePct": 0,
+            "views": 10,
+            "sharePct": 1.23
+          },
+          {
+            "country": "Alemania",
+            "rawCountry": "Germany",
+            "sessions": 9,
+            "activeUsers": 9,
+            "engagedSessions": 1,
+            "engagementRatePct": 11.11,
+            "views": 9,
+            "sharePct": 1.11
+          },
+          {
+            "country": "Francia",
+            "rawCountry": "France",
+            "sessions": 8,
+            "activeUsers": 7,
+            "engagedSessions": 4,
+            "engagementRatePct": 50,
+            "views": 18,
+            "sharePct": 0.98
+          },
+          {
+            "country": "Suiza",
+            "rawCountry": "Switzerland",
+            "sessions": 8,
+            "activeUsers": 3,
+            "engagedSessions": 7,
+            "engagementRatePct": 87.5,
+            "views": 15,
+            "sharePct": 0.98
+          },
+          {
+            "country": "Polonia",
+            "rawCountry": "Poland",
+            "sessions": 7,
+            "activeUsers": 7,
+            "engagedSessions": 0,
+            "engagementRatePct": 0,
+            "views": 7,
+            "sharePct": 0.86
+          },
+          {
+            "country": "Reino Unido",
+            "rawCountry": "United Kingdom",
+            "sessions": 7,
+            "activeUsers": 6,
+            "engagedSessions": 5,
+            "engagementRatePct": 71.43,
+            "views": 15,
+            "sharePct": 0.86
+          },
+          {
+            "country": "Czechia",
+            "rawCountry": "Czechia",
+            "sessions": 3,
+            "activeUsers": 3,
+            "engagedSessions": 0,
+            "engagementRatePct": 0,
+            "views": 3,
+            "sharePct": 0.37
+          },
+          {
+            "country": "Paraguay",
+            "rawCountry": "Paraguay",
+            "sessions": 3,
+            "activeUsers": 2,
+            "engagedSessions": 2,
+            "engagementRatePct": 66.67,
+            "views": 4,
+            "sharePct": 0.37
+          },
+          {
+            "country": "Canadá",
+            "rawCountry": "Canada",
+            "sessions": 2,
+            "activeUsers": 2,
+            "engagedSessions": 1,
+            "engagementRatePct": 50,
+            "views": 3,
+            "sharePct": 0.25
+          },
+          {
+            "country": "India",
+            "rawCountry": "India",
+            "sessions": 2,
+            "activeUsers": 2,
+            "engagedSessions": 0,
+            "engagementRatePct": 0,
+            "views": 2,
+            "sharePct": 0.25
+          }
+        ],
+        "geoSections": [
+          {
+            "key": "global",
+            "label": "Portal Global (/)",
+            "views": 766,
+            "events": 4071,
+            "pagesCount": 7,
+            "sharePct": 56.91,
+            "topPages": [
+              {
+                "path": "/",
+                "views": 734
+              },
+              {
+                "path": "/portal/v5",
+                "views": 7
+              },
+              {
+                "path": "/portal/v1",
+                "views": 6
+              }
+            ]
+          },
+          {
+            "key": "es",
+            "label": "España (/es y rutas 29-N)",
+            "views": 540,
+            "events": 1855,
+            "pagesCount": 42,
+            "sharePct": 40.12,
+            "topPages": [
+              {
+                "path": "/test-afinidad",
+                "views": 378
+              },
+              {
+                "path": "/es/comparar/pp-vs-vox",
+                "views": 22
+              },
+              {
+                "path": "/es/comparar/psoe-vs-pp",
+                "views": 15
+              }
+            ]
+          },
+          {
+            "key": "ar",
+            "label": "Argentina (/ar)",
+            "views": 17,
+            "events": 70,
+            "pagesCount": 3,
+            "sharePct": 1.26,
+            "topPages": [
+              {
+                "path": "/ar",
+                "views": 10
+              },
+              {
+                "path": "/ar/propuestas/economia",
+                "views": 4
+              },
+              {
+                "path": "/ar/test-afinidad",
+                "views": 3
+              }
+            ]
+          },
+          {
+            "key": "articulos",
+            "label": "Artículos (/articulos)",
+            "views": 16,
+            "events": 52,
+            "pagesCount": 5,
+            "sharePct": 1.19,
+            "topPages": [
+              {
+                "path": "/articulos/que-prometieron-pp-y-vox-29n-coincidencias-y-diferencias-investidura",
+                "views": 6
+              },
+              {
+                "path": "/articulos",
+                "views": 4
+              },
+              {
+                "path": "/articulos/como-funcionan-elecciones-argentina-2027-guia-completa",
+                "views": 2
+              }
+            ]
+          },
+          {
+            "key": "calendario",
+            "label": "Calendario (/calendario)",
+            "views": 7,
+            "events": 20,
+            "pagesCount": 1,
+            "sharePct": 0.52,
+            "topPages": [
+              {
+                "path": "/calendario",
+                "views": 7
+              }
+            ]
+          }
+        ],
         "landingPages": [
           {
             "path": "/",
-            "sessions": 372,
-            "activeUsers": 281,
-            "newUsers": 256,
-            "avgEngagementTime": "3 min 40 s"
+            "sessions": 373,
+            "activeUsers": 282,
+            "newUsers": 257,
+            "avgEngagementTime": "3 min 39 s"
           },
           {
             "path": "/test-afinidad",
@@ -10795,15 +11051,50 @@
             "activeUsers": 1,
             "newUsers": 0,
             "avgEngagementTime": "2 s"
+          },
+          {
+            "path": "/ar",
+            "sessions": 3,
+            "activeUsers": 3,
+            "newUsers": 2,
+            "avgEngagementTime": "11 s"
+          },
+          {
+            "path": "/calendario",
+            "sessions": 3,
+            "activeUsers": 2,
+            "newUsers": 2,
+            "avgEngagementTime": "34 s"
+          },
+          {
+            "path": "/comparar/frente-amplio-vs-pp",
+            "sessions": 3,
+            "activeUsers": 3,
+            "newUsers": 3,
+            "avgEngagementTime": "2 min 36 s"
+          },
+          {
+            "path": "/comparar/pp-vs-salf",
+            "sessions": 3,
+            "activeUsers": 3,
+            "newUsers": 3,
+            "avgEngagementTime": "2 min 04 s"
+          },
+          {
+            "path": "/comparar/psoe-vs-pp",
+            "sessions": 3,
+            "activeUsers": 3,
+            "newUsers": 3,
+            "avgEngagementTime": "15 s"
           }
         ],
         "pagesAndScreens": [
           {
             "path": "/",
-            "views": 733,
-            "activeUsers": 426,
-            "avgEngagementTime": "5 min 32 s",
-            "events": 3984
+            "views": 734,
+            "activeUsers": 427,
+            "avgEngagementTime": "5 min 31 s",
+            "events": 3987
           },
           {
             "path": "/test-afinidad",
@@ -10867,6 +11158,76 @@
             "activeUsers": 5,
             "avgEngagementTime": "43 s",
             "events": 20
+          },
+          {
+            "path": "/es",
+            "views": 7,
+            "activeUsers": 6,
+            "avgEngagementTime": "4 min 17 s",
+            "events": 49
+          },
+          {
+            "path": "/portal/v5",
+            "views": 7,
+            "activeUsers": 1,
+            "avgEngagementTime": "1 min 05 s",
+            "events": 25
+          },
+          {
+            "path": "/propuestas/empleo",
+            "views": 7,
+            "activeUsers": 1,
+            "avgEngagementTime": "4 s",
+            "events": 19
+          },
+          {
+            "path": "/articulos/que-prometieron-pp-y-vox-29n-coincidencias-y-diferencias-investidura",
+            "views": 6,
+            "activeUsers": 6,
+            "avgEngagementTime": "37 s",
+            "events": 21
+          },
+          {
+            "path": "/portal/v1",
+            "views": 6,
+            "activeUsers": 1,
+            "avgEngagementTime": "33 s",
+            "events": 13
+          },
+          {
+            "path": "/portal",
+            "views": 5,
+            "activeUsers": 4,
+            "avgEngagementTime": "12 s",
+            "events": 16
+          },
+          {
+            "path": "/portal/v3",
+            "views": 5,
+            "activeUsers": 1,
+            "avgEngagementTime": "15 s",
+            "events": 10
+          },
+          {
+            "path": "/portal/v4",
+            "views": 5,
+            "activeUsers": 1,
+            "avgEngagementTime": "11 s",
+            "events": 9
+          },
+          {
+            "path": "/ar/propuestas/economia",
+            "views": 4,
+            "activeUsers": 2,
+            "avgEngagementTime": "14 s",
+            "events": 16
+          },
+          {
+            "path": "/articulos",
+            "views": 4,
+            "activeUsers": 2,
+            "avgEngagementTime": "15 s",
+            "events": 10
           }
         ],
         "keyEventBreakdown": {
@@ -10886,40 +11247,40 @@
         }
       },
       "ga4Last24h": {
-        "activeUsers": 4,
-        "newUsers": 5,
-        "sessions": 4,
-        "engagedSessions": 2,
-        "engagementRatePct": 50,
-        "views": 5,
-        "viewsPerUser": 1.25,
-        "avgEngagementTimeLabel": "1 min 06 s",
-        "avgEngagementTimeSec": 66,
-        "totalEvents": 16,
+        "activeUsers": 1,
+        "newUsers": 1,
+        "sessions": 1,
+        "engagedSessions": 0,
+        "engagementRatePct": 0,
+        "views": 1,
+        "viewsPerUser": 1,
+        "avgEngagementTimeLabel": "0 s",
+        "avgEngagementTimeSec": 0,
+        "totalEvents": 3,
         "keyEvents": 0,
-        "organicSearchSessions": 1,
+        "organicSearchSessions": 0,
         "aiReferralSessions": 0,
         "aiSources": [],
         "channels": [
           {
             "channel": "Direct",
             "sourceMedium": "(direct) / (none)",
-            "sessions": 3,
-            "sharePct": 75,
-            "engagedSessions": 1,
-            "engagementRatePct": 33.33,
+            "sessions": 1,
+            "sharePct": 100,
+            "engagedSessions": 0,
+            "engagementRatePct": 0,
             "avgEngagementTime": "0 s",
-            "events": 12
+            "events": 3
           },
           {
-            "channel": "Organic Search",
+            "channel": "Organic Search (SEO)",
             "sourceMedium": "google / organic",
-            "sessions": 1,
-            "sharePct": 25,
-            "engagedSessions": 1,
-            "engagementRatePct": 100,
-            "avgEngagementTime": "4 min 22 s",
-            "events": 4
+            "sessions": 0,
+            "sharePct": 0,
+            "engagedSessions": 0,
+            "engagementRatePct": 0,
+            "avgEngagementTime": "0 s",
+            "events": 0
           },
           {
             "channel": "GEO / Motores de IA",
@@ -10932,50 +11293,86 @@
             "events": 0
           }
         ],
-        "landingPages": [
+        "countries": [
           {
-            "path": "/articulos/que-prometieron-pp-y-vox-29n-coincidencias-y-diferencias-investidura",
-            "sessions": 2,
-            "activeUsers": 2,
-            "newUsers": 2,
-            "avgEngagementTime": "0 s"
+            "country": "Estados Unidos",
+            "rawCountry": "United States",
+            "sessions": 1,
+            "activeUsers": 1,
+            "engagedSessions": 0,
+            "engagementRatePct": 0,
+            "views": 1,
+            "sharePct": 100
+          }
+        ],
+        "geoSections": [
+          {
+            "key": "global",
+            "label": "Portal Global (/)",
+            "views": 1,
+            "events": 3,
+            "pagesCount": 1,
+            "sharePct": 100,
+            "topPages": [
+              {
+                "path": "/",
+                "views": 1
+              }
+            ]
           },
+          {
+            "key": "es",
+            "label": "España (/es y rutas 29-N)",
+            "views": 0,
+            "events": 0,
+            "pagesCount": 0,
+            "sharePct": 0,
+            "topPages": []
+          },
+          {
+            "key": "ar",
+            "label": "Argentina (/ar)",
+            "views": 0,
+            "events": 0,
+            "pagesCount": 0,
+            "sharePct": 0,
+            "topPages": []
+          },
+          {
+            "key": "articulos",
+            "label": "Artículos (/articulos)",
+            "views": 0,
+            "events": 0,
+            "pagesCount": 0,
+            "sharePct": 0,
+            "topPages": []
+          },
+          {
+            "key": "calendario",
+            "label": "Calendario (/calendario)",
+            "views": 0,
+            "events": 0,
+            "pagesCount": 0,
+            "sharePct": 0,
+            "topPages": []
+          }
+        ],
+        "landingPages": [
           {
             "path": "/",
             "sessions": 1,
             "activeUsers": 1,
-            "newUsers": 2,
-            "avgEngagementTime": "0 s"
-          },
-          {
-            "path": "/es/comparar/podemos-vs-psoe",
-            "sessions": 1,
-            "activeUsers": 1,
             "newUsers": 1,
-            "avgEngagementTime": "4 min 22 s"
+            "avgEngagementTime": "0 s"
           }
         ],
         "pagesAndScreens": [
           {
             "path": "/",
-            "views": 2,
-            "activeUsers": 1,
-            "avgEngagementTime": "0 s",
-            "events": 6
-          },
-          {
-            "path": "/articulos/que-prometieron-pp-y-vox-29n-coincidencias-y-diferencias-investidura",
-            "views": 2,
-            "activeUsers": 2,
-            "avgEngagementTime": "0 s",
-            "events": 6
-          },
-          {
-            "path": "/es/comparar/podemos-vs-psoe",
             "views": 1,
             "activeUsers": 1,
-            "avgEngagementTime": "4 min 22 s",
-            "events": 4
+            "avgEngagementTime": "0 s",
+            "events": 3
           }
         ],
         "keyEventBreakdown": {
@@ -10994,7 +11391,7 @@
           "official_source_click": 0
         },
         "windowLabel": "Últimas 24 horas",
-        "windowRange": "2026120609 – 2026120708"
+        "windowRange": "2026120623 – 2026120722"
       },
       "gsc": {
         "status": "ready",
@@ -11226,6 +11623,198 @@
             "impressions": 54,
             "ctrPct": 1.85,
             "position": 5.6
+          },
+          {
+            "page": "/comparar/podemos-vs-psoe",
+            "clicks": 1,
+            "impressions": 35,
+            "ctrPct": 2.86,
+            "position": 6.5
+          },
+          {
+            "page": "/comparar/psoe-vs-vox",
+            "clicks": 1,
+            "impressions": 159,
+            "ctrPct": 0.63,
+            "position": 6.7
+          },
+          {
+            "page": "/es/comparar",
+            "clicks": 1,
+            "impressions": 1,
+            "ctrPct": 100,
+            "position": 2
+          },
+          {
+            "page": "/es/comparar/podemos-vs-salf",
+            "clicks": 1,
+            "impressions": 4,
+            "ctrPct": 25,
+            "position": 5.5
+          },
+          {
+            "page": "/es/comparar/psoe-vs-salf",
+            "clicks": 1,
+            "impressions": 3,
+            "ctrPct": 33.33,
+            "position": 4.7
+          },
+          {
+            "page": "/es/comparar/vox-vs-salf",
+            "clicks": 1,
+            "impressions": 31,
+            "ctrPct": 3.23,
+            "position": 8.8
+          },
+          {
+            "page": "/es/propuestas/empleo",
+            "clicks": 1,
+            "impressions": 3,
+            "ctrPct": 33.33,
+            "position": 11.3
+          },
+          {
+            "page": "/partidos/salf",
+            "clicks": 1,
+            "impressions": 184,
+            "ctrPct": 0.54,
+            "position": 9
+          },
+          {
+            "page": "/partidos/vox",
+            "clicks": 1,
+            "impressions": 9,
+            "ctrPct": 11.11,
+            "position": 13.1
+          },
+          {
+            "page": "/",
+            "clicks": 0,
+            "impressions": 32,
+            "ctrPct": 0,
+            "position": 9.8
+          }
+        ],
+        "topCountries": [
+          {
+            "code": "esp",
+            "country": "España",
+            "clicks": 39,
+            "impressions": 2109,
+            "ctrPct": 1.85,
+            "position": 9.5
+          },
+          {
+            "code": "arg",
+            "country": "Argentina",
+            "clicks": 4,
+            "impressions": 76,
+            "ctrPct": 5.26,
+            "position": 8.8
+          },
+          {
+            "code": "ita",
+            "country": "Italia",
+            "clicks": 4,
+            "impressions": 15,
+            "ctrPct": 26.67,
+            "position": 6.2
+          },
+          {
+            "code": "and",
+            "country": "AND",
+            "clicks": 1,
+            "impressions": 2,
+            "ctrPct": 50,
+            "position": 3.5
+          },
+          {
+            "code": "bel",
+            "country": "BEL",
+            "clicks": 1,
+            "impressions": 6,
+            "ctrPct": 16.67,
+            "position": 5.8
+          },
+          {
+            "code": "fra",
+            "country": "Francia",
+            "clicks": 1,
+            "impressions": 26,
+            "ctrPct": 3.85,
+            "position": 9.7
+          },
+          {
+            "code": "gbr",
+            "country": "Reino Unido",
+            "clicks": 1,
+            "impressions": 29,
+            "ctrPct": 3.45,
+            "position": 6.5
+          },
+          {
+            "code": "hnd",
+            "country": "HND",
+            "clicks": 1,
+            "impressions": 2,
+            "ctrPct": 50,
+            "position": 5
+          },
+          {
+            "code": "nic",
+            "country": "NIC",
+            "clicks": 1,
+            "impressions": 2,
+            "ctrPct": 50,
+            "position": 5
+          },
+          {
+            "code": "are",
+            "country": "ARE",
+            "clicks": 0,
+            "impressions": 1,
+            "ctrPct": 0,
+            "position": 10
+          },
+          {
+            "code": "aus",
+            "country": "AUS",
+            "clicks": 0,
+            "impressions": 5,
+            "ctrPct": 0,
+            "position": 7.2
+          },
+          {
+            "code": "aut",
+            "country": "AUT",
+            "clicks": 0,
+            "impressions": 4,
+            "ctrPct": 0,
+            "position": 12
+          },
+          {
+            "code": "bol",
+            "country": "Bolivia",
+            "clicks": 0,
+            "impressions": 5,
+            "ctrPct": 0,
+            "position": 7.4
+          },
+          {
+            "code": "bra",
+            "country": "Brasil",
+            "clicks": 0,
+            "impressions": 10,
+            "ctrPct": 0,
+            "position": 23.1
+          },
+          {
+            "code": "can",
+            "country": "CAN",
+            "clicks": 0,
+            "impressions": 13,
+            "ctrPct": 0,
+            "position": 8.5
           }
         ]
       },
@@ -11241,7 +11830,7 @@
       "decision": {
         "status": "mejoras_propuestas",
         "statusLabel": "Mejoras propuestas",
-        "summary": "Últimas 24 h: 4 sesiones (50 % interacción, 1 SEO, 0 IA). Acumulado desde 2026-11-17: 812 sesiones (53.2 % interacción), 88 de SEO y 3 de IA. Hay 3 recomendación(es) prioritaria(s).",
+        "summary": "Últimas 24 h: 1 sesiones (0 % interacción, 0 SEO, 0 IA). Acumulado desde 2026-11-17: 813 sesiones (53.14 % interacción), 88 de SEO y 3 de IA. Hay 3 recomendación(es) prioritaria(s).",
         "recommendations": [
           {
             "priority": "alta",
@@ -11252,7 +11841,7 @@
           {
             "priority": "media",
             "area": "SEO / CTR",
-            "title": "Mejorar títulos y meta descripciones en 4 página(s) con bajo CTR",
+            "title": "Mejorar títulos y meta descripciones en 6 página(s) con bajo CTR",
             "detail": "Páginas con impresiones >= 50 y CTR < 2 %: /comparar/psoe-vs-pp (1.25 %), /comparar/vox-vs-salf (1.53 %), /calendario (1.87 %)."
           },
           {
