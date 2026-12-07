@@ -261,20 +261,118 @@ function buildDashboardHtml(data) {
           .join('')}</ul>`
       : '<p class="muted">Sin sesiones de referencia desde motores de IA todavía (<code>chatgpt.com</code>, <code>perplexity.ai</code>, <code>gemini.google.com</code>, <code>claude.ai</code>, <code>copilot.microsoft.com</code>).</p>';
 
-  const gscQueriesHtml =
-    Array.isArray(gsc.topQueries) && gsc.topQueries.length > 0
-      ? `<table>
-          <thead><tr><th>Consulta</th><th class="num">Clics</th><th class="num">Impresiones</th><th class="num">CTR</th><th class="num">Posición</th></tr></thead>
+  const clickedQueriesList = Array.isArray(gsc.clickedQueries)
+    ? gsc.clickedQueries
+    : Array.isArray(gsc.topQueries)
+      ? gsc.topQueries.filter((q) => q.clicks > 0)
+      : [];
+  const topImpList = Array.isArray(gsc.topImpressionQueries) ? gsc.topImpressionQueries : gsc.topQueries || [];
+  const seoOppList = Array.isArray(gsc.seoOpportunities) ? gsc.seoOpportunities : [];
+  const missingKwList = Array.isArray(gsc.missingTargetKeywords) ? gsc.missingTargetKeywords : [];
+
+  const formatGeoLabel = (g) => (g === 'ar' ? 'AR (/ar)' : g === 'es' ? 'ES (/es)' : 'Global');
+
+  const arSec24 = geoSection24Map.get('ar');
+  const esSec24 = geoSection24Map.get('es');
+  const arSecAll = (ga4.geoSections || []).find((s) => s.key === 'ar');
+  const esSecAll = (ga4.geoSections || []).find((s) => s.key === 'es');
+  const arCountryAll = (ga4.countries || []).find((c) => c.rawCountry === 'Argentina' || c.country === 'Argentina');
+  const esCountryAll = (ga4.countries || []).find((c) => c.rawCountry === 'Spain' || c.country === 'España');
+  const gscAr = gsc.geoComparison && gsc.geoComparison.ar ? gsc.geoComparison.ar : null;
+  const gscEs = gsc.geoComparison && gsc.geoComparison.es ? gsc.geoComparison.es : null;
+
+  const arVsEsHtml = `
+    <section class="card">
+      <h2>Comparativa directa /ar (Argentina) vs /es (España)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Indicador</th><th class="num">🇦🇷 Argentina (/ar)</th><th class="num">🇪🇸 España (/es)</th></tr></thead>
           <tbody>
-            ${gsc.topQueries
+            <tr><td>Vistas en sección web (24 h)</td><td class="num"><strong>${arSec24 ? fmtNum(arSec24.views) : ga4_24h ? '0' : '—'}</strong></td><td class="num"><strong>${esSec24 ? fmtNum(esSec24.views) : ga4_24h ? '0' : '—'}</strong></td></tr>
+            <tr><td>Vistas en sección web (Acumulado)</td><td class="num">${arSecAll ? fmtNum(arSecAll.views) : '0'}</td><td class="num">${esSecAll ? fmtNum(esSecAll.views) : '0'}</td></tr>
+            <tr><td>Sesiones país (24 h / Acum.)</td><td class="num">${ga4_24h ? fmtNum(country24Map.get('Argentina') || 0) : '—'} / ${arCountryAll ? fmtNum(arCountryAll.sessions) : '0'}</td><td class="num">${ga4_24h ? fmtNum(country24Map.get('Spain') || 0) : '—'} / ${esCountryAll ? fmtNum(esCountryAll.sessions) : '0'}</td></tr>
+            <tr><td>Google Search Console (Impresiones / Clics)</td><td class="num">${gscAr ? `${fmtNum(gscAr.impressions)} / ${fmtNum(gscAr.clicks)}` : 'Pendiente de corte'}</td><td class="num">${gscEs ? `${fmtNum(gscEs.impressions)} / ${fmtNum(gscEs.clicks)}` : 'Pendiente de corte'}</td></tr>
+            <tr><td>Google Search Console (CTR / Pos. media)</td><td class="num">${gscAr ? `${fmtPct(gscAr.ctrPct)} · Pos ${gscAr.avgPosition != null ? Number(gscAr.avgPosition).toFixed(1) : '—'}` : '—'}</td><td class="num">${gscEs ? `${fmtPct(gscEs.ctrPct)} · Pos ${gscEs.avgPosition != null ? Number(gscEs.avgPosition).toFixed(1) : '—'}` : '—'}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>`;
+
+  const gscQueriesHtml =
+    topImpList.length > 0
+      ? `<h3>Búsquedas con clics (${clickedQueriesList.length})</h3>
+         ${
+           clickedQueriesList.length > 0
+             ? `<table>
+                <thead><tr><th>Búsqueda</th><th>Geo</th><th class="num">Clics</th><th class="num">Imp.</th><th class="num">CTR</th><th class="num">Pos.</th></tr></thead>
+                <tbody>
+                  ${clickedQueriesList
+                    .map(
+                      (q) =>
+                        `<tr><td><strong>${escapeHtml(q.query)}</strong></td><td>${escapeHtml(formatGeoLabel(q.geo))}</td><td class="num"><strong>${fmtNum(q.clicks)}</strong></td><td class="num">${fmtNum(q.impressions)}</td><td class="num">${fmtPct(q.ctrPct)}</td><td class="num">${q.position != null ? Number(q.position).toFixed(1) : '-'}</td></tr>`
+                    )
+                    .join('')}
+                </tbody>
+              </table>`
+             : '<p class="muted">Sin clics individuales todavía.</p>'
+         }
+         <h3 style="margin-top:14px;">Búsquedas con más impresiones (${topImpList.length}${gsc.totalUniqueQueries ? ` de ${gsc.totalUniqueQueries}` : ''})</h3>
+         <table>
+          <thead><tr><th>Búsqueda</th><th>Geo</th><th class="num">Imp.</th><th class="num">Clics</th><th class="num">CTR</th><th class="num">Pos.</th></tr></thead>
+          <tbody>
+            ${topImpList
               .map(
                 (q) =>
-                  `<tr><td>${escapeHtml(q.query)}</td><td class="num">${fmtNum(q.clicks)}</td><td class="num">${fmtNum(q.impressions)}</td><td class="num">${fmtPct(q.ctrPct)}</td><td class="num">${q.position != null ? Number(q.position).toFixed(1) : '-'}</td></tr>`
+                  `<tr><td>${escapeHtml(q.query)}</td><td>${escapeHtml(formatGeoLabel(q.geo))}</td><td class="num"><strong>${fmtNum(q.impressions)}</strong></td><td class="num">${fmtNum(q.clicks)}</td><td class="num">${fmtPct(q.ctrPct)}</td><td class="num">${q.position != null ? Number(q.position).toFixed(1) : '-'}</td></tr>`
               )
               .join('')}
           </tbody>
         </table>`
       : `<div class="notice">${escapeHtml(gsc.statusMessage || 'Sin consultas disponibles todavía.')}</div>`;
+
+  const gscOpportunitiesHtml = `
+    <div class="grid-2" style="margin-top:18px;">
+      <section class="card" style="margin-bottom:0;">
+        <h2>Oportunidades SEO · Búsquedas donde podemos subir (${seoOppList.length})</h2>
+        <div class="table-wrap">
+          ${
+            seoOppList.length > 0
+              ? `<table>
+                  <thead><tr><th>Búsqueda</th><th>Geo</th><th class="num">Imp.</th><th class="num">Pos.</th><th>Página y acción</th></tr></thead>
+                  <tbody>
+                    ${seoOppList
+                      .map(
+                        (o) =>
+                          `<tr><td><strong>${escapeHtml(o.query)}</strong></td><td>${escapeHtml(formatGeoLabel(o.geo))}</td><td class="num">${fmtNum(o.impressions)}</td><td class="num"><strong>${o.position != null ? Number(o.position).toFixed(1) : '-'}</strong></td><td><code>${escapeHtml(o.page || '')}</code><div class="muted">${escapeHtml(o.opportunityType)}: ${escapeHtml(o.action)}</div></td></tr>`
+                      )
+                      .join('')}
+                  </tbody>
+                </table>`
+              : '<div class="notice">Se completará en el próximo corte con el análisis de oportunidades.</div>'
+          }
+        </div>
+      </section>
+      <section class="card" style="margin-bottom:0;">
+        <h2>Búsquedas objetivo sin visibilidad aún (${missingKwList.length})</h2>
+        <div class="table-wrap">
+          ${
+            missingKwList.length > 0
+              ? `<table>
+                  <thead><tr><th>Búsqueda objetivo</th><th>Geo</th><th>Página a trabajar</th><th>Enfoque</th></tr></thead>
+                  <tbody>
+                    ${missingKwList
+                      .map(
+                        (m) =>
+                          `<tr><td><strong>${escapeHtml(m.keyword)}</strong></td><td>${escapeHtml(formatGeoLabel(m.geo))}</td><td><code>${escapeHtml(m.targetPage)}</code></td><td>${escapeHtml(m.angle)}</td></tr>`
+                      )
+                      .join('')}
+                  </tbody>
+                </table>`
+              : '<div class="notice">Se completará en el próximo corte o ya tienes visibilidad en todas las búsquedas objetivo.</div>'
+          }
+        </div>
+      </section>
+    </div>`;
 
   const gscPagesHtml =
     Array.isArray(gsc.topPages) && gsc.topPages.length > 0
@@ -699,6 +797,8 @@ function buildDashboardHtml(data) {
       </div>
     </section>
 
+    ${arVsEsHtml}
+
     <div class="grid-2">
       <section class="card" style="margin-bottom:0;">
         <h2>GA4 · Tráfico por País del Visitante</h2>
@@ -732,6 +832,8 @@ function buildDashboardHtml(data) {
         ${indexingReasonsHtml ? `<div style="margin-top:12px;"><h3>Motivos de no indexación</h3>${indexingReasonsHtml}</div>` : ''}
       </section>
     </div>
+
+    ${gscOpportunitiesHtml}
 
     <div class="grid-2" style="margin-top:18px;">
       <section class="card" style="margin-bottom:0;">
