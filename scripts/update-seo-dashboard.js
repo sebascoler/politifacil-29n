@@ -99,6 +99,27 @@ function buildDashboardHtml(data) {
     });
   }
 
+  const country24Map = new Map();
+  if (ga4_24h && Array.isArray(ga4_24h.countries)) {
+    ga4_24h.countries.forEach((c) => {
+      country24Map.set(c.rawCountry || c.country, c.sessions);
+    });
+  }
+
+  const geoSection24Map = new Map();
+  if (ga4_24h && Array.isArray(ga4_24h.geoSections)) {
+    ga4_24h.geoSections.forEach((s) => {
+      geoSection24Map.set(s.key, s);
+    });
+  }
+
+  const screen24Map = new Map();
+  if (ga4_24h && Array.isArray(ga4_24h.pagesAndScreens)) {
+    ga4_24h.pagesAndScreens.forEach((p) => {
+      screen24Map.set(p.path, p);
+    });
+  }
+
   const daysToElection = (() => {
     if (!project.electionDate) return null;
     const target = new Date(`${project.electionDate}T09:00:00+01:00`).getTime();
@@ -137,11 +158,80 @@ function buildDashboardHtml(data) {
     )
     .join('');
 
-  const screensHtml = (ga4.pagesAndScreens || [])
+  const countriesHtml =
+    Array.isArray(ga4.countries) && ga4.countries.length > 0
+      ? ga4.countries
+          .map((c) => {
+            const s24 = ga4_24h ? country24Map.get(c.rawCountry || c.country) || 0 : null;
+            return `
+      <tr>
+        <td><strong>${escapeHtml(c.country)}</strong></td>
+        <td class="num"><strong>${s24 !== null ? fmtNum(s24) : '—'}</strong></td>
+        <td class="num">${fmtNum(c.sessions)}</td>
+        <td class="num">${fmtPct(c.sharePct)}</td>
+        <td class="num">${fmtPct(c.engagementRatePct)}</td>
+        <td class="num">${fmtNum(c.views)}</td>
+      </tr>`;
+          })
+          .join('')
+      : '<tr><td colspan="6" class="muted">Se completará en el próximo corte con el desglose por países.</td></tr>';
+
+  const geoSectionsHtml =
+    Array.isArray(ga4.geoSections) && ga4.geoSections.length > 0
+      ? ga4.geoSections
+          .map((s) => {
+            const s24 = ga4_24h ? geoSection24Map.get(s.key) : null;
+            return `
+      <tr>
+        <td><strong>${escapeHtml(s.label)}</strong></td>
+        <td class="num"><strong>${s24 ? fmtNum(s24.views) : ga4_24h ? '0' : '—'}</strong></td>
+        <td class="num">${fmtNum(s.views)}</td>
+        <td class="num">${fmtPct(s.sharePct)}</td>
+        <td class="num">${s24 ? fmtNum(s24.pagesCount) : ga4_24h ? '0' : '—'}</td>
+      </tr>`;
+          })
+          .join('')
+      : '<tr><td colspan="5" class="muted">Se completará en el próximo corte con el desglose por sección.</td></tr>';
+
+  const screenMap = new Map();
+  (ga4.pagesAndScreens || []).forEach((ps) => {
+    const p24 = screen24Map.get(ps.path);
+    screenMap.set(ps.path, {
+      path: ps.path,
+      views24: ga4_24h ? (p24 ? p24.views : 0) : null,
+      views: ps.views,
+      activeUsers: ps.activeUsers,
+      avgEngagementTime: ps.avgEngagementTime || '-',
+      events: ps.events,
+    });
+  });
+  if (ga4_24h && Array.isArray(ga4_24h.pagesAndScreens)) {
+    ga4_24h.pagesAndScreens.forEach((p) => {
+      if (!screenMap.has(p.path)) {
+        screenMap.set(p.path, {
+          path: p.path,
+          views24: p.views,
+          views: p.views,
+          activeUsers: p.activeUsers,
+          avgEngagementTime: p.avgEngagementTime || '-',
+          events: p.events,
+        });
+      }
+    });
+  }
+  const screensHtml = Array.from(screenMap.values())
+    .sort((a, b) => {
+      const v24a = a.views24 || 0;
+      const v24b = b.views24 || 0;
+      if (v24b !== v24a) return v24b - v24a;
+      return (b.views || 0) - (a.views || 0);
+    })
+    .slice(0, 20)
     .map(
       (ps) => `
       <tr>
         <td><code>${escapeHtml(ps.path)}</code></td>
+        <td class="num"><strong>${ps.views24 !== null ? fmtNum(ps.views24) : '—'}</strong></td>
         <td class="num">${fmtNum(ps.views)}</td>
         <td class="num">${fmtNum(ps.activeUsers)}</td>
         <td class="num">${escapeHtml(ps.avgEngagementTime || '-')}</td>
@@ -149,6 +239,17 @@ function buildDashboardHtml(data) {
       </tr>`
     )
     .join('');
+
+  const gscCountriesHtml =
+    Array.isArray(gsc.topCountries) && gsc.topCountries.length > 0
+      ? `<div style="margin-top:12px;"><h3>Países en Google (GSC)</h3><table><thead><tr><th>País</th><th class="num">Clics</th><th class="num">Impresiones</th><th class="num">CTR</th><th class="num">Posición</th></tr></thead><tbody>${gsc.topCountries
+          .slice(0, 8)
+          .map(
+            (c) =>
+              `<tr><td>${escapeHtml(c.country)}</td><td class="num">${fmtNum(c.clicks)}</td><td class="num">${fmtNum(c.impressions)}</td><td class="num">${fmtPct(c.ctrPct)}</td><td class="num">${c.position != null ? Number(c.position).toFixed(1) : '-'}</td></tr>`
+          )
+          .join('')}</tbody></table></div>`
+      : '';
 
   const aiSourcesHtml =
     Array.isArray(ga4.aiSources) && ga4.aiSources.length > 0
@@ -600,12 +701,34 @@ function buildDashboardHtml(data) {
 
     <div class="grid-2">
       <section class="card" style="margin-bottom:0;">
+        <h2>GA4 · Tráfico por País del Visitante</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>País</th><th class="num">Sesiones (24h)</th><th class="num">Sesiones (Acum.)</th><th class="num">Cuota</th><th class="num">% Interacción</th><th class="num">Vistas</th></tr></thead>
+            <tbody>${countriesHtml}</tbody>
+          </table>
+        </div>
+      </section>
+      <section class="card" style="margin-bottom:0;">
+        <h2>GA4 · Tráfico por Sección / Geografía Web</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Sección</th><th class="num">Vistas (24h)</th><th class="num">Vistas (Acum.)</th><th class="num">Cuota</th><th class="num">Rutas (24h)</th></tr></thead>
+            <tbody>${geoSectionsHtml}</tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="card" style="margin-bottom:0;">
         <h2>Search Console · Consultas Principales</h2>
         <div class="table-wrap">${gscQueriesHtml}</div>
       </section>
       <section class="card" style="margin-bottom:0;">
         <h2>Search Console · Páginas Principales e Indexación</h2>
         <div class="table-wrap">${gscPagesHtml}</div>
+        ${gscCountriesHtml}
         ${indexingReasonsHtml ? `<div style="margin-top:12px;"><h3>Motivos de no indexación</h3>${indexingReasonsHtml}</div>` : ''}
       </section>
     </div>
@@ -621,10 +744,10 @@ function buildDashboardHtml(data) {
         </div>
       </section>
       <section class="card" style="margin-bottom:0;">
-        <h2>GA4 · Páginas y Pantallas</h2>
+        <h2>GA4 · Páginas y Pantallas (24h y Acumulado)</h2>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Ruta</th><th class="num">Vistas</th><th class="num">Usuarios</th><th class="num">Tiempo medio</th><th class="num">Eventos</th></tr></thead>
+            <thead><tr><th>Ruta</th><th class="num">Vistas (24h)</th><th class="num">Vistas (Acum.)</th><th class="num">Usuarios</th><th class="num">Tiempo medio</th><th class="num">Eventos</th></tr></thead>
             <tbody>${screensHtml}</tbody>
           </table>
         </div>

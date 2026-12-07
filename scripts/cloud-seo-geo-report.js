@@ -26,6 +26,142 @@ const AI_DOMAINS = [
   'meta.ai',
 ];
 
+const GA4_COUNTRY_LABELS = {
+  Spain: 'España',
+  'United States': 'Estados Unidos',
+  Mexico: 'México',
+  Brazil: 'Brasil',
+  Peru: 'Perú',
+  France: 'Francia',
+  'United Kingdom': 'Reino Unido',
+  Germany: 'Alemania',
+  Italy: 'Italia',
+  Canada: 'Canadá',
+  Belgium: 'Bélgica',
+  Switzerland: 'Suiza',
+  Netherlands: 'Países Bajos',
+  Ireland: 'Irlanda',
+  Poland: 'Polonia',
+  Dominican: 'Rep. Dominicana',
+  'Dominican Republic': 'Rep. Dominicana',
+  '(not set)': '(sin determinar)',
+};
+
+const GSC_COUNTRY_LABELS = {
+  esp: 'España',
+  arg: 'Argentina',
+  usa: 'Estados Unidos',
+  mex: 'México',
+  col: 'Colombia',
+  chl: 'Chile',
+  bra: 'Brasil',
+  per: 'Perú',
+  ury: 'Uruguay',
+  gtm: 'Guatemala',
+  ecu: 'Ecuador',
+  ven: 'Venezuela',
+  bol: 'Bolivia',
+  pry: 'Paraguay',
+  cri: 'Costa Rica',
+  dom: 'Rep. Dominicana',
+  slv: 'El Salvador',
+  fra: 'Francia',
+  gbr: 'Reino Unido',
+  deu: 'Alemania',
+  ita: 'Italia',
+  prt: 'Portugal',
+};
+
+const GEO_SECTION_META = {
+  es: { key: 'es', label: 'España (/es y rutas 29-N)', order: 1 },
+  ar: { key: 'ar', label: 'Argentina (/ar)', order: 2 },
+  global: { key: 'global', label: 'Portal Global (/)', order: 3 },
+  articulos: { key: 'articulos', label: 'Artículos (/articulos)', order: 4 },
+  calendario: { key: 'calendario', label: 'Calendario (/calendario)', order: 5 },
+  otros: { key: 'otros', label: 'Otras rutas', order: 6 },
+};
+
+function formatGa4Country(raw) {
+  const clean = String(raw || '').trim();
+  if (!clean) return '(sin determinar)';
+  return GA4_COUNTRY_LABELS[clean] || clean;
+}
+
+function formatGscCountry(code) {
+  const lower = String(code || '').trim().toLowerCase();
+  if (!lower) return '(sin determinar)';
+  return GSC_COUNTRY_LABELS[lower] || lower.toUpperCase();
+}
+
+function classifyGeoSection(pagePath) {
+  const p = String(pagePath || '/').split('?')[0].split('#')[0].trim() || '/';
+  if (
+    /^\/es(\/|$)/.test(p) ||
+    /^\/(comparador|entrevistas|test-afinidad|territorios|partidos|propuestas|comparar)(\/|$)/.test(p)
+  ) {
+    return 'es';
+  }
+  if (/^\/ar(\/|$)/.test(p)) {
+    return 'ar';
+  }
+  if (/^\/articulos(\/|$)/.test(p)) {
+    return 'articulos';
+  }
+  if (/^\/calendario(\/|$)/.test(p)) {
+    return 'calendario';
+  }
+  if (p === '/' || p === '/index.html' || /^\/portal(\/|$)/.test(p)) {
+    return 'global';
+  }
+  return 'otros';
+}
+
+function aggregateGeoSections(pageRows) {
+  const buckets = new Map();
+  Object.values(GEO_SECTION_META).forEach((meta) => {
+    buckets.set(meta.key, {
+      key: meta.key,
+      label: meta.label,
+      order: meta.order,
+      views: 0,
+      events: 0,
+      pagesCount: 0,
+      topPages: [],
+    });
+  });
+
+  let totalViews = 0;
+  (pageRows || []).forEach((row) => {
+    const views = Number(row.views) || 0;
+    const events = Number(row.events) || 0;
+    totalViews += views;
+    const key = classifyGeoSection(row.path);
+    const bucket = buckets.get(key) || buckets.get('otros');
+    bucket.views += views;
+    bucket.events += events;
+    if (views > 0) {
+      bucket.pagesCount += 1;
+      bucket.topPages.push({ path: row.path, views });
+    }
+  });
+
+  return Array.from(buckets.values())
+    .filter((b) => b.key !== 'otros' || b.views > 0)
+    .map((b) => ({
+      key: b.key,
+      label: b.label,
+      views: b.views,
+      events: b.events,
+      pagesCount: b.pagesCount,
+      sharePct: totalViews > 0 ? Number(((b.views / totalViews) * 100).toFixed(2)) : 0,
+      topPages: b.topPages.sort((a, c) => c.views - a.views).slice(0, 3),
+    }))
+    .sort((a, b) => {
+      if (b.views !== a.views) return b.views - a.views;
+      return GEO_SECTION_META[a.key].order - GEO_SECTION_META[b.key].order;
+    });
+}
+
 const TRACKED_EVENT_NAMES = [
   'quiz_complete',
   'quiz_start',
@@ -217,7 +353,7 @@ async function fetchGa4Metrics(propertyId, token, startDate, endDate, options = 
   const dateRanges = [{ startDate, endDate }];
   const filterClause = options.dimensionFilter ? { dimensionFilter: options.dimensionFilter } : {};
 
-  const [overviewRes, channelRes, landingRes, screenRes, eventsRes] = await Promise.all([
+  const [overviewRes, channelRes, landingRes, screenRes, eventsRes, countryRes] = await Promise.all([
     runGa4Report(propertyId, token, {
       dateRanges,
       ...filterClause,
@@ -259,7 +395,7 @@ async function fetchGa4Metrics(propertyId, token, startDate, endDate, options = 
         { name: 'userEngagementDuration' },
       ],
       orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
-      limit: 10,
+      limit: 15,
     }),
     runGa4Report(propertyId, token, {
       dateRanges,
@@ -272,7 +408,7 @@ async function fetchGa4Metrics(propertyId, token, startDate, endDate, options = 
         { name: 'eventCount' },
       ],
       orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }],
-      limit: 10,
+      limit: 100,
     }),
     runGa4Report(propertyId, token, {
       dateRanges,
@@ -280,6 +416,20 @@ async function fetchGa4Metrics(propertyId, token, startDate, endDate, options = 
       dimensions: [{ name: 'eventName' }],
       metrics: [{ name: 'eventCount' }],
       limit: 100,
+    }),
+    runGa4Report(propertyId, token, {
+      dateRanges,
+      ...filterClause,
+      dimensions: [{ name: 'country' }],
+      metrics: [
+        { name: 'sessions' },
+        { name: 'activeUsers' },
+        { name: 'engagedSessions' },
+        { name: 'engagementRate' },
+        { name: 'screenPageViews' },
+      ],
+      orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
+      limit: 15,
     }),
   ]);
 
@@ -377,7 +527,7 @@ async function fetchGa4Metrics(propertyId, token, startDate, endDate, options = 
     };
   });
 
-  const pagesAndScreens = (screenRes.rows || []).map((row) => {
+  const allPageRows = (screenRes.rows || []).map((row) => {
     const pViews = Math.round(metricNum(row, 0));
     const pUsers = Math.round(metricNum(row, 1));
     const pDur = metricNum(row, 2);
@@ -389,6 +539,28 @@ async function fetchGa4Metrics(propertyId, token, startDate, endDate, options = 
       activeUsers: pUsers,
       avgEngagementTime: formatDurationLabel(avgSec),
       events: pEvents,
+    };
+  });
+  const pagesAndScreens = allPageRows.slice(0, 20);
+  const geoSections = aggregateGeoSections(allPageRows);
+
+  const countries = (countryRes.rows || []).map((row) => {
+    const rawCountry = dimVal(row, 0) || '(not set)';
+    const cSessions = Math.round(metricNum(row, 0));
+    const cUsers = Math.round(metricNum(row, 1));
+    const cEngaged = Math.round(metricNum(row, 2));
+    const cEngRate = Number((metricNum(row, 3) * 100).toFixed(2));
+    const cViews = Math.round(metricNum(row, 4));
+    const sharePct = sessions > 0 ? Number(((cSessions / sessions) * 100).toFixed(2)) : 0;
+    return {
+      country: formatGa4Country(rawCountry),
+      rawCountry,
+      sessions: cSessions,
+      activeUsers: cUsers,
+      engagedSessions: cEngaged,
+      engagementRatePct: cEngRate,
+      views: cViews,
+      sharePct,
     };
   });
 
@@ -417,6 +589,8 @@ async function fetchGa4Metrics(propertyId, token, startDate, endDate, options = 
     aiReferralSessions,
     aiSources: Array.from(aiMap.values()).sort((a, b) => b.sessions - a.sessions),
     channels,
+    countries,
+    geoSections,
     landingPages,
     pagesAndScreens,
     keyEventBreakdown,
@@ -481,7 +655,7 @@ async function fetchGscMetrics(siteUrl, token, startDate, endDate, expectedSitem
   const encodedSite = encodeURIComponent(siteUrl);
   const baseUrl = `https://www.googleapis.com/webmasters/v3/sites/${encodedSite}`;
 
-  const [totalsRes, queriesRes, pagesRes, sitemapsRes] = await Promise.all([
+  const [totalsRes, queriesRes, pagesRes, countriesRes, sitemapsRes] = await Promise.all([
     apiJson(`${baseUrl}/searchAnalytics/query`, token, {
       method: 'POST',
       body: { startDate, endDate },
@@ -492,7 +666,11 @@ async function fetchGscMetrics(siteUrl, token, startDate, endDate, expectedSitem
     }),
     apiJson(`${baseUrl}/searchAnalytics/query`, token, {
       method: 'POST',
-      body: { startDate, endDate, dimensions: ['page'], rowLimit: 15 },
+      body: { startDate, endDate, dimensions: ['page'], rowLimit: 25 },
+    }),
+    apiJson(`${baseUrl}/searchAnalytics/query`, token, {
+      method: 'POST',
+      body: { startDate, endDate, dimensions: ['country'], rowLimit: 15 },
     }),
     apiJson(`${baseUrl}/sitemaps`, token),
   ]);
@@ -516,6 +694,18 @@ async function fetchGscMetrics(siteUrl, token, startDate, endDate, expectedSitem
     }
     return {
       page: pathOnly,
+      clicks: Math.round(r.clicks || 0),
+      impressions: Math.round(r.impressions || 0),
+      ctrPct: Number(((r.ctr || 0) * 100).toFixed(2)),
+      position: r.position != null ? Number(r.position.toFixed(1)) : null,
+    };
+  });
+
+  const topCountries = (countriesRes.rows || []).map((r) => {
+    const code = r.keys && r.keys[0] ? String(r.keys[0]).toLowerCase() : '';
+    return {
+      code,
+      country: formatGscCountry(code),
       clicks: Math.round(r.clicks || 0),
       impressions: Math.round(r.impressions || 0),
       ctrPct: Number(((r.ctr || 0) * 100).toFixed(2)),
@@ -563,12 +753,13 @@ async function fetchGscMetrics(siteUrl, token, startDate, endDate, expectedSitem
     robotsTxtStatus: 'Válidas',
     topQueries,
     topPages,
+    topCountries,
   };
 }
 
 function evaluateDailyDecision(ga4, gsc, prevEntry, project, todayDate, ga4Last24h = null) {
   const recommendations = [];
-  const expectedUrls = project.expectedSitemapUrls || 40;
+  const expectedUrls = project.expectedSitemapUrls || 88;
   const launchDate = process.env.LAUNCH_DATE || project.launchDate || '2026-11-17';
 
   const daysToElection = project.electionDate
@@ -647,6 +838,25 @@ function evaluateDailyDecision(ga4, gsc, prevEntry, project, todayDate, ga4Last2
     });
   }
 
+  const arCountry24 = ((ga4Last24h && ga4Last24h.countries) || []).find(
+    (c) => c.rawCountry === 'Argentina' || c.country === 'Argentina'
+  );
+  const arCountryAll = (ga4.countries || []).find(
+    (c) => c.rawCountry === 'Argentina' || c.country === 'Argentina'
+  );
+  const arSec24 = ((ga4Last24h && ga4Last24h.geoSections) || []).find((s) => s.key === 'ar');
+  const arSecAll = (ga4.geoSections || []).find((s) => s.key === 'ar');
+  const arSessions24 = arCountry24 ? arCountry24.sessions : 0;
+  const arViews24 = arSec24 ? arSec24.views : 0;
+  if (arSessions24 > 0 || arViews24 > 0) {
+    recommendations.push({
+      priority: 'baja',
+      area: 'Expansión / Argentina',
+      title: `Actividad en Argentina en las últimas 24 h (${arSessions24} sesiones · ${arViews24} vistas en /ar)`,
+      detail: `En el acumulado van ${arCountryAll ? arCountryAll.sessions : arSessions24} sesiones desde Argentina y ${arSecAll ? arSecAll.views : arViews24} vistas en /ar. Conviene seguir solicitando indexación y enlazando contenidos de Argentina 2027.`,
+    });
+  }
+
   const hasActionable = recommendations.some((r) => r.priority === 'alta' || r.priority === 'media');
   const status = hasActionable ? 'mejoras_propuestas' : 'monitoreo_estable';
   const statusLabel = hasActionable ? 'Mejoras propuestas' : 'Todo en orden · Monitoreo estable';
@@ -660,6 +870,189 @@ function evaluateDailyDecision(ga4, gsc, prevEntry, project, todayDate, ga4Last2
     : `${daysTxt}${recentTxt}Acumulado desde ${launchDate}: ${ga4.sessions} sesiones (${ga4.engagementRatePct} % interacción, ${gsc.clicks || 0} clics en Google y ${ga4.aiReferralSessions} visitas desde IA). Se mantiene el monitoreo diario sin cambios necesarios.`;
 
   return { status, statusLabel, summary, recommendations };
+}
+
+function buildGeoExecutiveNotes(ga4, ga4_24h, gsc) {
+  const findCountry = (list, target) =>
+    (list || []).find((c) => c.rawCountry === target || c.country === target) || null;
+  const findSection = (list, key) => (list || []).find((s) => s.key === key) || null;
+
+  const es24 = findCountry(ga4_24h.countries, 'Spain');
+  const ar24 = findCountry(ga4_24h.countries, 'Argentina');
+  const esAll = findCountry(ga4.countries, 'Spain');
+  const arAll = findCountry(ga4.countries, 'Argentina');
+
+  const esSess24 = es24 ? es24.sessions : 0;
+  const arSess24 = ar24 ? ar24.sessions : 0;
+  const esSessAll = esAll ? esAll.sessions : 0;
+  const arSessAll = arAll ? arAll.sessions : 0;
+  const esShareAll = esAll ? esAll.sharePct : 0;
+  const arShareAll = arAll ? arAll.sharePct : 0;
+
+  const other24 = (ga4_24h.countries || []).filter(
+    (c) => c.sessions > 0 && c.rawCountry !== 'Spain' && c.rawCountry !== 'Argentina'
+  );
+  const otherAll = (ga4.countries || []).filter(
+    (c) => c.sessions > 0 && c.rawCountry !== 'Spain' && c.rawCountry !== 'Argentina'
+  );
+  const others24Summary =
+    other24.length > 0
+      ? `; otros países en 24 h: ${other24
+          .slice(0, 3)
+          .map((c) => `${c.country} (${c.sessions})`)
+          .join(', ')}`
+      : '';
+  const othersAllSummary =
+    otherAll.length > 0
+      ? ` Otros países acumulados: ${otherAll
+          .slice(0, 4)
+          .map((c) => `${c.country} (${c.sessions})`)
+          .join(', ')}.`
+      : '';
+
+  const secEs24 = findSection(ga4_24h.geoSections, 'es');
+  const secAr24 = findSection(ga4_24h.geoSections, 'ar');
+  const secGl24 = findSection(ga4_24h.geoSections, 'global');
+  const secArt24 = findSection(ga4_24h.geoSections, 'articulos');
+  const secCal24 = findSection(ga4_24h.geoSections, 'calendario');
+
+  const secEsAll = findSection(ga4.geoSections, 'es');
+  const secArAll = findSection(ga4.geoSections, 'ar');
+  const secGlAll = findSection(ga4.geoSections, 'global');
+  const secArtAll = findSection(ga4.geoSections, 'articulos');
+  const secCalAll = findSection(ga4.geoSections, 'calendario');
+
+  const arViews24 = secAr24 ? secAr24.views : 0;
+  const arViewsAll = secArAll ? secArAll.views : 0;
+  const esViews24 = secEs24 ? secEs24.views : 0;
+  const esViewsAll = secEsAll ? secEsAll.views : 0;
+
+  const gscCountries = gsc && Array.isArray(gsc.topCountries) ? gsc.topCountries : [];
+  const gscAr = gscCountries.find((c) => c.code === 'arg');
+  const gscEs = gscCountries.find((c) => c.code === 'esp');
+  const gscGeoNote =
+    gscEs || gscAr
+      ? ` En Google (Search Console): España (${gscEs ? `${gscEs.impressions} imp / ${gscEs.clicks} clics` : '0 imp'}), Argentina (${gscAr ? `${gscAr.impressions} imp / ${gscAr.clicks} clics` : '0 imp'}).`
+      : '';
+
+  let geoInterestSentence;
+  if (arSess24 > 0 || arViews24 > 0) {
+    geoInterestSentence = `Empieza a haber actividad en Argentina: en las últimas 24 h sumó **${arSess24} visitas** desde Argentina y **${arViews24} vistas** en \`/ar\` (acumulado: **${arSessAll} visitas** · **${arViewsAll} vistas** en \`/ar\`), frente a **${esSess24} visitas** desde España en 24 h (**${esSessAll}** acumuladas, ${esShareAll} %${others24Summary}).${gscGeoNote}`;
+  } else if (arSessAll > 0 || arViewsAll > 0) {
+    geoInterestSentence = `En las últimas 24 h no entró tráfico de Argentina (**0 visitas** desde Argentina y **${arViews24} vistas** en \`/ar\`); las visitas recientes se concentran en España (**${esSess24} visitas**${others24Summary}). En el acumulado sí hay primeras señales: **${arSessAll} visitas** desde Argentina (${arShareAll} %) y **${arViewsAll} vistas** en \`/ar\`, frente a **${esSessAll} visitas** desde España (${esShareAll} %).${othersAllSummary}${gscGeoNote}`;
+  } else {
+    geoInterestSentence = `Por ahora todo es España (o fuera de Argentina): **0 visitas desde Argentina** y **${arViewsAll} vistas en \`/ar\`** tanto en 24 h como en el acumulado, frente a **${esSess24} visitas** desde España en 24 h (**${esSessAll}** acumuladas${others24Summary}).${othersAllSummary}${gscGeoNote}`;
+  }
+
+  const topPages24 = (ga4_24h.pagesAndScreens || []).filter((p) => p.views > 0).slice(0, 6);
+  const topPagesAll = (ga4.pagesAndScreens || []).filter((p) => p.views > 0).slice(0, 5);
+
+  const pages24Sentence =
+    topPages24.length > 0
+      ? `En las últimas 24 h el tráfico entró en: ${topPages24.map((p) => `\`${p.path}\` (**${p.views} vistas**)`).join(', ')}. Por secciones: España \`/es\` (${esViews24}), Portal \`/\` (${secGl24 ? secGl24.views : 0}), Artículos (${secArt24 ? secArt24.views : 0}), Calendario (${secCal24 ? secCal24.views : 0}) y Argentina \`/ar\` (${arViews24}).`
+      : 'En las últimas 24 h no se registraron vistas de página en GA4.';
+
+  const pagesAllSentence =
+    topPagesAll.length > 0
+      ? `En el acumulado lideran: ${topPagesAll.map((p) => `\`${p.path}\` (**${p.views} vistas**)`).join(', ')}. Por secciones: España \`/es\` (${esViewsAll}), Portal \`/\` (${secGlAll ? secGlAll.views : 0}), Artículos (${secArtAll ? secArtAll.views : 0}), Calendario (${secCalAll ? secCalAll.views : 0}) y Argentina \`/ar\` (${arViewsAll}).`
+      : 'Sin páginas vistas acumuladas todavía.';
+
+  return {
+    geoInterestSentence,
+    pages24Sentence,
+    pagesAllSentence,
+  };
+}
+
+function mergeCountriesRows(ga4, ga4_24h) {
+  const map24 = new Map();
+  (ga4_24h.countries || []).forEach((c) => {
+    map24.set(c.rawCountry || c.country, c);
+  });
+  const seen = new Set();
+  const rows = [];
+  (ga4.countries || []).forEach((c) => {
+    const key = c.rawCountry || c.country;
+    seen.add(key);
+    const r24 = map24.get(key);
+    rows.push({
+      country: c.country,
+      sessions24h: r24 ? r24.sessions : 0,
+      sessionsAll: c.sessions,
+      sharePct: c.sharePct,
+      engagementRatePct: c.engagementRatePct,
+      viewsAll: c.views,
+    });
+  });
+  (ga4_24h.countries || []).forEach((c) => {
+    const key = c.rawCountry || c.country;
+    if (!seen.has(key)) {
+      rows.push({
+        country: c.country,
+        sessions24h: c.sessions,
+        sessionsAll: c.sessions,
+        sharePct: c.sharePct,
+        engagementRatePct: c.engagementRatePct,
+        viewsAll: c.views,
+      });
+    }
+  });
+  return rows;
+}
+
+function mergeGeoSectionRows(ga4, ga4_24h) {
+  const map24 = new Map();
+  (ga4_24h.geoSections || []).forEach((s) => map24.set(s.key, s));
+  return (ga4.geoSections || []).map((s) => {
+    const s24 = map24.get(s.key);
+    return {
+      key: s.key,
+      label: s.label,
+      views24h: s24 ? s24.views : 0,
+      viewsAll: s.views,
+      sharePct: s.sharePct,
+      activePages24h: s24 ? s24.pagesCount : 0,
+      pagesCountAll: s.pagesCount,
+      top24hPaths: s24 && Array.isArray(s24.topPages) ? s24.topPages : [],
+    };
+  });
+}
+
+function mergePagesTrafficRows(ga4, ga4_24h) {
+  const pageMap = new Map();
+  (ga4.pagesAndScreens || []).forEach((p) => {
+    pageMap.set(p.path, {
+      path: p.path,
+      sectionLabel: (GEO_SECTION_META[classifyGeoSection(p.path)] || GEO_SECTION_META.otros).label,
+      views24h: 0,
+      viewsAll: p.views,
+      usersAll: p.activeUsers,
+      avgTimeAll: p.avgEngagementTime || '0 s',
+      eventsAll: p.events,
+    });
+  });
+  (ga4_24h.pagesAndScreens || []).forEach((p) => {
+    const existing = pageMap.get(p.path);
+    if (existing) {
+      existing.views24h = p.views;
+    } else {
+      pageMap.set(p.path, {
+        path: p.path,
+        sectionLabel: (GEO_SECTION_META[classifyGeoSection(p.path)] || GEO_SECTION_META.otros).label,
+        views24h: p.views,
+        viewsAll: p.views,
+        usersAll: p.activeUsers,
+        avgTimeAll: p.avgEngagementTime || '0 s',
+        eventsAll: p.events,
+      });
+    }
+  });
+  return Array.from(pageMap.values())
+    .sort((a, b) => {
+      if (b.views24h !== a.views24h) return b.views24h - a.views24h;
+      return b.viewsAll - a.viewsAll;
+    })
+    .slice(0, 20);
 }
 
 function buildEmailReports(entry, prevEntry, project) {
@@ -676,6 +1069,9 @@ function buildEmailReports(entry, prevEntry, project) {
     aiReferralSessions: 0,
     aiSources: [],
     channels: [],
+    countries: [],
+    geoSections: [],
+    pagesAndScreens: [],
     keyEventBreakdown: {},
     windowLabel: 'Últimas 24 horas',
   };
@@ -775,22 +1171,32 @@ function buildEmailReports(entry, prevEntry, project) {
     ['Search Console: Clics / Impresiones', gsc24Label, gscAllLabel],
   ];
 
+  const geoNotes = buildGeoExecutiveNotes(ga4, ga4_24h, gsc);
+  const countryRows = mergeCountriesRows(ga4, ga4_24h);
+  const geoSectionRows = mergeGeoSectionRows(ga4, ga4_24h);
+  const pageTrafficRows = mergePagesTrafficRows(ga4, ga4_24h);
+
   const md = `## Resumen ejecutivo (sin tecnicismos)
 
 **1. Qué pasó en la web (Últimas 24 horas vs Acumulado desde el ${launchDate}):**
 * **Últimas 24 horas (${ga4_24h.windowLabel}):** Entraron **${ga4_24h.activeUsers} personas** (**${ga4_24h.sessions} visitas**) y **el ${ga4_24h.engagementRatePct} % interactuó activamente**, pasando una media de **${ga4_24h.avgEngagementTimeLabel}** en la página.${quizDone24h || blindDone24h || sharesDone24h ? ` Se completaron **${quizDone24h} tests**, **${blindDone24h} lecturas a ciegas** y se compartió **${sharesDone24h} veces**.` : ''}${bestChannel24h ? ` El canal más comprometido de las últimas 24 h fue **${bestChannel24h.sourceMedium}** (${bestChannel24h.engagementRatePct} % de interacción).` : ''}
 * **Acumulado desde el inicio (${launchDate} – ${date}):** Suman **${ga4.activeUsers} personas** (**${ga4.sessions} visitas**${deltaSessionsTxt}) con **${ga4.engagementRatePct} % de interacción** y **${ga4.avgEngagementTimeLabel}** de media.${quizDoneAll || blindDoneAll || sharesDoneAll ? ` En total van **${quizDoneAll} tests completados**, **${blindDoneAll} lecturas a ciegas** y **${sharesDoneAll} compartidos**.` : ''}${!bestChannel24h && bestChannel ? ` Canal destacado: **${bestChannel.sourceMedium}** (${bestChannel.engagementRatePct} %).` : ''}
 
-**2. Cómo vamos en Google y en respuestas de IA (ChatGPT, Perplexity, Gemini):**
+**2. Geografías y páginas con tráfico (España vs Argentina y otros países):**
+* **España vs Argentina y otros países:** ${geoNotes.geoInterestSentence}
+* **Páginas con tráfico (últimas 24 h):** ${geoNotes.pages24Sentence}
+* **Páginas con más visitas acumuladas:** ${geoNotes.pagesAllSentence}
+
+**3. Cómo vamos en Google y en respuestas de IA (ChatGPT, Perplexity, Gemini):**
 * **Google (último día):** ${google24hSentence}
 * **Google (acumulado):** ${googleAllSentence}
 * **Asistentes de IA:** ${aiSentence}
 
-**3. Qué hay que hacer hoy:**
+**4. Qué hay que hacer hoy:**
 ${verdictHeading}
 ${simpleActionsMd}
 
-*(Más abajo tienes el anexo técnico completo con la comparativa de últimas 24 horas y acumulado).*
+*(Más abajo tienes el anexo técnico completo con el desglose por país, sección geográfica y páginas con tráfico en últimas 24 horas y acumulado).*
 
 ---
 
@@ -803,6 +1209,30 @@ ${simpleActionsMd}
 ### Comparativa rápida: Últimas 24 horas vs Acumulado desde el inicio (${launchDate})
 ${comparisonRows.map(([label, v24, vAll]) => `- **${label}:** ${v24} *(últimas 24 h)* | **${vAll}** *(acumulado)*`).join('\n')}
 
+### Tráfico por país del visitante (Últimas 24 h vs Acumulado)
+${
+  countryRows.length > 0
+    ? countryRows
+        .map(
+          (c) =>
+            `  - **${c.country}:** **${c.sessions24h}** ses. *(24 h)* · **${c.sessionsAll}** ses. *(acum., ${c.sharePct} % · ${c.engagementRatePct} % interacción · ${c.viewsAll} vistas)*`
+        )
+        .join('\n')
+    : '  - Sin datos de países todavía.'
+}
+
+### Tráfico por sección / geografía de la web (Últimas 24 h vs Acumulado)
+${
+  geoSectionRows.length > 0
+    ? geoSectionRows
+        .map(
+          (s) =>
+            `  - **${s.label}:** **${s.views24h}** vistas *(24 h)* · **${s.viewsAll}** vistas *(acum., ${s.sharePct} % · ${s.activePages24h} rutas activas en 24 h)*`
+        )
+        .join('\n')
+    : '  - Sin datos por sección todavía.'
+}
+
 ### Canales (Últimas 24 h y Acumulado)
 ${(ga4.channels || [])
   .map((c) => {
@@ -810,6 +1240,18 @@ ${(ga4.channels || [])
     return `  - \`${c.channel}\` (${c.sourceMedium}): **${s24}** *(24 h)* · **${c.sessions}** *(acum., ${c.sharePct} % · ${c.engagementRatePct} % interacción · ${c.avgEngagementTime})*`;
   })
   .join('\n')}
+
+### Páginas con tráfico (Últimas 24 h y Acumulado)
+${
+  pageTrafficRows.length > 0
+    ? pageTrafficRows
+        .map(
+          (p) =>
+            `  - \`${p.path}\` (${p.sectionLabel}): **${p.views24h}** vistas *(24 h)* · **${p.viewsAll}** vistas *(acum., ${p.usersAll} usuarios · ${p.avgTimeAll})*`
+        )
+        .join('\n')
+    : '  - Sin páginas registradas todavía.'
+}
 
 ### Páginas de destino (Acumulado)
 ${(ga4.landingPages || [])
@@ -821,11 +1263,18 @@ ${(ga4.landingPages || [])
 - **Acumulado (${launchDate} – ${date}):** ${gsc.statusMessage}
 - **Clics:** ${gsc.clicks != null ? gsc.clicks : 'Procesando'}${prevGsc && prevGsc.clicks != null && gsc.clicks != null ? ` (${gsc.clicks - prevGsc.clicks >= 0 ? '+' : ''}${gsc.clicks - prevGsc.clicks} vs previo)` : ''} | **Impresiones:** ${gsc.impressions != null ? gsc.impressions : 'Procesando'} | **CTR:** ${gsc.ctrPct != null ? `${gsc.ctrPct} %` : 'Procesando'} | **Posición media:** ${gsc.avgPosition != null ? gsc.avgPosition : 'Procesando'}
 - **Sitemap:** ${gsc.sitemap.status} (${gsc.sitemap.discoveredUrls} URLs descubiertas${gsc.indexedPages != null ? `, ${gsc.indexedPages} indexadas` : ''})
+- **Países en Google (GSC):**
+${gsc.topCountries && gsc.topCountries.length > 0 ? gsc.topCountries.slice(0, 8).map((c) => `  - ${c.country} (\`${c.code}\`): ${c.clicks} clics · ${c.impressions} imp · CTR ${c.ctrPct} % · Pos ${c.position}`).join('\n') : '  - Sin desglose por país en GSC todavía.'}
+- **Top páginas en Google (GSC):**
+${gsc.topPages && gsc.topPages.length > 0 ? gsc.topPages.slice(0, 8).map((p) => `  - \`${p.page}\`: ${p.clicks} clics · ${p.impressions} imp · Pos ${p.position}`).join('\n') : '  - Sin páginas con impresiones en GSC todavía.'}
 - **Top consultas:**
 ${gsc.topQueries.length > 0 ? gsc.topQueries.slice(0, 8).map((q) => `  - "${q.query}": ${q.clicks} clics · ${q.impressions} imp · CTR ${q.ctrPct} % · Pos ${q.position}`).join('\n') : '  - Sin consultas consolidadas todavía.'}
 `;
 
-  const formatBoldMd = (str) => escapeHtml(str).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  const formatRichMd = (str) =>
+    escapeHtml(str)
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/`([^`]+)`/g, '<code style="background:#e2e8f0;padding:1px 5px;border-radius:4px;font-size:0.9em;">$1</code>');
 
   const html = `<!DOCTYPE html>
 <html lang="es">
@@ -838,13 +1287,19 @@ ${gsc.topQueries.length > 0 ? gsc.topQueries.slice(0, 8).map((q) => `  - "${q.qu
       <li><strong>Últimas 24 horas (${escapeHtml(ga4_24h.windowLabel)}):</strong> Entraron <strong>${ga4_24h.activeUsers} personas</strong> (<strong>${ga4_24h.sessions} visitas</strong>) y <strong>el ${ga4_24h.engagementRatePct} % interactuó activamente</strong>, pasando una media de <strong>${escapeHtml(ga4_24h.avgEngagementTimeLabel)}</strong>.${quizDone24h || blindDone24h || sharesDone24h ? ` Se completaron <strong>${quizDone24h} tests</strong>, <strong>${blindDone24h} lecturas a ciegas</strong> y se compartió <strong>${sharesDone24h} veces</strong>.` : ''}${bestChannel24h ? ` Canal destacado: <strong>${escapeHtml(bestChannel24h.sourceMedium)}</strong> (${bestChannel24h.engagementRatePct} %).` : ''}</li>
       <li><strong>Acumulado desde el inicio (${escapeHtml(launchDate)}):</strong> Suman <strong>${ga4.activeUsers} personas</strong> (<strong>${ga4.sessions} visitas</strong>${escapeHtml(deltaSessionsTxt)}) con <strong>${ga4.engagementRatePct} % de interacción</strong> y <strong>${escapeHtml(ga4.avgEngagementTimeLabel)}</strong> de media.${quizDoneAll || blindDoneAll || sharesDoneAll ? ` En total van <strong>${quizDoneAll} tests completados</strong>, <strong>${blindDoneAll} lecturas a ciegas</strong> y <strong>${sharesDoneAll} compartidos</strong>.` : ''}</li>
     </ul>
-    <p style="margin:0 0 6px;"><strong>2. Cómo vamos en Google y en respuestas de IA:</strong></p>
+    <p style="margin:0 0 6px;"><strong>2. Geografías y páginas con tráfico (España vs Argentina):</strong></p>
     <ul style="margin:0 0 12px;padding-left:20px;">
-      <li><strong>Google (último día):</strong> ${formatBoldMd(google24hSentence)}</li>
-      <li><strong>Google (acumulado):</strong> ${formatBoldMd(googleAllSentence)}</li>
-      <li><strong>Asistentes de IA:</strong> ${formatBoldMd(aiSentence)}</li>
+      <li><strong>España vs Argentina y otros países:</strong> ${formatRichMd(geoNotes.geoInterestSentence)}</li>
+      <li><strong>Páginas con tráfico (últimas 24 h):</strong> ${formatRichMd(geoNotes.pages24Sentence)}</li>
+      <li><strong>Páginas con más visitas acumuladas:</strong> ${formatRichMd(geoNotes.pagesAllSentence)}</li>
     </ul>
-    <p style="margin:0 0 6px;"><strong>3. Qué hay que hacer hoy:</strong> ${escapeHtml(verdictHeading)}</p>
+    <p style="margin:0 0 6px;"><strong>3. Cómo vamos en Google y en respuestas de IA:</strong></p>
+    <ul style="margin:0 0 12px;padding-left:20px;">
+      <li><strong>Google (último día):</strong> ${formatRichMd(google24hSentence)}</li>
+      <li><strong>Google (acumulado):</strong> ${formatRichMd(googleAllSentence)}</li>
+      <li><strong>Asistentes de IA:</strong> ${formatRichMd(aiSentence)}</li>
+    </ul>
+    <p style="margin:0 0 6px;"><strong>4. Qué hay que hacer hoy:</strong> ${escapeHtml(verdictHeading)}</p>
     ${
       decision.recommendations.length > 0
         ? `<ol style="margin:0;padding-left:20px;">${decision.recommendations
@@ -880,6 +1335,100 @@ ${gsc.topQueries.length > 0 ? gsc.topQueries.slice(0, 8).map((q) => `  - "${q.qu
     </tbody>
   </table>
 
+  <h4 style="margin:0 0 8px;font-size:14px;color:#1e293b;">Tráfico por país del visitante (Últimas 24 h vs Acumulado)</h4>
+  <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px;">
+    <thead>
+      <tr style="background:#f1f5f9;">
+        <th style="text-align:left;padding:8px;border:1px solid #cbd5e1;">País</th>
+        <th style="text-align:right;padding:8px;border:1px solid #cbd5e1;">Sesiones (24h)</th>
+        <th style="text-align:right;padding:8px;border:1px solid #cbd5e1;">Sesiones (Acum.)</th>
+        <th style="text-align:right;padding:8px;border:1px solid #cbd5e1;">Cuota</th>
+        <th style="text-align:right;padding:8px;border:1px solid #cbd5e1;">% Interacción</th>
+        <th style="text-align:right;padding:8px;border:1px solid #cbd5e1;">Vistas (Acum.)</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${
+        countryRows.length > 0
+          ? countryRows
+              .map(
+                (c) => `<tr>
+            <td style="padding:7px 8px;border:1px solid #e2e8f0;"><strong>${escapeHtml(c.country)}</strong></td>
+            <td style="padding:7px 8px;border:1px solid #e2e8f0;text-align:right;font-weight:600;">${c.sessions24h}</td>
+            <td style="padding:7px 8px;border:1px solid #e2e8f0;text-align:right;">${c.sessionsAll}</td>
+            <td style="padding:7px 8px;border:1px solid #e2e8f0;text-align:right;">${c.sharePct} %</td>
+            <td style="padding:7px 8px;border:1px solid #e2e8f0;text-align:right;">${c.engagementRatePct} %</td>
+            <td style="padding:7px 8px;border:1px solid #e2e8f0;text-align:right;">${c.viewsAll}</td>
+          </tr>`
+              )
+              .join('')
+          : '<tr><td colspan="6" style="padding:8px;border:1px solid #e2e8f0;color:#64748b;">Sin datos de países todavía.</td></tr>'
+      }
+    </tbody>
+  </table>
+
+  <h4 style="margin:0 0 8px;font-size:14px;color:#1e293b;">Tráfico por sección / geografía de la web (Últimas 24 h vs Acumulado)</h4>
+  <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px;">
+    <thead>
+      <tr style="background:#f1f5f9;">
+        <th style="text-align:left;padding:8px;border:1px solid #cbd5e1;">Sección / Geografía</th>
+        <th style="text-align:right;padding:8px;border:1px solid #cbd5e1;">Vistas (24h)</th>
+        <th style="text-align:right;padding:8px;border:1px solid #cbd5e1;">Vistas (Acum.)</th>
+        <th style="text-align:right;padding:8px;border:1px solid #cbd5e1;">Cuota</th>
+        <th style="text-align:right;padding:8px;border:1px solid #cbd5e1;">Rutas activas (24h)</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${
+        geoSectionRows.length > 0
+          ? geoSectionRows
+              .map(
+                (s) => `<tr>
+            <td style="padding:7px 8px;border:1px solid #e2e8f0;"><strong>${escapeHtml(s.label)}</strong></td>
+            <td style="padding:7px 8px;border:1px solid #e2e8f0;text-align:right;font-weight:600;">${s.views24h}</td>
+            <td style="padding:7px 8px;border:1px solid #e2e8f0;text-align:right;">${s.viewsAll}</td>
+            <td style="padding:7px 8px;border:1px solid #e2e8f0;text-align:right;">${s.sharePct} %</td>
+            <td style="padding:7px 8px;border:1px solid #e2e8f0;text-align:right;">${s.activePages24h}</td>
+          </tr>`
+              )
+              .join('')
+          : '<tr><td colspan="5" style="padding:8px;border:1px solid #e2e8f0;color:#64748b;">Sin datos por sección todavía.</td></tr>'
+      }
+    </tbody>
+  </table>
+
+  <h4 style="margin:0 0 8px;font-size:14px;color:#1e293b;">Páginas con tráfico (Últimas 24 h y Acumulado)</h4>
+  <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px;">
+    <thead>
+      <tr style="background:#f1f5f9;">
+        <th style="text-align:left;padding:8px;border:1px solid #cbd5e1;">Ruta</th>
+        <th style="text-align:left;padding:8px;border:1px solid #cbd5e1;">Sección</th>
+        <th style="text-align:right;padding:8px;border:1px solid #cbd5e1;">Vistas (24h)</th>
+        <th style="text-align:right;padding:8px;border:1px solid #cbd5e1;">Vistas (Acum.)</th>
+        <th style="text-align:right;padding:8px;border:1px solid #cbd5e1;">Usuarios</th>
+        <th style="text-align:right;padding:8px;border:1px solid #cbd5e1;">Tiempo</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${
+        pageTrafficRows.length > 0
+          ? pageTrafficRows
+              .map(
+                (p) => `<tr>
+            <td style="padding:7px 8px;border:1px solid #e2e8f0;"><code>${escapeHtml(p.path)}</code></td>
+            <td style="padding:7px 8px;border:1px solid #e2e8f0;">${escapeHtml(p.sectionLabel)}</td>
+            <td style="padding:7px 8px;border:1px solid #e2e8f0;text-align:right;font-weight:600;">${p.views24h}</td>
+            <td style="padding:7px 8px;border:1px solid #e2e8f0;text-align:right;">${p.viewsAll}</td>
+            <td style="padding:7px 8px;border:1px solid #e2e8f0;text-align:right;">${p.usersAll}</td>
+            <td style="padding:7px 8px;border:1px solid #e2e8f0;text-align:right;">${escapeHtml(p.avgTimeAll)}</td>
+          </tr>`
+              )
+              .join('')
+          : '<tr><td colspan="6" style="padding:8px;border:1px solid #e2e8f0;color:#64748b;">Sin páginas con visitas registradas todavía.</td></tr>'
+      }
+    </tbody>
+  </table>
+
   <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px;">
     <thead>
       <tr style="background:#f1f5f9;">
@@ -908,7 +1457,7 @@ ${gsc.topQueries.length > 0 ? gsc.topQueries.slice(0, 8).map((q) => `  - "${q.qu
     </tbody>
   </table>
 
-  <p style="font-size:13px;color:#334155;"><strong>Search Console:</strong> Último día: ${escapeHtml(gsc24Label)} · Acumulado: Clics: ${gsc.clicks != null ? gsc.clicks : 'Procesando'} · Impresiones: ${gsc.impressions != null ? gsc.impressions : 'Procesando'} · CTR: ${gsc.ctrPct != null ? `${gsc.ctrPct} %` : 'Procesando'} · Sitemap: ${escapeHtml(gsc.sitemap.status)} (${gsc.sitemap.discoveredUrls} URLs${gsc.indexedPages != null ? `, ${gsc.indexedPages} indexadas` : ''}).</p>
+  <p style="font-size:13px;color:#334155;"><strong>Search Console:</strong> Último día: ${escapeHtml(gsc24Label)} · Acumulado: Clics: ${gsc.clicks != null ? gsc.clicks : 'Procesando'} · Impresiones: ${gsc.impressions != null ? gsc.impressions : 'Procesando'} · CTR: ${gsc.ctrPct != null ? `${gsc.ctrPct} %` : 'Procesando'} · Sitemap: ${escapeHtml(gsc.sitemap.status)} (${gsc.sitemap.discoveredUrls} URLs${gsc.indexedPages != null ? `, ${gsc.indexedPages} indexadas` : ''}).${gsc.topCountries && gsc.topCountries.length > 0 ? ` Países GSC: ${gsc.topCountries.slice(0, 5).map((c) => `${escapeHtml(c.country)} (${c.impressions} imp / ${c.clicks} clics)`).join(' · ')}.` : ''}</p>
 </body>
 </html>`;
 
@@ -1009,7 +1558,18 @@ async function main() {
   });
 }
 
-main().catch((err) => {
-  console.error('ERROR EN REPORTE CLOUD SEO/GEO:', err.message || err);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((err) => {
+    console.error('ERROR EN REPORTE CLOUD SEO/GEO:', err.message || err);
+    process.exit(1);
+  });
+}
+
+module.exports = {
+  classifyGeoSection,
+  aggregateGeoSections,
+  formatGa4Country,
+  formatGscCountry,
+  evaluateDailyDecision,
+  buildEmailReports,
+};

@@ -64,7 +64,7 @@ jobs:
           secure: true
           username: sebastian.coler@gmail.com
           password: ${{ secrets.GMAIL_APP_PASSWORD }}
-          subject: "PolitiFácil 29-N · Reporte Diario SEO & GEO (${{ steps.report.outputs.report_date }})"
+          subject: "PolitiFácil Internacional · Reporte Diario SEO & GEO (${{ steps.report.outputs.report_date }})"
           to: sebastian.coler@gmail.com
           from: "PolitiFácil Monitor <sebastian.coler@gmail.com>"
           html_body: file://reports/latest-email-summary.html
