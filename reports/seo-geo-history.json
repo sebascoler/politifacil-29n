@@ -18589,6 +18589,2044 @@
           }
         ]
       }
+    },
+    {
+      "date": "2026-12-11",
+      "checkedAt": "2026-12-11T08:02:45",
+      "dateRangeNote": "24h (Últimas 24 horas) · Acumulado (2026-11-17 – 2026-12-11)",
+      "ga4": {
+        "activeUsers": 618,
+        "newUsers": 618,
+        "sessions": 827,
+        "engagedSessions": 434,
+        "engagementRatePct": 52.48,
+        "views": 1361,
+        "viewsPerUser": 2.2,
+        "avgEngagementTimeLabel": "4 min 23 s",
+        "avgEngagementTimeSec": 263,
+        "totalEvents": 6113,
+        "keyEvents": 167,
+        "organicSearchSessions": 93,
+        "aiReferralSessions": 3,
+        "aiSources": [
+          {
+            "source": "chatgpt.com",
+            "sessions": 3,
+            "engagedSessions": 3
+          }
+        ],
+        "channels": [
+          {
+            "channel": "Direct",
+            "sourceMedium": "(direct) / (none)",
+            "sessions": 655,
+            "sharePct": 79.2,
+            "engagedSessions": 321,
+            "engagementRatePct": 49.01,
+            "avgEngagementTime": "3 min 01 s",
+            "events": 4758
+          },
+          {
+            "channel": "Organic Search",
+            "sourceMedium": "google / organic",
+            "sessions": 93,
+            "sharePct": 11.25,
+            "engagedSessions": 63,
+            "engagementRatePct": 67.74,
+            "avgEngagementTime": "2 min 31 s",
+            "events": 476
+          },
+          {
+            "channel": "Organic Social",
+            "sourceMedium": "reddit.com / referral",
+            "sessions": 54,
+            "sharePct": 6.53,
+            "engagedSessions": 34,
+            "engagementRatePct": 62.96,
+            "avgEngagementTime": "6 min 08 s",
+            "events": 625
+          },
+          {
+            "channel": "Organic Social",
+            "sourceMedium": "linkedin.com / referral",
+            "sessions": 9,
+            "sharePct": 1.09,
+            "engagedSessions": 6,
+            "engagementRatePct": 66.67,
+            "avgEngagementTime": "7 min 17 s",
+            "events": 129
+          },
+          {
+            "channel": "Unassigned",
+            "sourceMedium": "(not set)",
+            "sessions": 6,
+            "sharePct": 0.73,
+            "engagedSessions": 0,
+            "engagementRatePct": 0,
+            "avgEngagementTime": "1 min 39 s",
+            "events": 16
+          },
+          {
+            "channel": "Referral",
+            "sourceMedium": "teams.public.onecdn.static.microsoft / referral",
+            "sessions": 5,
+            "sharePct": 0.6,
+            "engagedSessions": 5,
+            "engagementRatePct": 100,
+            "avgEngagementTime": "16 min 01 s",
+            "events": 81
+          },
+          {
+            "channel": "AI Assistant",
+            "sourceMedium": "chatgpt.com / ai-assistant",
+            "sessions": 3,
+            "sharePct": 0.36,
+            "engagedSessions": 3,
+            "engagementRatePct": 100,
+            "avgEngagementTime": "42 s",
+            "events": 22
+          },
+          {
+            "channel": "Organic Social",
+            "sourceMedium": "old.reddit.com / referral",
+            "sessions": 1,
+            "sharePct": 0.12,
+            "engagedSessions": 1,
+            "engagementRatePct": 100,
+            "avgEngagementTime": "10 min 46 s",
+            "events": 6
+          }
+        ],
+        "countries": [
+          {
+            "country": "España",
+            "rawCountry": "Spain",
+            "sessions": 602,
+            "activeUsers": 428,
+            "engagedSessions": 376,
+            "engagementRatePct": 62.46,
+            "views": 1070,
+            "sharePct": 72.79
+          },
+          {
+            "country": "Estados Unidos",
+            "rawCountry": "United States",
+            "sessions": 98,
+            "activeUsers": 85,
+            "engagedSessions": 14,
+            "engagementRatePct": 14.29,
+            "views": 112,
+            "sharePct": 11.85
+          },
+          {
+            "country": "Países Bajos",
+            "rawCountry": "Netherlands",
+            "sessions": 21,
+            "activeUsers": 20,
+            "engagedSessions": 0,
+            "engagementRatePct": 0,
+            "views": 21,
+            "sharePct": 2.54
+          },
+          {
+            "country": "Italia",
+            "rawCountry": "Italy",
+            "sessions": 15,
+            "activeUsers": 6,
+            "engagedSessions": 10,
+            "engagementRatePct": 66.67,
+            "views": 26,
+            "sharePct": 1.81
+          },
+          {
+            "country": "Argentina",
+            "rawCountry": "Argentina",
+            "sessions": 13,
+            "activeUsers": 11,
+            "engagedSessions": 8,
+            "engagementRatePct": 61.54,
+            "views": 26,
+            "sharePct": 1.57
+          },
+          {
+            "country": "(sin determinar)",
+            "rawCountry": "(not set)",
+            "sessions": 10,
+            "activeUsers": 10,
+            "engagedSessions": 0,
+            "engagementRatePct": 0,
+            "views": 10,
+            "sharePct": 1.21
+          },
+          {
+            "country": "Francia",
+            "rawCountry": "France",
+            "sessions": 9,
+            "activeUsers": 8,
+            "engagedSessions": 4,
+            "engagementRatePct": 44.44,
+            "views": 19,
+            "sharePct": 1.09
+          },
+          {
+            "country": "Alemania",
+            "rawCountry": "Germany",
+            "sessions": 9,
+            "activeUsers": 9,
+            "engagedSessions": 1,
+            "engagementRatePct": 11.11,
+            "views": 9,
+            "sharePct": 1.09
+          },
+          {
+            "country": "Suiza",
+            "rawCountry": "Switzerland",
+            "sessions": 8,
+            "activeUsers": 3,
+            "engagedSessions": 7,
+            "engagementRatePct": 87.5,
+            "views": 15,
+            "sharePct": 0.97
+          },
+          {
+            "country": "Polonia",
+            "rawCountry": "Poland",
+            "sessions": 7,
+            "activeUsers": 7,
+            "engagedSessions": 0,
+            "engagementRatePct": 0,
+            "views": 7,
+            "sharePct": 0.85
+          },
+          {
+            "country": "Reino Unido",
+            "rawCountry": "United Kingdom",
+            "sessions": 7,
+            "activeUsers": 6,
+            "engagedSessions": 5,
+            "engagementRatePct": 71.43,
+            "views": 15,
+            "sharePct": 0.85
+          },
+          {
+            "country": "Czechia",
+            "rawCountry": "Czechia",
+            "sessions": 3,
+            "activeUsers": 3,
+            "engagedSessions": 0,
+            "engagementRatePct": 0,
+            "views": 3,
+            "sharePct": 0.36
+          },
+          {
+            "country": "Paraguay",
+            "rawCountry": "Paraguay",
+            "sessions": 3,
+            "activeUsers": 2,
+            "engagedSessions": 2,
+            "engagementRatePct": 66.67,
+            "views": 4,
+            "sharePct": 0.36
+          },
+          {
+            "country": "Canadá",
+            "rawCountry": "Canada",
+            "sessions": 2,
+            "activeUsers": 2,
+            "engagedSessions": 1,
+            "engagementRatePct": 50,
+            "views": 3,
+            "sharePct": 0.24
+          },
+          {
+            "country": "India",
+            "rawCountry": "India",
+            "sessions": 2,
+            "activeUsers": 2,
+            "engagedSessions": 0,
+            "engagementRatePct": 0,
+            "views": 2,
+            "sharePct": 0.24
+          }
+        ],
+        "geoSections": [
+          {
+            "key": "global",
+            "label": "Portal Global (/)",
+            "views": 773,
+            "events": 4093,
+            "pagesCount": 7,
+            "sharePct": 56.8,
+            "topPages": [
+              {
+                "path": "/",
+                "views": 741
+              },
+              {
+                "path": "/portal/v5",
+                "views": 7
+              },
+              {
+                "path": "/portal/v1",
+                "views": 6
+              }
+            ]
+          },
+          {
+            "key": "es",
+            "label": "España (/es y rutas 29-N)",
+            "views": 546,
+            "events": 1872,
+            "pagesCount": 42,
+            "sharePct": 40.12,
+            "topPages": [
+              {
+                "path": "/test-afinidad",
+                "views": 379
+              },
+              {
+                "path": "/es/comparar/pp-vs-vox",
+                "views": 23
+              },
+              {
+                "path": "/es/comparar/psoe-vs-pp",
+                "views": 15
+              }
+            ]
+          },
+          {
+            "key": "ar",
+            "label": "Argentina (/ar)",
+            "views": 17,
+            "events": 70,
+            "pagesCount": 3,
+            "sharePct": 1.25,
+            "topPages": [
+              {
+                "path": "/ar",
+                "views": 10
+              },
+              {
+                "path": "/ar/propuestas/economia",
+                "views": 4
+              },
+              {
+                "path": "/ar/test-afinidad",
+                "views": 3
+              }
+            ]
+          },
+          {
+            "key": "articulos",
+            "label": "Artículos (/articulos)",
+            "views": 17,
+            "events": 55,
+            "pagesCount": 5,
+            "sharePct": 1.25,
+            "topPages": [
+              {
+                "path": "/articulos/que-prometieron-pp-y-vox-29n-coincidencias-y-diferencias-investidura",
+                "views": 6
+              },
+              {
+                "path": "/articulos",
+                "views": 4
+              },
+              {
+                "path": "/articulos/como-funcionan-elecciones-argentina-2027-guia-completa",
+                "views": 3
+              }
+            ]
+          },
+          {
+            "key": "calendario",
+            "label": "Calendario (/calendario)",
+            "views": 8,
+            "events": 23,
+            "pagesCount": 1,
+            "sharePct": 0.59,
+            "topPages": [
+              {
+                "path": "/calendario",
+                "views": 8
+              }
+            ]
+          }
+        ],
+        "landingPages": [
+          {
+            "path": "/",
+            "sessions": 380,
+            "activeUsers": 289,
+            "newUsers": 264,
+            "avgEngagementTime": "3 min 34 s"
+          },
+          {
+            "path": "/test-afinidad",
+            "sessions": 263,
+            "activeUsers": 241,
+            "newUsers": 240,
+            "avgEngagementTime": "5 min 50 s"
+          },
+          {
+            "path": "(not set)",
+            "sessions": 41,
+            "activeUsers": 31,
+            "newUsers": 0,
+            "avgEngagementTime": "23 s"
+          },
+          {
+            "path": "/es/comparar/pp-vs-vox",
+            "sessions": 22,
+            "activeUsers": 15,
+            "newUsers": 15,
+            "avgEngagementTime": "3 min 04 s"
+          },
+          {
+            "path": "/es/comparar/psoe-vs-pp",
+            "sessions": 13,
+            "activeUsers": 12,
+            "newUsers": 12,
+            "avgEngagementTime": "2 min 40 s"
+          },
+          {
+            "path": "/comparar/podemos-vs-frente-amplio",
+            "sessions": 10,
+            "activeUsers": 10,
+            "newUsers": 10,
+            "avgEngagementTime": "3 min 44 s"
+          },
+          {
+            "path": "/articulos/que-prometieron-pp-y-vox-29n-coincidencias-y-diferencias-investidura",
+            "sessions": 6,
+            "activeUsers": 6,
+            "newUsers": 6,
+            "avgEngagementTime": "37 s"
+          },
+          {
+            "path": "/comparador",
+            "sessions": 6,
+            "activeUsers": 6,
+            "newUsers": 6,
+            "avgEngagementTime": "43 s"
+          },
+          {
+            "path": "/comparar/pp-vs-vox",
+            "sessions": 6,
+            "activeUsers": 6,
+            "newUsers": 6,
+            "avgEngagementTime": "2 min 49 s"
+          },
+          {
+            "path": "/propuestas/empleo",
+            "sessions": 6,
+            "activeUsers": 1,
+            "newUsers": 0,
+            "avgEngagementTime": "2 s"
+          },
+          {
+            "path": "/calendario",
+            "sessions": 4,
+            "activeUsers": 3,
+            "newUsers": 3,
+            "avgEngagementTime": "23 s"
+          },
+          {
+            "path": "/es",
+            "sessions": 4,
+            "activeUsers": 2,
+            "newUsers": 1,
+            "avgEngagementTime": "4 min 58 s"
+          },
+          {
+            "path": "/es/comparar/vox-vs-salf",
+            "sessions": 4,
+            "activeUsers": 4,
+            "newUsers": 4,
+            "avgEngagementTime": "1 min 36 s"
+          },
+          {
+            "path": "/ar",
+            "sessions": 3,
+            "activeUsers": 3,
+            "newUsers": 2,
+            "avgEngagementTime": "11 s"
+          },
+          {
+            "path": "/comparar/frente-amplio-vs-pp",
+            "sessions": 3,
+            "activeUsers": 3,
+            "newUsers": 3,
+            "avgEngagementTime": "2 min 36 s"
+          }
+        ],
+        "pagesAndScreens": [
+          {
+            "path": "/",
+            "views": 741,
+            "activeUsers": 434,
+            "avgEngagementTime": "5 min 26 s",
+            "events": 4009
+          },
+          {
+            "path": "/test-afinidad",
+            "views": 379,
+            "activeUsers": 246,
+            "avgEngagementTime": "22 s",
+            "events": 1293
+          },
+          {
+            "path": "/es/comparar/pp-vs-vox",
+            "views": 23,
+            "activeUsers": 15,
+            "avgEngagementTime": "2 min 01 s",
+            "events": 76
+          },
+          {
+            "path": "/es/comparar/psoe-vs-pp",
+            "views": 15,
+            "activeUsers": 12,
+            "avgEngagementTime": "2 min 40 s",
+            "events": 53
+          },
+          {
+            "path": "/comparador",
+            "views": 14,
+            "activeUsers": 12,
+            "avgEngagementTime": "20 s",
+            "events": 39
+          },
+          {
+            "path": "/comparar/podemos-vs-frente-amplio",
+            "views": 12,
+            "activeUsers": 11,
+            "avgEngagementTime": "3 min 13 s",
+            "events": 48
+          },
+          {
+            "path": "/propuestas/vivienda",
+            "views": 11,
+            "activeUsers": 8,
+            "avgEngagementTime": "20 s",
+            "events": 27
+          },
+          {
+            "path": "/ar",
+            "views": 10,
+            "activeUsers": 8,
+            "avgEngagementTime": "1 min 40 s",
+            "events": 43
+          },
+          {
+            "path": "/es",
+            "views": 10,
+            "activeUsers": 7,
+            "avgEngagementTime": "4 min 04 s",
+            "events": 56
+          },
+          {
+            "path": "/calendario",
+            "views": 8,
+            "activeUsers": 6,
+            "avgEngagementTime": "36 s",
+            "events": 23
+          },
+          {
+            "path": "/comparar/pp-vs-vox",
+            "views": 8,
+            "activeUsers": 8,
+            "avgEngagementTime": "1 min 57 s",
+            "events": 32
+          },
+          {
+            "path": "/portal/v5",
+            "views": 7,
+            "activeUsers": 1,
+            "avgEngagementTime": "1 min 05 s",
+            "events": 25
+          },
+          {
+            "path": "/propuestas/empleo",
+            "views": 7,
+            "activeUsers": 1,
+            "avgEngagementTime": "4 s",
+            "events": 19
+          },
+          {
+            "path": "/articulos/que-prometieron-pp-y-vox-29n-coincidencias-y-diferencias-investidura",
+            "views": 6,
+            "activeUsers": 6,
+            "avgEngagementTime": "37 s",
+            "events": 21
+          },
+          {
+            "path": "/portal/v1",
+            "views": 6,
+            "activeUsers": 1,
+            "avgEngagementTime": "33 s",
+            "events": 13
+          },
+          {
+            "path": "/portal",
+            "views": 5,
+            "activeUsers": 4,
+            "avgEngagementTime": "12 s",
+            "events": 16
+          },
+          {
+            "path": "/portal/v3",
+            "views": 5,
+            "activeUsers": 1,
+            "avgEngagementTime": "15 s",
+            "events": 10
+          },
+          {
+            "path": "/portal/v4",
+            "views": 5,
+            "activeUsers": 1,
+            "avgEngagementTime": "11 s",
+            "events": 9
+          },
+          {
+            "path": "/ar/propuestas/economia",
+            "views": 4,
+            "activeUsers": 2,
+            "avgEngagementTime": "14 s",
+            "events": 16
+          },
+          {
+            "path": "/articulos",
+            "views": 4,
+            "activeUsers": 2,
+            "avgEngagementTime": "15 s",
+            "events": 10
+          }
+        ],
+        "keyEventBreakdown": {
+          "quiz_complete": 125,
+          "quiz_start": 152,
+          "quiz_step_answer": 1705,
+          "blind_reveal": 23,
+          "blind_pick_toggle": 49,
+          "share_result": 15,
+          "ai_referral_visit": 4,
+          "section_view": 98,
+          "comparator_interaction": 96,
+          "party_inspect": 36,
+          "interview_filter": 2,
+          "static_cta_click": 123,
+          "official_source_click": 9
+        }
+      },
+      "ga4Last24h": {
+        "activeUsers": 4,
+        "newUsers": 3,
+        "sessions": 5,
+        "engagedSessions": 1,
+        "engagementRatePct": 20,
+        "views": 6,
+        "viewsPerUser": 1.5,
+        "avgEngagementTimeLabel": "42 s",
+        "avgEngagementTimeSec": 42,
+        "totalEvents": 16,
+        "keyEvents": 0,
+        "organicSearchSessions": 3,
+        "aiReferralSessions": 0,
+        "aiSources": [],
+        "channels": [
+          {
+            "channel": "Organic Search",
+            "sourceMedium": "google / organic",
+            "sessions": 3,
+            "sharePct": 60,
+            "engagedSessions": 1,
+            "engagementRatePct": 33.33,
+            "avgEngagementTime": "56 s",
+            "events": 10
+          },
+          {
+            "channel": "Direct",
+            "sourceMedium": "(direct) / (none)",
+            "sessions": 2,
+            "sharePct": 40,
+            "engagedSessions": 0,
+            "engagementRatePct": 0,
+            "avgEngagementTime": "0 s",
+            "events": 6
+          },
+          {
+            "channel": "GEO / Motores de IA",
+            "sourceMedium": "chatgpt / perplexity / gemini / claude",
+            "sessions": 0,
+            "sharePct": 0,
+            "engagedSessions": 0,
+            "engagementRatePct": 0,
+            "avgEngagementTime": "0 s",
+            "events": 0
+          }
+        ],
+        "countries": [
+          {
+            "country": "Italia",
+            "rawCountry": "Italy",
+            "sessions": 2,
+            "activeUsers": 1,
+            "engagedSessions": 1,
+            "engagementRatePct": 50,
+            "views": 3,
+            "sharePct": 40
+          },
+          {
+            "country": "España",
+            "rawCountry": "Spain",
+            "sessions": 2,
+            "activeUsers": 2,
+            "engagedSessions": 0,
+            "engagementRatePct": 0,
+            "views": 2,
+            "sharePct": 40
+          },
+          {
+            "country": "Estados Unidos",
+            "rawCountry": "United States",
+            "sessions": 1,
+            "activeUsers": 1,
+            "engagedSessions": 0,
+            "engagementRatePct": 0,
+            "views": 1,
+            "sharePct": 20
+          }
+        ],
+        "geoSections": [
+          {
+            "key": "es",
+            "label": "España (/es y rutas 29-N)",
+            "views": 4,
+            "events": 10,
+            "pagesCount": 2,
+            "sharePct": 66.67,
+            "topPages": [
+              {
+                "path": "/es",
+                "views": 3
+              },
+              {
+                "path": "/es/comparar/pp-vs-vox",
+                "views": 1
+              }
+            ]
+          },
+          {
+            "key": "global",
+            "label": "Portal Global (/)",
+            "views": 2,
+            "events": 6,
+            "pagesCount": 1,
+            "sharePct": 33.33,
+            "topPages": [
+              {
+                "path": "/",
+                "views": 2
+              }
+            ]
+          },
+          {
+            "key": "ar",
+            "label": "Argentina (/ar)",
+            "views": 0,
+            "events": 0,
+            "pagesCount": 0,
+            "sharePct": 0,
+            "topPages": []
+          },
+          {
+            "key": "articulos",
+            "label": "Artículos (/articulos)",
+            "views": 0,
+            "events": 0,
+            "pagesCount": 0,
+            "sharePct": 0,
+            "topPages": []
+          },
+          {
+            "key": "calendario",
+            "label": "Calendario (/calendario)",
+            "views": 0,
+            "events": 0,
+            "pagesCount": 0,
+            "sharePct": 0,
+            "topPages": []
+          }
+        ],
+        "landingPages": [
+          {
+            "path": "/",
+            "sessions": 2,
+            "activeUsers": 2,
+            "newUsers": 2,
+            "avgEngagementTime": "0 s"
+          },
+          {
+            "path": "/es",
+            "sessions": 2,
+            "activeUsers": 1,
+            "newUsers": 0,
+            "avgEngagementTime": "2 min 48 s"
+          },
+          {
+            "path": "/es/comparar/pp-vs-vox",
+            "sessions": 1,
+            "activeUsers": 1,
+            "newUsers": 1,
+            "avgEngagementTime": "0 s"
+          }
+        ],
+        "pagesAndScreens": [
+          {
+            "path": "/es",
+            "views": 3,
+            "activeUsers": 1,
+            "avgEngagementTime": "2 min 48 s",
+            "events": 7
+          },
+          {
+            "path": "/",
+            "views": 2,
+            "activeUsers": 2,
+            "avgEngagementTime": "0 s",
+            "events": 6
+          },
+          {
+            "path": "/es/comparar/pp-vs-vox",
+            "views": 1,
+            "activeUsers": 1,
+            "avgEngagementTime": "0 s",
+            "events": 3
+          }
+        ],
+        "keyEventBreakdown": {
+          "quiz_complete": 0,
+          "quiz_start": 0,
+          "quiz_step_answer": 0,
+          "blind_reveal": 0,
+          "blind_pick_toggle": 0,
+          "share_result": 0,
+          "ai_referral_visit": 0,
+          "section_view": 0,
+          "comparator_interaction": 0,
+          "party_inspect": 0,
+          "interview_filter": 0,
+          "static_cta_click": 0,
+          "official_source_click": 0
+        },
+        "windowLabel": "Últimas 24 horas",
+        "windowRange": "2026121009 – 2026121108"
+      },
+      "gsc": {
+        "status": "ready",
+        "statusMessage": "Datos consolidados desde Google Search Console API",
+        "clicks": 57,
+        "impressions": 2929,
+        "ctrPct": 1.95,
+        "avgPosition": 9.7,
+        "indexedPages": 0,
+        "notIndexedPages": 88,
+        "indexingReasons": [],
+        "sitemap": {
+          "url": "/sitemap.xml",
+          "status": "Correcto",
+          "submittedDate": "2026-11-26",
+          "lastReadDate": "2026-12-06",
+          "discoveredUrls": 88
+        },
+        "robotsTxtStatus": "Válidas",
+        "totalUniqueQueries": 221,
+        "clickedQueries": [
+          {
+            "query": "salf vs vox",
+            "clicks": 1,
+            "impressions": 14,
+            "ctrPct": 7.14,
+            "position": 7.8,
+            "page": "/comparar/vox-vs-salf",
+            "geo": "es"
+          },
+          {
+            "query": "programa electoral pp y vox",
+            "clicks": 1,
+            "impressions": 5,
+            "ctrPct": 20,
+            "position": 9.4,
+            "page": "/comparar/pp-vs-vox",
+            "geo": "es"
+          },
+          {
+            "query": "afinidad politica argentina",
+            "clicks": 1,
+            "impressions": 4,
+            "ctrPct": 25,
+            "position": 6.8,
+            "page": "/ar/test-afinidad",
+            "geo": "ar"
+          },
+          {
+            "query": "diferencia entre frente amplio y podemos",
+            "clicks": 1,
+            "impressions": 3,
+            "ctrPct": 33.33,
+            "position": 12,
+            "page": "/comparar/podemos-vs-frente-amplio",
+            "geo": "es"
+          },
+          {
+            "query": "test afinidad politica argentina",
+            "clicks": 1,
+            "impressions": 1,
+            "ctrPct": 100,
+            "position": 5,
+            "page": "/ar/test-afinidad",
+            "geo": "ar"
+          },
+          {
+            "query": "diferencias entre vox y salf",
+            "clicks": 1,
+            "impressions": 1,
+            "ctrPct": 100,
+            "position": 11,
+            "page": "/es/comparar/vox-vs-salf",
+            "geo": "es"
+          }
+        ],
+        "topImpressionQueries": [
+          {
+            "query": "psoe y pp",
+            "clicks": 0,
+            "impressions": 69,
+            "ctrPct": 0,
+            "position": 9.7,
+            "page": "/comparar/psoe-vs-pp",
+            "geo": "es"
+          },
+          {
+            "query": "pp vs psoe",
+            "clicks": 0,
+            "impressions": 46,
+            "ctrPct": 0,
+            "position": 6.9,
+            "page": "/comparar/psoe-vs-pp",
+            "geo": "es"
+          },
+          {
+            "query": "pp y psoe",
+            "clicks": 0,
+            "impressions": 40,
+            "ctrPct": 0,
+            "position": 15.1,
+            "page": "/comparar/psoe-vs-pp",
+            "geo": "es"
+          },
+          {
+            "query": "psoe vs pp",
+            "clicks": 0,
+            "impressions": 35,
+            "ctrPct": 0,
+            "position": 6.3,
+            "page": "/comparar/psoe-vs-pp",
+            "geo": "es"
+          },
+          {
+            "query": "comparación psoe y vox en españa",
+            "clicks": 0,
+            "impressions": 27,
+            "ctrPct": 0,
+            "position": 6.4,
+            "page": "/comparar/psoe-vs-vox",
+            "geo": "es"
+          },
+          {
+            "query": "psoe vs vox",
+            "clicks": 0,
+            "impressions": 27,
+            "ctrPct": 0,
+            "position": 6.8,
+            "page": "/comparar/psoe-vs-vox",
+            "geo": "es"
+          },
+          {
+            "query": "pp y vix",
+            "clicks": 0,
+            "impressions": 19,
+            "ctrPct": 0,
+            "position": 7.4,
+            "page": "/comparar/pp-vs-vox",
+            "geo": "es"
+          },
+          {
+            "query": "psoe pp",
+            "clicks": 0,
+            "impressions": 18,
+            "ctrPct": 0,
+            "position": 9.5,
+            "page": "/comparar/psoe-vs-pp",
+            "geo": "es"
+          },
+          {
+            "query": "pp vix",
+            "clicks": 0,
+            "impressions": 16,
+            "ctrPct": 0,
+            "position": 7.9,
+            "page": "/comparar/pp-vs-vox",
+            "geo": "es"
+          },
+          {
+            "query": "pp vs vox",
+            "clicks": 0,
+            "impressions": 15,
+            "ctrPct": 0,
+            "position": 8.3,
+            "page": "/comparar/pp-vs-vox",
+            "geo": "es"
+          },
+          {
+            "query": "elecciones españa 2026",
+            "clicks": 0,
+            "impressions": 15,
+            "ctrPct": 0,
+            "position": 108.7,
+            "page": "/articulos/guia-practica-elecciones-29n-espana-2026",
+            "geo": "es"
+          },
+          {
+            "query": "salf vs vox",
+            "clicks": 1,
+            "impressions": 14,
+            "ctrPct": 7.14,
+            "position": 7.8,
+            "page": "/comparar/vox-vs-salf",
+            "geo": "es"
+          },
+          {
+            "query": "vox vs psoe",
+            "clicks": 0,
+            "impressions": 13,
+            "ctrPct": 0,
+            "position": 6.4,
+            "page": "/comparar/psoe-vs-vox",
+            "geo": "es"
+          },
+          {
+            "query": "elecciones generales españa 2026",
+            "clicks": 0,
+            "impressions": 12,
+            "ctrPct": 0,
+            "position": 120.9,
+            "page": "/articulos/guia-practica-elecciones-29n-espana-2026",
+            "geo": "es"
+          },
+          {
+            "query": "diferencias entre pp y psoe 2026",
+            "clicks": 0,
+            "impressions": 6,
+            "ctrPct": 0,
+            "position": 4.8,
+            "page": "/comparar/psoe-vs-pp",
+            "geo": "es"
+          },
+          {
+            "query": "frente amplio vs podemos",
+            "clicks": 0,
+            "impressions": 6,
+            "ctrPct": 0,
+            "position": 5.7,
+            "page": "/comparar/podemos-vs-frente-amplio",
+            "geo": "es"
+          },
+          {
+            "query": "psoe o vox",
+            "clicks": 0,
+            "impressions": 6,
+            "ctrPct": 0,
+            "position": 7.5,
+            "page": "/comparar/psoe-vs-vox",
+            "geo": "es"
+          },
+          {
+            "query": "vox vs pp",
+            "clicks": 0,
+            "impressions": 6,
+            "ctrPct": 0,
+            "position": 8.3,
+            "page": "/comparar/pp-vs-vox",
+            "geo": "es"
+          },
+          {
+            "query": "elecciones autonomicas 2028",
+            "clicks": 0,
+            "impressions": 6,
+            "ctrPct": 0,
+            "position": 9,
+            "page": "/calendario",
+            "geo": "global"
+          },
+          {
+            "query": "candidato salf",
+            "clicks": 0,
+            "impressions": 6,
+            "ctrPct": 0,
+            "position": 9.5,
+            "page": "/partidos/salf",
+            "geo": "es"
+          },
+          {
+            "query": "salf",
+            "clicks": 0,
+            "impressions": 6,
+            "ctrPct": 0,
+            "position": 18.5,
+            "page": "/partidos/salf",
+            "geo": "es"
+          },
+          {
+            "query": "programa electoral pp y vox",
+            "clicks": 1,
+            "impressions": 5,
+            "ctrPct": 20,
+            "position": 9.4,
+            "page": "/comparar/pp-vs-vox",
+            "geo": "es"
+          },
+          {
+            "query": "que es mejor pp o psoe",
+            "clicks": 0,
+            "impressions": 5,
+            "ctrPct": 0,
+            "position": 4.6,
+            "page": "/comparar/psoe-vs-pp",
+            "geo": "es"
+          },
+          {
+            "query": "psoe vs podemos",
+            "clicks": 0,
+            "impressions": 5,
+            "ctrPct": 0,
+            "position": 5.8,
+            "page": "/es/comparar/podemos-vs-psoe",
+            "geo": "es"
+          },
+          {
+            "query": "podemos vs psoe",
+            "clicks": 0,
+            "impressions": 5,
+            "ctrPct": 0,
+            "position": 6,
+            "page": "/comparar/podemos-vs-psoe",
+            "geo": "es"
+          }
+        ],
+        "topQueries": [
+          {
+            "query": "salf vs vox",
+            "clicks": 1,
+            "impressions": 14,
+            "ctrPct": 7.14,
+            "position": 7.8,
+            "page": "/comparar/vox-vs-salf",
+            "geo": "es"
+          },
+          {
+            "query": "programa electoral pp y vox",
+            "clicks": 1,
+            "impressions": 5,
+            "ctrPct": 20,
+            "position": 9.4,
+            "page": "/comparar/pp-vs-vox",
+            "geo": "es"
+          },
+          {
+            "query": "afinidad politica argentina",
+            "clicks": 1,
+            "impressions": 4,
+            "ctrPct": 25,
+            "position": 6.8,
+            "page": "/ar/test-afinidad",
+            "geo": "ar"
+          },
+          {
+            "query": "diferencia entre frente amplio y podemos",
+            "clicks": 1,
+            "impressions": 3,
+            "ctrPct": 33.33,
+            "position": 12,
+            "page": "/comparar/podemos-vs-frente-amplio",
+            "geo": "es"
+          },
+          {
+            "query": "test afinidad politica argentina",
+            "clicks": 1,
+            "impressions": 1,
+            "ctrPct": 100,
+            "position": 5,
+            "page": "/ar/test-afinidad",
+            "geo": "ar"
+          },
+          {
+            "query": "diferencias entre vox y salf",
+            "clicks": 1,
+            "impressions": 1,
+            "ctrPct": 100,
+            "position": 11,
+            "page": "/es/comparar/vox-vs-salf",
+            "geo": "es"
+          },
+          {
+            "query": "psoe y pp",
+            "clicks": 0,
+            "impressions": 69,
+            "ctrPct": 0,
+            "position": 9.7,
+            "page": "/comparar/psoe-vs-pp",
+            "geo": "es"
+          },
+          {
+            "query": "pp vs psoe",
+            "clicks": 0,
+            "impressions": 46,
+            "ctrPct": 0,
+            "position": 6.9,
+            "page": "/comparar/psoe-vs-pp",
+            "geo": "es"
+          },
+          {
+            "query": "pp y psoe",
+            "clicks": 0,
+            "impressions": 40,
+            "ctrPct": 0,
+            "position": 15.1,
+            "page": "/comparar/psoe-vs-pp",
+            "geo": "es"
+          },
+          {
+            "query": "psoe vs pp",
+            "clicks": 0,
+            "impressions": 35,
+            "ctrPct": 0,
+            "position": 6.3,
+            "page": "/comparar/psoe-vs-pp",
+            "geo": "es"
+          },
+          {
+            "query": "comparación psoe y vox en españa",
+            "clicks": 0,
+            "impressions": 27,
+            "ctrPct": 0,
+            "position": 6.4,
+            "page": "/comparar/psoe-vs-vox",
+            "geo": "es"
+          },
+          {
+            "query": "psoe vs vox",
+            "clicks": 0,
+            "impressions": 27,
+            "ctrPct": 0,
+            "position": 6.8,
+            "page": "/comparar/psoe-vs-vox",
+            "geo": "es"
+          },
+          {
+            "query": "pp y vix",
+            "clicks": 0,
+            "impressions": 19,
+            "ctrPct": 0,
+            "position": 7.4,
+            "page": "/comparar/pp-vs-vox",
+            "geo": "es"
+          },
+          {
+            "query": "psoe pp",
+            "clicks": 0,
+            "impressions": 18,
+            "ctrPct": 0,
+            "position": 9.5,
+            "page": "/comparar/psoe-vs-pp",
+            "geo": "es"
+          },
+          {
+            "query": "pp vix",
+            "clicks": 0,
+            "impressions": 16,
+            "ctrPct": 0,
+            "position": 7.9,
+            "page": "/comparar/pp-vs-vox",
+            "geo": "es"
+          },
+          {
+            "query": "pp vs vox",
+            "clicks": 0,
+            "impressions": 15,
+            "ctrPct": 0,
+            "position": 8.3,
+            "page": "/comparar/pp-vs-vox",
+            "geo": "es"
+          },
+          {
+            "query": "elecciones españa 2026",
+            "clicks": 0,
+            "impressions": 15,
+            "ctrPct": 0,
+            "position": 108.7,
+            "page": "/articulos/guia-practica-elecciones-29n-espana-2026",
+            "geo": "es"
+          },
+          {
+            "query": "vox vs psoe",
+            "clicks": 0,
+            "impressions": 13,
+            "ctrPct": 0,
+            "position": 6.4,
+            "page": "/comparar/psoe-vs-vox",
+            "geo": "es"
+          },
+          {
+            "query": "elecciones generales españa 2026",
+            "clicks": 0,
+            "impressions": 12,
+            "ctrPct": 0,
+            "position": 120.9,
+            "page": "/articulos/guia-practica-elecciones-29n-espana-2026",
+            "geo": "es"
+          },
+          {
+            "query": "diferencias entre pp y psoe 2026",
+            "clicks": 0,
+            "impressions": 6,
+            "ctrPct": 0,
+            "position": 4.8,
+            "page": "/comparar/psoe-vs-pp",
+            "geo": "es"
+          }
+        ],
+        "seoOpportunities": [
+          {
+            "query": "simulador elecciones argentina 2027",
+            "geo": "ar",
+            "clicks": 0,
+            "impressions": 5,
+            "ctrPct": 0,
+            "position": 8.4,
+            "page": "/ar/test-afinidad",
+            "opportunityType": "Impulsar Argentina (/ar)",
+            "action": "Reforzar H1/meta y enlaces internos hacia /ar/test-afinidad para subir de pos. 8.4 al Top 3."
+          },
+          {
+            "query": "afinidad politica argentina",
+            "geo": "ar",
+            "clicks": 1,
+            "impressions": 4,
+            "ctrPct": 25,
+            "position": 6.8,
+            "page": "/ar/test-afinidad",
+            "opportunityType": "Impulsar Argentina (/ar)",
+            "action": "Reforzar H1/meta y enlaces internos hacia /ar/test-afinidad para subir de pos. 6.8 al Top 3."
+          },
+          {
+            "query": "fuerza patria argentina",
+            "geo": "ar",
+            "clicks": 0,
+            "impressions": 4,
+            "ctrPct": 0,
+            "position": 8.8,
+            "page": "/ar/partidos/fuerza-patria",
+            "opportunityType": "Impulsar Argentina (/ar)",
+            "action": "Reforzar H1/meta y enlaces internos hacia /ar/partidos/fuerza-patria para subir de pos. 8.8 al Top 3."
+          },
+          {
+            "query": "fit u",
+            "geo": "ar",
+            "clicks": 0,
+            "impressions": 3,
+            "ctrPct": 0,
+            "position": 23.7,
+            "page": "/ar/partidos/fit-u",
+            "opportunityType": "Impulsar Argentina (/ar)",
+            "action": "Reforzar H1/meta y enlaces internos hacia /ar/partidos/fit-u para subir de pos. 23.7 al Top 3."
+          },
+          {
+            "query": "test de elecciones presidenciales",
+            "geo": "ar",
+            "clicks": 0,
+            "impressions": 2,
+            "ctrPct": 0,
+            "position": 6,
+            "page": "/ar/test-afinidad",
+            "opportunityType": "Impulsar Argentina (/ar)",
+            "action": "Reforzar H1/meta y enlaces internos hacia /ar/test-afinidad para subir de pos. 6 al Top 3."
+          },
+          {
+            "query": "como funcionan las elecciones en argentina",
+            "geo": "ar",
+            "clicks": 0,
+            "impressions": 2,
+            "ctrPct": 0,
+            "position": 7.5,
+            "page": "/articulos/como-funcionan-elecciones-argentina-2027-guia-completa",
+            "opportunityType": "Impulsar Argentina (/ar)",
+            "action": "Reforzar H1/meta y enlaces internos hacia /articulos/como-funcionan-elecciones-argentina-2027-guia-completa para subir de pos. 7.5 al Top 3."
+          },
+          {
+            "query": "test afinidad politica argentina",
+            "geo": "ar",
+            "clicks": 1,
+            "impressions": 1,
+            "ctrPct": 100,
+            "position": 5,
+            "page": "/ar/test-afinidad",
+            "opportunityType": "Impulsar Argentina (/ar)",
+            "action": "Reforzar H1/meta y enlaces internos hacia /ar/test-afinidad para subir de pos. 5 al Top 3."
+          },
+          {
+            "query": "propuestas de myriam bregman 2027",
+            "geo": "ar",
+            "clicks": 0,
+            "impressions": 1,
+            "ctrPct": 0,
+            "position": 7,
+            "page": "/ar/partidos/fit-u",
+            "opportunityType": "Impulsar Argentina (/ar)",
+            "action": "Reforzar H1/meta y enlaces internos hacia /ar/partidos/fit-u para subir de pos. 7 al Top 3."
+          },
+          {
+            "query": "myriam bregman propuestas 2027",
+            "geo": "ar",
+            "clicks": 0,
+            "impressions": 1,
+            "ctrPct": 0,
+            "position": 8,
+            "page": "/ar/partidos/fit-u",
+            "opportunityType": "Impulsar Argentina (/ar)",
+            "action": "Reforzar H1/meta y enlaces internos hacia /ar/partidos/fit-u para subir de pos. 8 al Top 3."
+          },
+          {
+            "query": "test partido politico argentina",
+            "geo": "ar",
+            "clicks": 0,
+            "impressions": 1,
+            "ctrPct": 0,
+            "position": 8,
+            "page": "/ar/test-afinidad",
+            "opportunityType": "Impulsar Argentina (/ar)",
+            "action": "Reforzar H1/meta y enlaces internos hacia /ar/test-afinidad para subir de pos. 8 al Top 3."
+          },
+          {
+            "query": "llaa",
+            "geo": "ar",
+            "clicks": 0,
+            "impressions": 1,
+            "ctrPct": 0,
+            "position": 11,
+            "page": "/ar/partidos/lla",
+            "opportunityType": "Impulsar Argentina (/ar)",
+            "action": "Reforzar H1/meta y enlaces internos hacia /ar/partidos/lla para subir de pos. 11 al Top 3."
+          },
+          {
+            "query": "neuquinidad",
+            "geo": "ar",
+            "clicks": 0,
+            "impressions": 1,
+            "ctrPct": 0,
+            "position": 11,
+            "page": "/ar/territorios/neuquinizate",
+            "opportunityType": "Impulsar Argentina (/ar)",
+            "action": "Reforzar H1/meta y enlaces internos hacia /ar/territorios/neuquinizate para subir de pos. 11 al Top 3."
+          },
+          {
+            "query": "cc ari",
+            "geo": "ar",
+            "clicks": 0,
+            "impressions": 1,
+            "ctrPct": 0,
+            "position": 16,
+            "page": "/ar/territorios/coalicion-civica",
+            "opportunityType": "Impulsar Argentina (/ar)",
+            "action": "Reforzar H1/meta y enlaces internos hacia /ar/territorios/coalicion-civica para subir de pos. 16 al Top 3."
+          },
+          {
+            "query": "hacemos unidos por córdoba",
+            "geo": "ar",
+            "clicks": 0,
+            "impressions": 1,
+            "ctrPct": 0,
+            "position": 21,
+            "page": "/ar/territorios/hacemos-cordoba",
+            "opportunityType": "Impulsar Argentina (/ar)",
+            "action": "Reforzar H1/meta y enlaces internos hacia /ar/territorios/hacemos-cordoba para subir de pos. 21 al Top 3."
+          },
+          {
+            "query": "psoe y pp",
+            "geo": "es",
+            "clicks": 0,
+            "impressions": 69,
+            "ctrPct": 0,
+            "position": 9.7,
+            "page": "/comparar/psoe-vs-pp",
+            "opportunityType": "Subir a Top 3 (CTR/título)",
+            "action": "Ya estás en 1.ª página (pos. 9.7, 69 imp.): mejorar title/description de /comparar/psoe-vs-pp para captar clics."
+          },
+          {
+            "query": "pp vs psoe",
+            "geo": "es",
+            "clicks": 0,
+            "impressions": 46,
+            "ctrPct": 0,
+            "position": 6.9,
+            "page": "/comparar/psoe-vs-pp",
+            "opportunityType": "Subir a Top 3 (CTR/título)",
+            "action": "Ya estás en 1.ª página (pos. 6.9, 46 imp.): mejorar title/description de /comparar/psoe-vs-pp para captar clics."
+          },
+          {
+            "query": "psoe vs pp",
+            "geo": "es",
+            "clicks": 0,
+            "impressions": 35,
+            "ctrPct": 0,
+            "position": 6.3,
+            "page": "/comparar/psoe-vs-pp",
+            "opportunityType": "Subir a Top 3 (CTR/título)",
+            "action": "Ya estás en 1.ª página (pos. 6.3, 35 imp.): mejorar title/description de /comparar/psoe-vs-pp para captar clics."
+          },
+          {
+            "query": "comparación psoe y vox en españa",
+            "geo": "es",
+            "clicks": 0,
+            "impressions": 27,
+            "ctrPct": 0,
+            "position": 6.4,
+            "page": "/comparar/psoe-vs-vox",
+            "opportunityType": "Subir a Top 3 (CTR/título)",
+            "action": "Ya estás en 1.ª página (pos. 6.4, 27 imp.): mejorar title/description de /comparar/psoe-vs-vox para captar clics."
+          },
+          {
+            "query": "psoe vs vox",
+            "geo": "es",
+            "clicks": 0,
+            "impressions": 27,
+            "ctrPct": 0,
+            "position": 6.8,
+            "page": "/comparar/psoe-vs-vox",
+            "opportunityType": "Subir a Top 3 (CTR/título)",
+            "action": "Ya estás en 1.ª página (pos. 6.8, 27 imp.): mejorar title/description de /comparar/psoe-vs-vox para captar clics."
+          },
+          {
+            "query": "pp y vix",
+            "geo": "es",
+            "clicks": 0,
+            "impressions": 19,
+            "ctrPct": 0,
+            "position": 7.4,
+            "page": "/comparar/pp-vs-vox",
+            "opportunityType": "Subir a Top 3 (CTR/título)",
+            "action": "Ya estás en 1.ª página (pos. 7.4, 19 imp.): mejorar title/description de /comparar/pp-vs-vox para captar clics."
+          }
+        ],
+        "missingTargetKeywords": [
+          {
+            "keyword": "comparador partidos argentina",
+            "geo": "ar",
+            "targetPage": "/ar/comparador",
+            "angle": "Comparador a ciegas de fuerzas argentinas"
+          },
+          {
+            "keyword": "candidatos presidenciales argentina 2027",
+            "geo": "ar",
+            "targetPage": "/ar",
+            "angle": "Fuerzas y referentes rumbo a 2027"
+          },
+          {
+            "keyword": "propuestas la libertad avanza",
+            "geo": "ar",
+            "targetPage": "/ar/partidos/lla",
+            "angle": "Plataforma y citas literales LLA"
+          },
+          {
+            "keyword": "propuestas peronismo fuerza patria",
+            "geo": "ar",
+            "targetPage": "/ar/partidos/fuerza-patria",
+            "angle": "Plataforma Fuerza Patria"
+          },
+          {
+            "keyword": "diferencia milei pro",
+            "geo": "ar",
+            "targetPage": "/ar/comparar/pro-vs-lla",
+            "angle": "Comparativa directa PRO vs LLA"
+          },
+          {
+            "keyword": "calendario electoral latinoamerica 2027",
+            "geo": "global",
+            "targetPage": "/calendario",
+            "angle": "Calendario electoral 2026–2028"
+          },
+          {
+            "keyword": "comparador electoral espana",
+            "geo": "es",
+            "targetPage": "/es/comparador",
+            "angle": "Comparador neutral a ciegas España"
+          },
+          {
+            "keyword": "test afinidad politica espana",
+            "geo": "es",
+            "targetPage": "/es/test-afinidad",
+            "angle": "Test de afinidad política España"
+          },
+          {
+            "keyword": "resultados elecciones 29n espana",
+            "geo": "es",
+            "targetPage": "/articulos/resultados-elecciones-29n-2026-espana-escanos-investidura",
+            "angle": "Resultados, escaños e investidura"
+          },
+          {
+            "keyword": "pacto investidura pp vox",
+            "geo": "es",
+            "targetPage": "/articulos/que-prometieron-pp-y-vox-29n-coincidencias-y-diferencias-investidura",
+            "angle": "Coincidencias y diferencias PP vs Vox"
+          }
+        ],
+        "geoComparison": {
+          "ar": {
+            "clicks": 5,
+            "impressions": 136,
+            "ctrPct": 3.68,
+            "avgPosition": 9.9,
+            "pagesCount": 23
+          },
+          "es": {
+            "clicks": 50,
+            "impressions": 2627,
+            "ctrPct": 1.9,
+            "avgPosition": 9.7,
+            "pagesCount": 67
+          },
+          "global": {
+            "clicks": 2,
+            "impressions": 180,
+            "ctrPct": 1.11,
+            "avgPosition": 11.6,
+            "pagesCount": 3
+          }
+        },
+        "topPages": [
+          {
+            "page": "/comparar/pp-vs-vox",
+            "clicks": 15,
+            "impressions": 499,
+            "ctrPct": 3.01,
+            "position": 8
+          },
+          {
+            "page": "/comparar/psoe-vs-pp",
+            "clicks": 6,
+            "impressions": 501,
+            "ctrPct": 1.2,
+            "position": 7.8
+          },
+          {
+            "page": "/comparar/vox-vs-salf",
+            "clicks": 3,
+            "impressions": 202,
+            "ctrPct": 1.49,
+            "position": 6.8
+          },
+          {
+            "page": "/es/comparar/psoe-vs-pp",
+            "clicks": 3,
+            "impressions": 100,
+            "ctrPct": 3,
+            "position": 6.2
+          },
+          {
+            "page": "/articulos/que-prometieron-pp-y-vox-29n-coincidencias-y-diferencias-investidura",
+            "clicks": 3,
+            "impressions": 58,
+            "ctrPct": 5.17,
+            "position": 11
+          },
+          {
+            "page": "/calendario",
+            "clicks": 2,
+            "impressions": 144,
+            "ctrPct": 1.39,
+            "position": 11.7
+          },
+          {
+            "page": "/comparar/podemos-vs-frente-amplio",
+            "clicks": 2,
+            "impressions": 91,
+            "ctrPct": 2.2,
+            "position": 6.8
+          },
+          {
+            "page": "/articulos/guia-practica-elecciones-29n-espana-2026",
+            "clicks": 2,
+            "impressions": 61,
+            "ctrPct": 3.28,
+            "position": 59.3
+          },
+          {
+            "page": "/es/comparar/vox-vs-salf",
+            "clicks": 2,
+            "impressions": 55,
+            "ctrPct": 3.64,
+            "position": 7.7
+          },
+          {
+            "page": "/articulos/como-funcionan-elecciones-argentina-2027-guia-completa",
+            "clicks": 2,
+            "impressions": 34,
+            "ctrPct": 5.88,
+            "position": 8.1
+          },
+          {
+            "page": "/comparar/frente-amplio-vs-vox",
+            "clicks": 2,
+            "impressions": 32,
+            "ctrPct": 6.25,
+            "position": 6.1
+          },
+          {
+            "page": "/ar/test-afinidad",
+            "clicks": 2,
+            "impressions": 30,
+            "ctrPct": 6.67,
+            "position": 7.1
+          },
+          {
+            "page": "/partidos/salf",
+            "clicks": 1,
+            "impressions": 187,
+            "ctrPct": 0.53,
+            "position": 9.1
+          },
+          {
+            "page": "/comparar/psoe-vs-vox",
+            "clicks": 1,
+            "impressions": 162,
+            "ctrPct": 0.62,
+            "position": 6.7
+          },
+          {
+            "page": "/articulos/resultados-elecciones-29n-2026-espana-escanos-investidura",
+            "clicks": 1,
+            "impressions": 62,
+            "ctrPct": 1.61,
+            "position": 16.2
+          },
+          {
+            "page": "/comparar/podemos-vs-pp",
+            "clicks": 1,
+            "impressions": 58,
+            "ctrPct": 1.72,
+            "position": 5.8
+          },
+          {
+            "page": "/comparar/podemos-vs-psoe",
+            "clicks": 1,
+            "impressions": 35,
+            "ctrPct": 2.86,
+            "position": 6.5
+          },
+          {
+            "page": "/ar",
+            "clicks": 1,
+            "impressions": 11,
+            "ctrPct": 9.09,
+            "position": 4
+          },
+          {
+            "page": "/es/comparar/podemos-vs-psoe",
+            "clicks": 1,
+            "impressions": 11,
+            "ctrPct": 9.09,
+            "position": 6.5
+          },
+          {
+            "page": "/comparar/frente-amplio-vs-salf",
+            "clicks": 1,
+            "impressions": 9,
+            "ctrPct": 11.11,
+            "position": 6.2
+          },
+          {
+            "page": "/partidos/vox",
+            "clicks": 1,
+            "impressions": 9,
+            "ctrPct": 11.11,
+            "position": 13.1
+          },
+          {
+            "page": "/es/comparar/psoe-vs-salf",
+            "clicks": 1,
+            "impressions": 6,
+            "ctrPct": 16.67,
+            "position": 4.2
+          },
+          {
+            "page": "/es/comparar/podemos-vs-salf",
+            "clicks": 1,
+            "impressions": 4,
+            "ctrPct": 25,
+            "position": 5.5
+          },
+          {
+            "page": "/es/propuestas/empleo",
+            "clicks": 1,
+            "impressions": 3,
+            "ctrPct": 33.33,
+            "position": 11.3
+          },
+          {
+            "page": "/es/comparar",
+            "clicks": 1,
+            "impressions": 1,
+            "ctrPct": 100,
+            "position": 2
+          }
+        ],
+        "topCountries": [
+          {
+            "code": "esp",
+            "country": "España",
+            "clicks": 43,
+            "impressions": 2317,
+            "ctrPct": 1.86,
+            "position": 9.8
+          },
+          {
+            "code": "arg",
+            "country": "Argentina",
+            "clicks": 4,
+            "impressions": 103,
+            "ctrPct": 3.88,
+            "position": 9.7
+          },
+          {
+            "code": "ita",
+            "country": "Italia",
+            "clicks": 4,
+            "impressions": 15,
+            "ctrPct": 26.67,
+            "position": 6.2
+          },
+          {
+            "code": "gbr",
+            "country": "Reino Unido",
+            "clicks": 1,
+            "impressions": 29,
+            "ctrPct": 3.45,
+            "position": 6.5
+          },
+          {
+            "code": "fra",
+            "country": "Francia",
+            "clicks": 1,
+            "impressions": 28,
+            "ctrPct": 3.57,
+            "position": 10.3
+          },
+          {
+            "code": "bel",
+            "country": "Bélgica",
+            "clicks": 1,
+            "impressions": 6,
+            "ctrPct": 16.67,
+            "position": 5.8
+          },
+          {
+            "code": "hnd",
+            "country": "Honduras",
+            "clicks": 1,
+            "impressions": 3,
+            "ctrPct": 33.33,
+            "position": 3.7
+          },
+          {
+            "code": "and",
+            "country": "Andorra",
+            "clicks": 1,
+            "impressions": 2,
+            "ctrPct": 50,
+            "position": 3.5
+          },
+          {
+            "code": "nic",
+            "country": "Nicaragua",
+            "clicks": 1,
+            "impressions": 2,
+            "ctrPct": 50,
+            "position": 5
+          },
+          {
+            "code": "chl",
+            "country": "Chile",
+            "clicks": 0,
+            "impressions": 22,
+            "ctrPct": 0,
+            "position": 11.5
+          },
+          {
+            "code": "col",
+            "country": "Colombia",
+            "clicks": 0,
+            "impressions": 20,
+            "ctrPct": 0,
+            "position": 15.2
+          },
+          {
+            "code": "deu",
+            "country": "Alemania",
+            "clicks": 0,
+            "impressions": 19,
+            "ctrPct": 0,
+            "position": 6.7
+          },
+          {
+            "code": "can",
+            "country": "Canadá",
+            "clicks": 0,
+            "impressions": 13,
+            "ctrPct": 0,
+            "position": 8.5
+          },
+          {
+            "code": "bra",
+            "country": "Brasil",
+            "clicks": 0,
+            "impressions": 10,
+            "ctrPct": 0,
+            "position": 23.1
+          },
+          {
+            "code": "ecu",
+            "country": "Ecuador",
+            "clicks": 0,
+            "impressions": 8,
+            "ctrPct": 0,
+            "position": 11
+          },
+          {
+            "code": "che",
+            "country": "CHE",
+            "clicks": 0,
+            "impressions": 7,
+            "ctrPct": 0,
+            "position": 6.7
+          },
+          {
+            "code": "aus",
+            "country": "Australia",
+            "clicks": 0,
+            "impressions": 6,
+            "ctrPct": 0,
+            "position": 6.5
+          },
+          {
+            "code": "aut",
+            "country": "Austria",
+            "clicks": 0,
+            "impressions": 5,
+            "ctrPct": 0,
+            "position": 11.6
+          },
+          {
+            "code": "bol",
+            "country": "Bolivia",
+            "clicks": 0,
+            "impressions": 5,
+            "ctrPct": 0,
+            "position": 7.4
+          },
+          {
+            "code": "cri",
+            "country": "Costa Rica",
+            "clicks": 0,
+            "impressions": 4,
+            "ctrPct": 0,
+            "position": 6
+          },
+          {
+            "code": "chn",
+            "country": "CHN",
+            "clicks": 0,
+            "impressions": 3,
+            "ctrPct": 0,
+            "position": 6.3
+          },
+          {
+            "code": "dnk",
+            "country": "DNK",
+            "clicks": 0,
+            "impressions": 2,
+            "ctrPct": 0,
+            "position": 8
+          },
+          {
+            "code": "alb",
+            "country": "ALB",
+            "clicks": 0,
+            "impressions": 1,
+            "ctrPct": 0,
+            "position": 71
+          },
+          {
+            "code": "are",
+            "country": "Emiratos Árabes",
+            "clicks": 0,
+            "impressions": 1,
+            "ctrPct": 0,
+            "position": 10
+          },
+          {
+            "code": "dom",
+            "country": "Rep. Dominicana",
+            "clicks": 0,
+            "impressions": 1,
+            "ctrPct": 0,
+            "position": 10
+          }
+        ]
+      },
+      "gscLast24h": {
+        "date": "2026-12-09",
+        "clicks": 0,
+        "impressions": 58,
+        "ctrPct": 0,
+        "avgPosition": 12.8,
+        "hasData": true,
+        "windowLabel": "Último día con datos (2026-12-09)"
+      },
+      "decision": {
+        "status": "mejoras_propuestas",
+        "statusLabel": "Mejoras propuestas",
+        "summary": "Últimas 24 h: 5 sesiones (20 % interacción, 3 SEO, 0 IA). Acumulado desde 2026-11-17: 827 sesiones (52.48 % interacción), 93 de SEO y 3 de IA. Hay 3 recomendación(es) prioritaria(s).",
+        "recommendations": [
+          {
+            "priority": "alta",
+            "area": "SEO / Cobertura",
+            "title": "Faltan 88 páginas por indexar (0/88)",
+            "detail": "Revisar en Search Console las URLs pendientes del sitemap (especialmente /es/propuestas/*, /es/comparar/* y /ar/*) y reforzar enlaces internos o indexación manual."
+          },
+          {
+            "priority": "media",
+            "area": "SEO / CTR",
+            "title": "Mejorar títulos y meta descripciones en 7 página(s) con bajo CTR",
+            "detail": "Páginas con impresiones >= 50 y CTR < 2 %: /comparar/psoe-vs-pp (1.2 %), /comparar/vox-vs-salf (1.49 %), /calendario (1.39 %)."
+          },
+          {
+            "priority": "baja",
+            "area": "GEO / IA",
+            "title": "Ya llegan visitas desde IA (3 sesiones · líder: chatgpt.com)",
+            "detail": "Mantener actualizados llms.txt, llms-full.txt y los datos estructurados con las citas de entrevistas más recientes para reforzar las citaciones."
+          }
+        ]
+      }
     }
   ]
 }
